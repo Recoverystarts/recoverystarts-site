@@ -1836,5 +1836,29 @@
   "2b2c91303880": "Der Text von 1939 sagt nicht, wie er finanziert wurde. Die Copyright-Seite der heutigen Ausgabe nennt die erste Auflage als von 1939 bis 1955 laufend, und das Urheberrecht liegt jetzt bei A.A. World Services, Inc. (S. iv). Das Vorwort von 1955 sagt nur: „Im Frühjahr des Jahres 1939 trug dieser Entschluss seine Frucht in der Veröffentlichung dieses Buches“ (S. xvii). Siehe <0>Warum und wann wurde das Blaue Buch geschrieben?</0>",
   "0ac591f8ffdf": "Die Seitenzahlen des Blauen Buches stammen aus der vierten Auflage (2001). <0>Recovery Starts ist unabhängig und nicht mit den Anonymen Alkoholikern verbunden. Zitate sind kurz und mit Quellenangabe versehen; das Blaue Buch, P-44,</0> AA wird mündig <1>und</1> Pass It On <2>sind © A.A. World Services, Inc.</2>"
  },
+ "core": {
+  "de9d50e6b77b": "<0>Meeting-Karte</0>",
+  "bb8608ddb151": "<0>Jedes Meeting, überall</0> <1>Online-Meetings, zu jeder Stunde</1> <2>Suchmaschine für das Blaue Buch</2> <3>Mit Recovery Einstein sprechen</3>",
+  "7068b718522e": "Meetings zur Genesung finden – AA, NA, CMA, GA und mehr | Recovery Starts",
+  "d36b2a0a86ff": "Kostenloses Meeting-Verzeichnis für AA, NA, CMA, CA, GA, SAA, Recovery Dharma, SMART Recovery und Celebrate Recovery. Finden Sie noch heute Meetings vor Ort oder online.",
+  "2dfd52ca25da": "Meetings zur Genesung finden – 9 Gemeinschaften | Recovery Starts",
+  "7f8ce74fbf30": "Kostenloses Meeting-Verzeichnis für AA, NA, CMA, CA, GA, SAA, Recovery Dharma, SMART Recovery und Celebrate Recovery.",
+  "449170234744": "Die Meetings",
+  "ccaf6385fe87": "Jede der Gemeinschaften unten ist kostenlos, und niemand wird Sie bitten, etwas zu unterschreiben. Die ersten vier öffnen unsere eigenen aktuellen Meeting-Verzeichnisse – jedes Meeting, das diese Gemeinschaften veröffentlichen, auf einer Karte. Die übrigen öffnen die eigene Meetingsuche der jeweiligen Gemeinschaft."
+ },
+ "daily-reflection-1": {
+  "4883fe6d7cc0": "Morgen früh",
+  "7da082a8c21c": "Beginnen Sie jeden Tag mit Einsteins Sicht aus dem Blauen Buch – ein&nbsp;stiller Moment, bevor die Welt laut wird.",
+  "5e2f932b0d27": "Ihre E-Mail",
+  "c94d3175a656": "E-Mail-Adresse",
+  "955433839ba4": "An mich senden"
+ },
+ "maps": {
+  "f8db13452d06": "Kostenlose Meeting-Karten, weltweit: A.A., N.A., C.M.A. und C.A.; Al-Anon, Nar-Anon, Gam-Anon, Families Anonymous und Co-Anon für Angehörige und Freunde; M.A., NicA, D.A.A., H.A., Pills A. und DAA UK. Wählen Sie Ihre.",
+  "ae51bc51b574": "<0><1><2>Al-Anon</2><3>Nar-Anon</3><4>Gam-Anon</4><5>Families Anonymous</5><6>Co-Anon</6></1></0><7>Für Angehörige und Freunde von Menschen, die trinken, Drogen nehmen oder um Geld spielen</7>",
+  "72fec9e24cce": "Al-Anon · Nar-Anon · Gam-Anon · Families Anonymous · Co-Anon: Für Angehörige und Freunde von Menschen, die trinken, Drogen nehmen oder um Geld spielen",
+  "00d02f4d5d2c": "Kostenlose Online- und Telefon-Meetings, zu jeder Stunde: A.A., N.A., C.M.A. und C.A.; Al-Anon, Nar-Anon, Gam-Anon, Families Anonymous und Co-Anon für Angehörige und Freunde; M.A., NicA, D.A.A., H.A., Pills A. und DAA UK. Wählen Sie Ihre.",
+  "75130aeed939": "<0><1><2>Al-Anon</2><3>Nar-Anon</3><4>Gam-Anon</4><5>Families Anonymous</5><6>Co-Anon</6></1></0><7>Für Angehörige und Freunde von Menschen, die trinken, Drogen nehmen oder um Geld spielen</7>"
+ },
  "_note": "Translations whose English segment is no longer on any page, kept as translation memory; check.mjs and build.mjs skip files starting with _. Grouped by the batch file they came from."
 }

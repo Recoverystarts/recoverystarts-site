@@ -55,3 +55,6 @@ https://:version.:project.pages.dev/*
 /tr/*
   ! Content-Language
   Content-Language: tr
+/he/*
+  ! Content-Language
+  Content-Language: he

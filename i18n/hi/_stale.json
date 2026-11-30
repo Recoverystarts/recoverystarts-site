@@ -1836,5 +1836,29 @@
   "2b2c91303880": "1939 का पाठ नहीं बताता कि उसका वित्तपोषण कैसे हुआ। आज के संस्करण का कॉपीराइट पन्ना पहले संस्करण को 1939 से 1955 तक चलने वाला बताता है, और कॉपीराइट अब A.A. World Services, Inc. के पास है (पृ. iv)। 1955 की भूमिका केवल इतना कहती है कि सदस्यों का संकल्प “इस ग्रंथ के प्रकाशन से 1939 के वसंत में फलित हुआ” (पृ. xvii)। देखिए <0>बिग बुक क्यों लिखी गई, और कब?</0>",
   "0ac591f8ffdf": "बिग बुक की पृष्ठ संख्याएँ चौथे संस्करण (2001) की हैं। <0>Recovery Starts स्वतंत्र है और अल्कोहॉलिक्स एनॉनिमस से संबद्ध नहीं है। उद्धरण संक्षिप्त और स्रोत-सहित हैं; बिग बुक, P-44,</0> A.A. Comes of Age <1>और</1> Pass It On <2>© A.A. World Services, Inc. की हैं।</2>"
  },
+ "core": {
+  "de9d50e6b77b": "<0>मीटिंग्स का नक्शा</0>",
+  "bb8608ddb151": "<0>कोई भी मीटिंग, कहीं भी</0> <1>ऑनलाइन मीटिंग्स, किसी भी घड़ी</1> <2>बिग बुक सर्च इंजन</2> <3>Recovery Einstein से बात करें</3>",
+  "7068b718522e": "रिकवरी मीटिंग्स खोजें — AA, NA, CMA, GA और भी | Recovery Starts",
+  "d36b2a0a86ff": "AA, NA, CMA, CA, GA, SAA, Recovery Dharma, SMART Recovery और Celebrate Recovery की रिकवरी मीटिंग्स की निःशुल्क डायरेक्टरी। आज ही अपने पास या ऑनलाइन मीटिंग खोजें।",
+  "2dfd52ca25da": "रिकवरी मीटिंग्स खोजें — 9 फेलोशिप | Recovery Starts",
+  "7f8ce74fbf30": "AA, NA, CMA, CA, GA, SAA, Recovery Dharma, SMART Recovery और Celebrate Recovery की निःशुल्क मीटिंग डायरेक्टरी।",
+  "449170234744": "मीटिंग्स",
+  "ccaf6385fe87": "नीचे दी गई हर फेलोशिप की मीटिंग में जाना निःशुल्क है, और कोई आपसे किसी चीज़ पर हस्ताक्षर करने को नहीं कहेगा। पहली चार हमारी अपनी लाइव मीटिंग सूचियाँ खोलती हैं — उन फेलोशिप की प्रकाशित हर मीटिंग, एक ही नक्शे पर। बाक़ी उस फेलोशिप का अपना मीटिंग-खोजक खोलती हैं।"
+ },
+ "daily-reflection-1": {
+  "4883fe6d7cc0": "कल सुबह",
+  "7da082a8c21c": "हर दिन की शुरुआत Einstein के बिग बुक वाले नज़रिए से करें — दुनिया का शोर शुरू होने से पहले एक&nbsp;शांत पल।",
+  "5e2f932b0d27": "आपका ईमेल",
+  "c94d3175a656": "ईमेल पता",
+  "955433839ba4": "मुझे भेजें"
+ },
+ "maps": {
+  "f8db13452d06": "दुनिया भर के लिए मुफ़्त मीटिंग नक्शे: A.A., N.A., C.M.A. और C.A.; परिवार और दोस्तों के लिए Al-Anon, Nar-Anon, Gam-Anon, Families Anonymous और Co-Anon; M.A., NicA, D.A.A., H.A., Pills A. और DAA UK. अपना नक्शा चुनें।",
+  "ae51bc51b574": "<0><1><2>Al-Anon</2><3>Nar-Anon</3><4>Gam-Anon</4><5>Families Anonymous</5><6>Co-Anon</6></1></0><7>उन लोगों के परिवार और दोस्तों के लिए जो शराब पीते हैं, ड्रग्स लेते हैं या जुआ खेलते हैं</7>",
+  "72fec9e24cce": "Al-Anon · Nar-Anon · Gam-Anon · Families Anonymous · Co-Anon: उन लोगों के परिवार और दोस्तों के लिए जो शराब पीते हैं, ड्रग्स लेते हैं या जुआ खेलते हैं",
+  "00d02f4d5d2c": "मुफ़्त ऑनलाइन और फ़ोन मीटिंग्स, किसी भी समय: A.A., N.A., C.M.A. और C.A.; परिवार और दोस्तों के लिए Al-Anon, Nar-Anon, Gam-Anon, Families Anonymous और Co-Anon; M.A., NicA, D.A.A., H.A., Pills A. और DAA UK. अपनी मीटिंग्स चुनें।",
+  "75130aeed939": "<0><1><2>Al-Anon</2><3>Nar-Anon</3><4>Gam-Anon</4><5>Families Anonymous</5><6>Co-Anon</6></1></0><7>उन लोगों के परिवार और दोस्तों के लिए जो शराब पीते हैं, ड्रग्स लेते हैं या जुआ खेलते हैं</7>"
+ },
  "_note": "Translations whose English segment is no longer on any page (re-extract 2026-11-01, wave jalang1: #444/#448 re-segmented the aa-questions pages with Big Book page links, and the hub links changed). Kept as translation memory for the catch-up; check.mjs and build.mjs skip files starting with _. Grouped by the batch file they came from."
 }

@@ -118,9 +118,12 @@ jobs:
   # passes (site-check and preview-links), at the commit that was checked (--match-head-commit).
   # GitHub answered "502 Bad Gateway" to the merge of #123 on 2026-11-30 while the merge itself went through, which left
   # this job red on a merged PR. So a call that fails is followed by a look at the PR: merged = done; otherwise one more try.
+  # Whether the PR is a draft is asked of GitHub at that moment, not read from the event: a push and a "ready" click a
+  # second apart start two runs, the later one cancels the earlier, and the one left may carry the event that still said
+  # draft (two map-repo PRs sat ready and unmerged for that reason on 2026-11-30).
   merge:
     needs: [site-check, preview-links]
-    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'claude/') && github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'claude/') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:
@@ -134,6 +137,9 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
           SHA: ${{ github.event.pull_request.head.sha }}
         run: |
+          if [ "$(gh pr view "$PR" --repo "$REPO" --json isDraft --jq .isDraft)" != false ]; then
+            echo "a draft: nothing merges until it is marked ready"; exit 0
+          fi
           for try in 1 2; do
             if gh pr merge "$PR" --repo "$REPO" --merge --match-head-commit "$SHA" --delete-branch; then exit 0; fi
             sleep 10

@@ -4,7 +4,9 @@
  *     sh scripts/pages-dist.sh && node scripts/ci/site-check.js --base origin/main
  *
  *  1. FILE COUNT of dist/: warn at 90,000, fail at 100,000 (the Pages file limit).
- *  2. PAGES PER LANGUAGE against the base branch: a language with no pages, or more than 2% fewer, fails.
+ *  2. PAGES PER LANGUAGE against the base branch: a language with no pages, or more than 2% fewer, fails. So does any
+ *     /<lang>/ page that is on the base branch and gone from dist/ while its English page is still there (a build
+ *     that dropped a page; a language page may go only together with its English page).
  *  3. INTERNAL LINKS: every href="/..." resolves to a file in dist/. Meeting-map paths (served by Workers) are counted,
  *     not failed; preview-links.js requests those.
  *  4. TRANSLATED → ENGLISH: a page under /<lang>/ linking to an English page that also exists in <lang>.
@@ -57,19 +59,30 @@ if (run("langs")) {
   const count = (list) => { const c = Object.fromEntries(["en", ...LANGS].map((l) => [l, 0])); for (const r of list) if (r.endsWith(".html")) c[langOf(r)]++; return c; };
   const now = count(files.map(rel));
   let was = null;
+  const dropped = Object.fromEntries(LANGS.map((l) => [l, []]));
   if (base) {
     // the base's served files: everything pages-dist.sh copies (the same excludes)
     const skip = /^(\.github|functions|i18n|scripts|tests|grok-handoff|node_modules|dist)\//;
     const list = execSync(`git ls-tree -r --name-only ${base}`, { cwd: ROOT, maxBuffer: 1 << 28 }).toString().split("\n").filter((r) => r && !skip.test(r));
     was = count(list);
+    // a language page on the base that is gone from dist/ while its English page (the same path without /<lang>/) is
+    // still in dist/: no build or edit takes a language page away while its English stays
+    const have = new Set(files.map(rel));
+    for (const r of list) {
+      const l = langOf(r);
+      if (l !== "en" && r.endsWith(".html") && !have.has(r) && have.has(r.slice(l.length + 1))) dropped[l].push(r);
+    }
   }
   out.push("", "| language | pages | base |", "|---|---:|---:|");
   for (const l of ["en", ...LANGS]) {
     out.push(`| ${l} | ${now[l]} | ${was ? was[l] : "–"} |`);
     if (now[l] === 0) err(`${l}: no pages at all`);
     else if (was && was[l] && now[l] < was[l] * 0.98) err(`${l}: ${now[l]} pages, down from ${was[l]} on ${base} (more than 2% gone)`);
+    if (l !== "en" && dropped[l].length) err(`${l}: ${dropped[l].length} page(s) on ${base} are gone though their English page is still here: ${dropped[l].slice(0, 5).join(", ")}${dropped[l].length > 5 ? ", …" : ""}`);
   }
-  console.log("pages per language: " + JSON.stringify(now) + (was ? " base " + JSON.stringify(was) : ""));
+  const gone = LANGS.reduce((n, l) => n + dropped[l].length, 0);
+  if (was) out.push("", `| language pages dropped while their English stays | ${gone} |`);
+  console.log("pages per language: " + JSON.stringify(now) + (was ? " base " + JSON.stringify(was) : "") + (was ? `; dropped while their English stays: ${gone}` : ""));
 }
 
 // 3 + 4. internal links, and translated pages that send readers to English

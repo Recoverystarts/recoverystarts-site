@@ -1,14 +1,7 @@
 {
- "_note": "Words written by the site's own scripts in the browser (donate.js, play-badge.js, the Daily Tradition hub's card, Big Book search), swapped by /rs-t.js on /ja/ pages. Our English → Japanese. The Steps and Tradition 3's clause are A.A. Japan's (i18n/ja/GLOSSARY.md, by script); chapter titles are A.A. Japan's (/bb-soundcloud/), with 「再版にあたって」 for A.A. Japan's printed 「再販にあたって」 (the Super's ruling, GLOSSARY chapter table), the Personal Stories parts and the title/copyright pages [ours].",
+ "_note": "Words written by the site's own scripts in the browser (play-badge.js, the Daily Tradition hub's card, Big Book search), swapped by /rs-t.js on /ja/ pages. Our English → Japanese. The Steps and Tradition 3's clause are A.A. Japan's (i18n/ja/GLOSSARY.md, by script); chapter titles are A.A. Japan's (/bb-soundcloud/), with 「再版にあたって」 for A.A. Japan's printed 「再販にあたって」 (the Super's ruling, GLOSSARY chapter table), the Personal Stories parts and the title/copyright pages [ours].",
  "p": {
-  "Donate": "寄付する",
-  "Donate — keep it free": "寄付する — 無料のままにするために",
-  "Keep this free.": "無料のままにするために。",
-  "This map is built and paid for by one person, out of pocket. Every new country costs more to run. If it helped you find a room, a dollar in the basket keeps it free for the next person.": "この地図は、ひとりの人が自腹で作り、費用を払っています。国が増えるたびに、運営の費用も増えます。ミーティングの場所を見つけるのに役立ったなら、バスケットに入れる1ドルが、次の人のためにこの地図を無料のままにします。",
-  "$1 in the basket": "バスケットに$1",
-  "Give more": "もっと寄付する",
   "Close": "閉じる",
-  "Support Recovery Starts": "Recovery Startsを支援する",
   "Big Book app": "ビッグブックのアプリ",
   "Open web app": "ウェブアプリを開く",
   "Free · also on Google Play": "無料・Google Playにもあります",

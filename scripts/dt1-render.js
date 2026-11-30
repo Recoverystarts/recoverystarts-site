@@ -134,7 +134,7 @@ const LONGFORM_BOX = (n, short) => `      <div class="dt-tradition">
           And a distinction worth keeping straight: <strong>the Traditions are governance, not theology.</strong> They bind A.A. <em>groups</em> and the Fellowship — not individuals, and not outside businesses. They were adopted in 1950 to keep A.A. from being owned or co-opted. They are not a rulebook for your personal life.
         </div>
       </div>`;
-const DISCLAIMER = `      <p class="dt-disc">Daily Traditions is an independent educational resource from Recovery Starts — <strong>not official A.A. literature</strong>, not affiliated with Alcoholics Anonymous World Services, and not medical advice. The Twelve Traditions are the property of A.A. Page references are to <em>Alcoholics Anonymous</em> (the Big Book), 4th Edition: short form 561–562, <strong>long form 563–566</strong>. If you're in crisis, call or text 988 (Suicide &amp; Crisis Lifeline).</p>`;
+const DISCLAIMER = `      <p class="dt-disc">Daily Traditions is an independent educational resource from Recovery Starts — <strong>not official A.A. literature</strong>, not affiliated with Alcoholics Anonymous World Services, and not medical advice. The Twelve Traditions are the property of A.A. Page references are to <em>Alcoholics Anonymous</em> (the Big Book), 4th Edition: short form 561–562, <strong>long form 563–566</strong>.</p>`;
 
 function descFor(d) {
   const M = cap(d.month);

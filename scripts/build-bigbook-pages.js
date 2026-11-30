@@ -449,7 +449,7 @@ ${NAV}
   <main id="main"><section class="cp-wrap"><div class="container">`;
 }
 
-const DISCLAIMER = `      <p class="cp-disclaimer">This is an independent Big Book reference page from Recovery Starts — not official AA literature, not affiliated with Alcoholics Anonymous World Services, and not medical advice. Page references are to <em>Alcoholics Anonymous</em> (the Big Book), 4th Edition. <strong>Read the full book free at <a href="https://www.aa.org/the-big-book" target="_blank" rel="noopener">aa.org</a></strong>, or <a href="/big-book/">get your own copy from A.A.</a> If you're in crisis, call or text 988 (Suicide &amp; Crisis Lifeline).</p>`;
+const DISCLAIMER = `      <p class="cp-disclaimer">This is an independent Big Book reference page from Recovery Starts — not official AA literature, not affiliated with Alcoholics Anonymous World Services, and not medical advice. Page references are to <em>Alcoholics Anonymous</em> (the Big Book), 4th Edition. <strong>Read the full book free at <a href="https://www.aa.org/the-big-book" target="_blank" rel="noopener">aa.org</a></strong>, or <a href="/big-book/">get your own copy from A.A.</a></p>`;
 
 // ── Build ───────────────────────────────────────────────────────────────────
 // The Big Book text lives in functions/_lib/, which Cloudflare Pages does not

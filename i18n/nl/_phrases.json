@@ -1,14 +1,7 @@
 {
- "_note": "Words written by the site's own scripts in the browser (donate.js, play-badge.js, the Daily Tradition hub's card, Big Book search), swapped by /rs-t.js on /nl/ pages. Our English → Dutch. Steps in AA Nederland's wording, «Hoe het werkt» AA Vlaanderen's (i18n/nl/GLOSSARY.md); the rest [ours].",
+ "_note": "Words written by the site's own scripts in the browser (play-badge.js, the Daily Tradition hub's card, Big Book search), swapped by /rs-t.js on /nl/ pages. Our English → Dutch. Steps in AA Nederland's wording, «Hoe het werkt» AA Vlaanderen's (i18n/nl/GLOSSARY.md); the rest [ours].",
  "p": {
-  "Donate": "Doneren",
-  "Donate — keep it free": "Doneer – zodat het gratis blijft",
-  "Keep this free.": "Zodat het gratis blijft.",
-  "This map is built and paid for by one person, out of pocket. Every new country costs more to run. If it helped you find a room, a dollar in the basket keeps it free for the next person.": "Deze kaart wordt gebouwd en betaald door één persoon, uit eigen zak. Elk nieuw land kost meer om te draaien. Heeft hij je geholpen een meeting te vinden, dan houdt een dollar in de hoed hem gratis voor de volgende.",
-  "$1 in the basket": "$ 1 in de hoed",
-  "Give more": "Meer geven",
   "Close": "Sluiten",
-  "Support Recovery Starts": "Steun Recovery Starts",
   "Big Book app": "App voor het Grote Boek",
   "Open web app": "Webapp openen",
   "Free · also on Google Play": "Gratis · ook op Google Play",

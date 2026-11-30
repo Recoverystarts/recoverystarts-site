@@ -134,7 +134,7 @@ for (const rel of Object.keys(pageIds)) {
   html = html.replace(/(<meta property="og:url" content=")[^"]*"/i, `$1${url}"`);
   // the Big Book app's face in the top bar, in this language's words (lib.mjs localizeFace)
   html = localizeFace(html, ph?.p?.["Big Book app"]);
-  // words the site's own scripts write in the browser (donate.js, play-badge.js): the phrasebook, /rs-t.js
+  // words the site's own scripts write in the browser (play-badge.js, the search page): the phrasebook, /rs-t.js
   if (book) { const tag = `<script>window.RS_T=${book};</script><script src="/rs-t.js?v=1"></script>\n</body>`; html = html.replace(/<\/body>/i, () => tag); }
   // the 🌐: English, this language, and every other language this page is built in
   const avail = { en: urlOf(rel), [lang]: `/${lang}${urlOf(rel)}`, ...Object.fromEntries(Object.entries(other).filter(([, s]) => s.has(rel)).map(([l]) => [l, `/${l}${urlOf(rel)}`])) };

@@ -720,17 +720,6 @@
    "download/index.html"
   ]
  },
- "8962fc3719e8": {
-  "t": "In crisis right now? Call or text <0>988</0>. You are not alone.",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "add-meeting/index.html",
-   "download/index.html"
-  ]
- },
  "808b79bac142": {
   "t": "<0><1>Privacy</1>:</0> We use Google Analytics and Cloudflare Web Analytics to see which pages help people and where to improve; Google sets analytics cookies. <2>Independence:</2> Not affiliated with any fellowship. <3>No Medical Advice:</3> Not a substitute for professional care.",
   "kind": "html",
@@ -1676,8 +1665,8 @@
    "download/index.html"
   ]
  },
- "6c4e5e94d345": {
-  "t": "Recovery Einstein is a study and reflection tool — not a medical device, therapist, or sponsor replacement. It does not provide medical advice or crisis intervention. If you're in crisis, please call 988 (Suicide & Crisis Lifeline) or go to your nearest emergency room. This app is not affiliated with Alcoholics Anonymous World Services.",
+ "a3aa89f38b36": {
+  "t": "Recovery Einstein is a study and reflection tool — not a medical device, therapist, or sponsor replacement. It does not provide medical advice or crisis intervention. This app is not affiliated with Alcoholics Anonymous World Services.",
   "kind": "html",
   "pages": [
    "download/index.html"
@@ -2040,13 +2029,6 @@
    "index.html"
   ]
  },
- "d1539935a7cb": {
-  "t": "<0>In crisis?</0> Call or text <1>988</1> — free, 24/7, confidential. You are not alone.",
-  "kind": "html",
-  "pages": [
-   "index.html"
-  ]
- },
  "d2f8d69b4354": {
   "t": "<0>Start here: every reading</0>",
   "kind": "html",
@@ -2294,8 +2276,8 @@
    "meetings/index.html"
   ]
  },
- "a05fd124808c": {
-  "t": "<0>988 Crisis Lifeline</0> <1>Find AA near you</1>",
+ "31ee4062702e": {
+  "t": "<0>Find AA near you</0>",
   "kind": "html",
   "pages": [
    "meetings/index.html"

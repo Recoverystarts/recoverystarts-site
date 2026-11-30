@@ -1,14 +1,7 @@
 {
- "_note": "Words written by the site's own scripts in the browser (donate.js, play-badge.js, the Daily Tradition hub's card, Big Book search), swapped by /rs-t.js on /pl/ pages. Our English → Polish. Steps in Polish A.A.'s own wording (i18n/pl/GLOSSARY.md).",
+ "_note": "Words written by the site's own scripts in the browser (play-badge.js, the Daily Tradition hub's card, Big Book search), swapped by /rs-t.js on /pl/ pages. Our English → Polish. Steps in Polish A.A.'s own wording (i18n/pl/GLOSSARY.md).",
  "p": {
-  "Donate": "Wesprzyj",
-  "Donate — keep it free": "Wesprzyj – niech zostanie bezpłatne",
-  "Keep this free.": "Niech to zostanie bezpłatne.",
-  "This map is built and paid for by one person, out of pocket. Every new country costs more to run. If it helped you find a room, a dollar in the basket keeps it free for the next person.": "Tę mapę buduje i opłaca jedna osoba, z własnej kieszeni. Każdy nowy kraj to większe koszty. Jeśli pomogła ci znaleźć salę, dolar do koszyka sprawi, że pozostanie bezpłatna dla następnej osoby.",
-  "$1 in the basket": "1 USD do koszyka",
-  "Give more": "Daj więcej",
   "Close": "Zamknij",
-  "Support Recovery Starts": "Wesprzyj Recovery Starts",
   "Big Book app": "Aplikacja Wielkiej Księgi",
   "Open web app": "Otwórz aplikację webową",
   "Free · also on Google Play": "Bezpłatnie · również w Google Play",

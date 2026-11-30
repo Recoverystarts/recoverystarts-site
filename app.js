@@ -140,8 +140,8 @@
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
   window.gtag = gtag;
-  // A browser driven by a program (navigator.webdriver) sends no hits. gtag() is still defined, so callers like
-  // donate.js just queue into a dataLayer nobody sends.
+  // A browser driven by a program (navigator.webdriver) sends no hits. gtag() is still defined, so a caller just
+  // queues into a dataLayer nobody sends.
   if (navigator.webdriver) return;
   // The hand gate (the meeting finder's page template carries the same logic). On a first visit with no referrer from a
   // desktop browser, or one that came through the missing-slash redirect (the edge stamps a 30-second cookie, rs_hop),
@@ -184,13 +184,4 @@
     start(); if (wait) mark(false);
   }
   for (var x in how) window.addEventListener(x, hand, { capture: true, passive: true });
-})();
-
-
-// ===== Donate sheet =====
-// /donate.js is one file shared with the meeting finder (server/static/donate.js); it shows a small closable sheet once
-// per 30 days (localStorage, no cookie) and adds a footer link.
-(function () {
-  window.RS_DONATE = { site: 'site' };
-  var d = document.createElement('script'); d.src = '/donate.js?v=3'; d.defer = true; document.head.appendChild(d);
 })();

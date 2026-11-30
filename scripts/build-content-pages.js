@@ -173,7 +173,7 @@ ${faq.map((f) => `        <div class="cp-faq-item">
       </section>`;
 }
 
-const DISCLAIMER = `      <p class="cp-disclaimer">This is Recovery Einstein's original Big Book study guide — an independent educational resource, not official AA literature and not medical advice. Page references are to <em>Alcoholics Anonymous</em> (the Big Book), 4th Edition. If you're in crisis, call or text 988 (Suicide &amp; Crisis Lifeline).</p>`;
+const DISCLAIMER = `      <p class="cp-disclaimer">This is Recovery Einstein's original Big Book study guide — an independent educational resource, not official AA literature and not medical advice. Page references are to <em>Alcoholics Anonymous</em> (the Big Book), 4th Edition.</p>`;
 
 function ctaBlock(slug) {
   return `      <div class="cp-cta"><a href="https://app.recoverystarts.com/?${utm(slug)}" class="btn btn-primary" target="_blank" rel="noopener">Ask Recovery Einstein about this →</a></div>`;

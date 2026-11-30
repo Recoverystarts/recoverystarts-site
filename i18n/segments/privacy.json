@@ -90,13 +90,6 @@
    "privacy/index.html"
   ]
  },
- "39d86727670c": {
-  "t": "<0>Donations.</0> If you give, the payment happens on Stripe&rsquo;s or PayPal&rsquo;s own pages. We never see your card details.",
-  "kind": "html",
-  "pages": [
-   "privacy/index.html"
-  ]
- },
  "299cf7a91b92": {
   "t": "<0>Recovery Einstein.</0> The chat app at app.recoverystarts.com and the Android app have their own <1>privacy policy</1>.",
   "kind": "html",

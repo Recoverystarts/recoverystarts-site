@@ -1836,5 +1836,29 @@
   "2b2c91303880": "De tekst van 1939 vertelt niet hoe hij werd gefinancierd. De copyrightpagina van de huidige editie noemt de eerste editie als lopend van 1939 tot 1955, en het copyright is nu in handen van A.A. World Services, Inc. (blz. iv). Het voorwoord van 1955 zegt alleen dat de vastberadenheid van de leden “vrucht droeg in het voorjaar van 1939 met de publicatie van dit boek” (blz. xvii). Zie <0>Waarom werd het Grote Boek geschreven, en wanneer?</0>",
   "0ac591f8ffdf": "De paginanummers van het Grote Boek zijn die van de vierde editie (2001). <0>Recovery Starts is onafhankelijk en niet verbonden aan Anonieme Alcoholisten. Citaten zijn kort en voorzien van bronvermelding; het Grote Boek, P-44,</0> AA wordt volwassen <1>en</1> Pass It On <2>zijn © A.A. World Services, Inc.</2>"
  },
+ "core": {
+  "de9d50e6b77b": "<0>Meetingkaart</0>",
+  "bb8608ddb151": "<0>Elke meeting, overal</0> <1>Online meetings, op elk uur</1> <2>Zoekmachine voor het Grote Boek</2> <3>Praat met Recovery Einstein</3>",
+  "7068b718522e": "Vind herstelmeetings — AA, NA, CMA, GA en meer | Recovery Starts",
+  "d36b2a0a86ff": "Gratis meetinggids voor AA, NA, CMA, CA, GA, SAA, Recovery Dharma, SMART Recovery en Celebrate Recovery. Vind vandaag nog een meeting bij jou in de buurt of online.",
+  "2dfd52ca25da": "Vind herstelmeetings — 9 gemeenschappen | Recovery Starts",
+  "7f8ce74fbf30": "Gratis meetinggids voor AA, NA, CMA, CA, GA, SAA, Recovery Dharma, SMART Recovery en Celebrate Recovery.",
+  "449170234744": "De meetings",
+  "ccaf6385fe87": "Elke gemeenschap hieronder is gratis, en niemand zal je vragen iets te ondertekenen. De eerste vier openen onze eigen actuele meetinglijsten — elke meeting die die gemeenschappen publiceren, op één kaart. De andere openen de eigen zoekfunctie van die gemeenschap."
+ },
+ "daily-reflection-1": {
+  "4883fe6d7cc0": "Morgenochtend",
+  "7da082a8c21c": "Begin elke dag met Einsteins kijk vanuit het Grote Boek – een&nbsp;rustig moment voordat de wereld luid wordt.",
+  "5e2f932b0d27": "je e-mailadres",
+  "c94d3175a656": "E-mailadres",
+  "955433839ba4": "Stuur het naar mij"
+ },
+ "maps": {
+  "f8db13452d06": "Gratis meetingkaarten, wereldwijd: A.A., N.A., C.M.A. en C.A.; Al-Anon, Nar-Anon, Gam-Anon, Families Anonymous en Co-Anon voor familie en vrienden; M.A., NicA, D.A.A., H.A., Pills A. en DAA UK. Kies de jouwe.",
+  "ae51bc51b574": "<0><1><2>Al-Anon</2><3>Nar-Anon</3><4>Gam-Anon</4><5>Families Anonymous</5><6>Co-Anon</6></1></0><7>Voor familie en vrienden van iemand die drinkt, drugs gebruikt of gokt</7>",
+  "72fec9e24cce": "Al-Anon · Nar-Anon · Gam-Anon · Families Anonymous · Co-Anon: Voor familie en vrienden van iemand die drinkt, drugs gebruikt of gokt",
+  "00d02f4d5d2c": "Gratis online en telefonische meetings, op elk uur: A.A., N.A., C.M.A. en C.A.; Al-Anon, Nar-Anon, Gam-Anon, Families Anonymous en Co-Anon voor familie en vrienden; M.A., NicA, D.A.A., H.A., Pills A. en DAA UK. Kies de jouwe.",
+  "75130aeed939": "<0><1><2>Al-Anon</2><3>Nar-Anon</3><4>Gam-Anon</4><5>Families Anonymous</5><6>Co-Anon</6></1></0><7>Voor familie en vrienden van iemand die drinkt, drugs gebruikt of gokt</7>"
+ },
  "_note": "Translations whose English segment is no longer on any page (re-extract 2026-11-01, wave jalang1: #444/#448 re-segmented the aa-questions pages with Big Book page links, and the hub links changed). Kept as translation memory for the catch-up; check.mjs and build.mjs skip files starting with _. Grouped by the batch file they came from."
 }

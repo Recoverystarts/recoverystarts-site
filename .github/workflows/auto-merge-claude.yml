@@ -1,0 +1,191 @@
+# Finished product for automation: no other steps needed.
+# The gate and the merge robot for pull requests into main, set up as in the map repos.
+#   site-check     the PR merged with main: builds dist/ with scripts/pages-dist.sh (the Pages build command), runs the
+#                  Functions security tests and scripts/ci/site-check.js. This is the PR's own code, so the job has a
+#                  read-only token and no secret.
+#   quote-gate     scripts/audit-readings.js against the A.A. source scans in the private repo
+#                  Recoverystarts/recovery-einstein (secret EINSTEIN_READ_TOKEN; without it the job says so and passes).
+#                  The only job that sees that secret, and it runs no code from the PR: the script is the default
+#                  branch's copy, and the PR's files are read as data.
+#   preview-links  waits for Cloudflare Pages' check on the PR's commit, reads its preview URL, and runs
+#                  scripts/ci/preview-links.js against it. The PR's own code, read-only token, no secret.
+#   merge          a claude/* PR from this repo that is ready for review (not a draft) is merged by GitHub itself once
+#                  the three jobs above have passed, at the commit they checked. It runs no code from the PR.
+#                  Cloudflare Pages deploys main on push.
+# The jobs run on a draft too, so the results are on the PR before anyone gives the go; nothing merges while it is a draft.
+# pull_request_target: GitHub runs this file from the default branch's copy, so a PR cannot edit the workflow that judges
+# it, and a job gets a secret only where this file hands it one.
+# Disabling or deleting this workflow turns the gate and auto-merge off.
+name: Auto-merge Claude PRs
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions: {}
+
+concurrency:
+  group: site-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  site-check:
+    name: site-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Merge main in (check what would land)
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          git -c user.name=site-gate -c user.email=site-gate@invalid merge --no-edit -q "origin/$BASE" \
+            || { echo "::error::this PR conflicts with $BASE: merge $BASE into the branch and push"; exit 1; }
+      - name: Build (scripts/pages-dist.sh, the Pages build command)
+        run: sh scripts/pages-dist.sh
+      - name: Functions security tests
+        run: node --test tests/functions-security.test.mjs
+      - name: File count, pages per language, internal links, translated → English
+        env:
+          BASE: ${{ github.base_ref }}
+        run: node scripts/ci/site-check.js --base "origin/$BASE"
+
+  quote-gate:
+    name: quote-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: The gate's script, from the default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          path: trusted
+          sparse-checkout: |
+            scripts/audit-readings.js
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      # Checked out to be read, never run: audit-readings.js opens data/readings-source.md, data/scene-dialogue.json and
+      # functions/_lib/big-book-text.json from the directory it is started in, and loads nothing else from it.
+      - name: The PR's files, as data
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Merge main in (check what would land)
+        working-directory: pr
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          git -c user.name=site-gate -c user.email=site-gate@invalid merge --no-edit -q "origin/$BASE" \
+            || { echo "::error::this PR conflicts with $BASE: merge $BASE into the branch and push"; exit 1; }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Quote sources (private recovery-einstein; needs EINSTEIN_READ_TOKEN)
+        id: hist
+        env:
+          TOKEN: ${{ secrets.EINSTEIN_READ_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::audit-readings.js skipped: no EINSTEIN_READ_TOKEN secret yet (the A.A. sources are in the private recovery-einstein repo)"
+            echo "have=0" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git init -q "$RUNNER_TEMP/re" && cd "$RUNNER_TEMP/re"
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/Recoverystarts/recovery-einstein.git"
+          git fetch -q --depth 1 origin main && git checkout -q FETCH_HEAD -- historian-sources
+          # the OCR repair map comes from the fix/ocr-corpus-repairs branch when main lacks it
+          if [ ! -f historian-sources/ocr-repairs.json ]; then
+            git fetch -q --depth 1 origin fix/ocr-corpus-repairs && git show FETCH_HEAD:historian-sources/ocr-repairs.json > historian-sources/ocr-repairs.json
+          fi
+          git remote remove origin
+          echo "have=1" >> "$GITHUB_OUTPUT"
+      - name: Quote gate (the default branch's scripts/audit-readings.js, over the PR's files)
+        if: steps.hist.outputs.have == '1'
+        working-directory: pr
+        env:
+          HISTORIAN_SOURCES: ${{ runner.temp }}/re/historian-sources
+        run: node "$GITHUB_WORKSPACE/trusted/scripts/audit-readings.js"
+
+  preview-links:
+    name: preview-links
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      checks: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Wait for Cloudflare Pages' preview of this commit
+        id: preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          for i in $(seq 1 60); do
+            j=$(gh api "repos/$REPO/commits/$SHA/check-runs?check_name=Cloudflare%20Pages" --jq '.check_runs[0] | {status, conclusion, summary: .output.summary}' 2>/dev/null || echo '{}')
+            st=$(jq -r '.status // ""' <<<"$j"); co=$(jq -r '.conclusion // ""' <<<"$j")
+            if [ "$st" = completed ]; then
+              if [ "$co" != success ]; then echo "::error::Cloudflare Pages could not build this commit ($co): see its check on the PR"; exit 1; fi
+              url=$(jq -r '.summary' <<<"$j" | grep -oE 'https://[a-z0-9]+\.recoverystarts-site\.pages\.dev' | head -1)
+              [ -n "$url" ] || { echo "::error::no preview URL in Cloudflare Pages' check"; exit 1; }
+              echo "url=$url" >> "$GITHUB_OUTPUT"; echo "preview: $url"; exit 0
+            fi
+            sleep 20
+          done
+          echo "::error::Cloudflare Pages did not finish a preview of $SHA in 20 minutes"; exit 1
+      - name: Build dist/ (to know which translated pages exist)
+        run: sh scripts/pages-dist.sh
+      - name: Link check on the preview (scripts/ci/preview-links.js)
+        env:
+          URL: ${{ steps.preview.outputs.url }}
+        run: node scripts/ci/preview-links.js "$URL"
+
+  # No code from the PR runs here. GitHub answered "502 Bad Gateway" to the merge of #123 on 2026-11-30 while the merge
+  # itself went through, so a call that fails is followed by a look at the PR: merged = done; otherwise one more try.
+  merge:
+    name: merge
+    needs: [site-check, quote-gate, preview-links]
+    # head.repo == this repo: a fork can name its branch claude/anything
+    if: github.event.pull_request.draft == false && startsWith(github.head_ref, 'claude/') && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge the commit that was checked
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          for try in 1 2; do
+            if gh pr merge "$PR" --repo "$REPO" --merge --match-head-commit "$SHA" --delete-branch; then exit 0; fi
+            sleep 10
+            if [ "$(gh pr view "$PR" --repo "$REPO" --json state --jq .state)" = MERGED ]; then
+              echo "merged: the call's own answer was lost"; exit 0
+            fi
+          done
+          echo "::error::could not merge #$PR at $SHA"; exit 1

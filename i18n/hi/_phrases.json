@@ -1,14 +1,7 @@
 {
- "_note": "Words written by the site's own scripts in the browser (donate.js, play-badge.js, the Daily Tradition hub's card, Big Book search), swapped by /rs-t.js on /hi/ pages. Our English → Hindi. Steps, chapter titles and Tradition 3's clause from i18n/hi/GLOSSARY.md, all [ours]: no A.A. Hindi of them is online.",
+ "_note": "Words written by the site's own scripts in the browser (play-badge.js, the Daily Tradition hub's card, Big Book search), swapped by /rs-t.js on /hi/ pages. Our English → Hindi. Steps, chapter titles and Tradition 3's clause from i18n/hi/GLOSSARY.md, all [ours]: no A.A. Hindi of them is online.",
  "p": {
-  "Donate": "सहयोग करें",
-  "Donate — keep it free": "सहयोग करें — इसे निःशुल्क बनाए रखें",
-  "Keep this free.": "इसे निःशुल्क बनाए रखें।",
-  "This map is built and paid for by one person, out of pocket. Every new country costs more to run. If it helped you find a room, a dollar in the basket keeps it free for the next person.": "यह नक्शा एक ही व्यक्ति बनाता है, और इसका ख़र्च अपनी जेब से उठाता है। हर नए देश के साथ इसे चलाने का ख़र्च बढ़ता है। अगर इसने आपको मीटिंग की जगह ढूँढ़ने में मदद की, तो टोकरी में डाला गया एक डॉलर इसे अगले व्यक्ति के लिए निःशुल्क बनाए रखता है।",
-  "$1 in the basket": "टोकरी में $1",
-  "Give more": "और दें",
   "Close": "बंद करें",
-  "Support Recovery Starts": "Recovery Starts का सहयोग करें",
   "Big Book app": "बिग बुक ऐप",
   "Open web app": "वेब ऐप खोलें",
   "Free · also on Google Play": "निःशुल्क · Google Play पर भी",

@@ -1,14 +1,7 @@
 {
- "_note": "Words written by the site's own scripts in the browser (donate.js, play-badge.js, the Daily Tradition hub's card, Big Book search), swapped by /rs-t.js on /sv/ pages. Our English → Swedish. Steps, Tradition 3 and «Hur det fungerar» in A.A. Sverige's own wording (i18n/sv/GLOSSARY.md); other chapter titles [ours].",
+ "_note": "Words written by the site's own scripts in the browser (play-badge.js, the Daily Tradition hub's card, Big Book search), swapped by /rs-t.js on /sv/ pages. Our English → Swedish. Steps, Tradition 3 and «Hur det fungerar» in A.A. Sverige's own wording (i18n/sv/GLOSSARY.md); other chapter titles [ours].",
  "p": {
-  "Donate": "Ge ett bidrag",
-  "Donate — keep it free": "Ge ett bidrag – så att det förblir gratis",
-  "Keep this free.": "Så att det förblir gratis.",
-  "This map is built and paid for by one person, out of pocket. Every new country costs more to run. If it helped you find a room, a dollar in the basket keeps it free for the next person.": "Den här kartan byggs och betalas av en enda person, ur egen ficka. Varje nytt land kostar mer att driva. Om den hjälpte dig att hitta ett möte, håller en dollar i hatten den gratis för nästa person.",
-  "$1 in the basket": "1 USD i hatten",
-  "Give more": "Ge mer",
   "Close": "Stäng",
-  "Support Recovery Starts": "Stöd Recovery Starts",
   "Big Book app": "App för Stora Boken",
   "Open web app": "Öppna webbappen",
   "Free · also on Google Play": "Gratis · finns också på Google Play",

@@ -92,7 +92,6 @@
   /* Semantic */
   --safe:   #34D399;
   --alert:  #F87171;
-  --crisis: #7DD3FC; /* 988 only — never teal */
 
   /* Hairlines — the ink at low alpha, never gray */
   --rule:        rgba(242, 244, 255, 0.10);
@@ -407,8 +406,7 @@ img { max-width: 100%; height: auto; display: block; }
     padding-right: clamp(0.7rem, 1.1vw, 1.2rem);
     border-right: 1px solid rgba(255, 255, 255, 0.13);
   }
-  .nav-links a.nav-add-meeting,
-  .nav-links a.nav-donate { font-size: 0.82rem; }
+  .nav-links a.nav-add-meeting { font-size: 0.82rem; }
   .sub-menu.sub-menu-groups {
     width: 540px;
     grid-template-columns: 1fr 1fr;
@@ -894,15 +892,6 @@ section { padding: clamp(2.5rem, 6vw, 5rem) 0; }
 .footer-links a { color: var(--sky-ink); font-size: 0.92rem; }
 .footer-links a:hover { color: var(--sky-gold); }
 
-.footer-safety {
-  text-align: center;
-  font-size: 1rem;
-  color: var(--sky-ink);
-  border-top: 1px solid var(--sky-rule);
-  padding: var(--space-s) 0;
-}
-.footer-safety a { color: var(--sky-gold); font-weight: 600; }
-
 .privacy-notice {
   border-top: 1px solid var(--sky-rule);
   padding-top: var(--space-s);
@@ -1050,13 +1039,7 @@ section { padding: clamp(2.5rem, 6vw, 5rem) 0; }
 }
 .nav-cta-online { background: rgba(59, 130, 246, 0.16); border-color: rgba(59, 130, 246, 0.55); color: #BFDBFE !important; box-shadow: 0 0 18px rgba(59, 130, 246, 0.25); }
 .nav-cta-online:hover { background: rgba(59, 130, 246, 0.28); color: #DBEAFE !important; box-shadow: 0 0 32px rgba(59, 130, 246, 0.42); }
-.crisis { margin-top: 1.75rem; font-size: 0.9rem; color: var(--ink-dim); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55); }
-.crisis a, .crisis-line a { color: var(--crisis); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
-.crisis-line { font-family: var(--font-ui); font-size: var(--step--1); color: var(--ink-dim); }
-
-/* The meeting-info door. Sits directly above the 988 line in the teal action
-   accent, while 988 keeps --crisis blue, so the invitation and the lifeline
-   read as different things. */
+/* The meeting-info door, in the teal action accent. */
 .hero-add-meeting { margin-top: 1.5rem; font-size: 0.9rem; color: var(--ink-dim); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55); }
 .hero-add-meeting a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
 .hero-add-meeting a:hover { color: var(--accent-hover); }
@@ -1314,19 +1297,6 @@ section { padding: clamp(2.5rem, 6vw, 5rem) 0; }
 .companion-art img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1; }
 .companion-copy h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.4rem, 2.8vw, 1.85rem); margin: 0 0 0.65rem; letter-spacing: -0.02em; }
 .companion-copy p { color: var(--ink-soft); font-weight: 300; font-size: 0.98rem; margin: 0 0 1.25rem; max-width: 38rem; }
-
-/* Crisis bar (page-level, above the stamped footer) */
-.footer-crisis {
-  background: rgba(12, 22, 40, 0.68);
-  border: 1px solid rgba(125, 211, 252, 0.28);
-  border-radius: var(--radius-sm);
-  padding: 1rem 1.15rem;
-  font-size: 0.92rem;
-  color: var(--ink-soft);
-  margin: 2rem 0 1.5rem;
-  backdrop-filter: blur(12px);
-}
-.footer-crisis a { color: var(--crisis); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 
 /* legacy hero support (old hand pages until rebuilt) */
 .hero-bg, .hero-overlay { position: absolute; inset: 0; }

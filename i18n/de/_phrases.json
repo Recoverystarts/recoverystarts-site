@@ -1,14 +1,7 @@
 {
- "_note": "Words written by the site's own scripts in the browser (donate.js, play-badge.js, the Daily Tradition hub's card, Big Book search), swapped by /rs-t.js on /de/ pages. Our English → German. Steps, chapter titles and Tradition 3 in German-speaking A.A.'s own wording (Blaues Buch; i18n/de/GLOSSARY.md).",
+ "_note": "Words written by the site's own scripts in the browser (play-badge.js, the Daily Tradition hub's card, Big Book search), swapped by /rs-t.js on /de/ pages. Our English → German. Steps, chapter titles and Tradition 3 in German-speaking A.A.'s own wording (Blaues Buch; i18n/de/GLOSSARY.md).",
  "p": {
-  "Donate": "Spenden",
-  "Donate — keep it free": "Spenden – damit es kostenlos bleibt",
-  "Keep this free.": "Damit es kostenlos bleibt.",
-  "This map is built and paid for by one person, out of pocket. Every new country costs more to run. If it helped you find a room, a dollar in the basket keeps it free for the next person.": "Diese Karte baut und bezahlt ein einzelner Mensch aus eigener Tasche. Jedes neue Land kostet mehr im Betrieb. Wenn sie Ihnen geholfen hat, ein Meeting zu finden, hält ein Dollar im Hut sie für den nächsten Menschen kostenlos.",
-  "$1 in the basket": "1 USD in den Hut",
-  "Give more": "Mehr geben",
   "Close": "Schließen",
-  "Support Recovery Starts": "Recovery Starts unterstützen",
   "Big Book app": "App zum Blauen Buch",
   "Open web app": "Web-App öffnen",
   "Free · also on Google Play": "Kostenlos · auch bei Google Play",

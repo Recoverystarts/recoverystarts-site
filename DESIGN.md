@@ -26,7 +26,6 @@ not marketed to.
     (`.nav-cta-map`), glowing beside the app door.
   - **Warm gold** `--sky-gold` #E0B15E — the book light on readings and
     sanctuary bands.
-  - **Crisis blue** `--crisis` #7DD3FC — the 988 line.
 - **Glass:** panels are `--glass` rgba(8,12,24,.55) + 1px `--glass-border`
   with backdrop blur; `--glass-solid` is the no-blur fallback. Nebula washes
   (`--nebula-violet`, `--nebula-teal`) tint sections.
@@ -38,16 +37,16 @@ not marketed to.
 - **Chrome (stamped by `scripts/fix-nav.js`):** nav = brand + Meetings Map
   pill (violet, first) + four dropdowns (Daily Reflection / Daily Tradition
   months from data, Big Book, The Program) + About + Get the App pill (teal).
-  Floating Einstein pill on every page. The footer carries the 988 line and
-  the privacy / independence / no-medical-advice notice.
+  Floating Einstein pill on every page. The footer carries the privacy /
+  independence / no-medical-advice notice.
 
 ## What the site is
 
 - Every reading is free and complete; nothing is gated.
 - Imagery is the real text, the real app or the painted cosmos; no stock
   photography, testimonial walls, star ratings or logo strips.
-- The one prompt is a small, closable, once-per-month donate sheet
-  (`/donate.js`) that appears after a reader has searched.
+- No donate button or sheet, and no crisis-line box: the site asks for
+  nothing.
 - Person-first language.
 - Glass blur and view transitions are progressive enhancement over a page
   that is complete as plain HTML.

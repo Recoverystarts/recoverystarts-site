@@ -1,14 +1,7 @@
 {
- "_note": "Words written by the site's own scripts in the browser (donate.js, play-badge.js, the Daily Tradition hub's card, Big Book search), swapped by /rs-t.js on /tr/ pages. Our English → Turkish. The Steps are A.A.'s 2022 Turkish Big Book («Adsız Alkolikler», pp. 79–80; i18n/tr/GLOSSARY.md, by script); the chapter and appendix titles are its table of contents; the rest is ours (glossary). The Big Book search reads English only, so the no-results line asks for English words.",
+ "_note": "Words written by the site's own scripts in the browser (play-badge.js, the Daily Tradition hub's card, Big Book search), swapped by /rs-t.js on /tr/ pages. Our English → Turkish. The Steps are A.A.'s 2022 Turkish Big Book («Adsız Alkolikler», pp. 79–80; i18n/tr/GLOSSARY.md, by script); the chapter and appendix titles are its table of contents; the rest is ours (glossary). The Big Book search reads English only, so the no-results line asks for English words.",
  "p": {
-  "Donate": "Bağış yap",
-  "Donate — keep it free": "Bağış yap — ücretsiz kalsın",
-  "Keep this free.": "Ücretsiz kalsın.",
-  "This map is built and paid for by one person, out of pocket. Every new country costs more to run. If it helped you find a room, a dollar in the basket keeps it free for the next person.": "Bu haritayı tek bir kişi yapıyor ve masrafını kendi cebinden ödüyor. Eklenen her yeni ülke, çalıştırma maliyetini artırıyor. Bir toplantı bulmanıza yardımcı olduysa, sepete atacağınız bir dolar onu bir sonraki kişi için de ücretsiz tutar.",
-  "$1 in the basket": "Sepete 1 $",
-  "Give more": "Daha fazla ver",
   "Close": "Kapat",
-  "Support Recovery Starts": "Recovery Starts’ı destekleyin",
   "Big Book app": "Büyük Kitap uygulaması",
   "Open web app": "Web uygulamasını aç",
   "Free · also on Google Play": "Ücretsiz · Google Play’de de var",

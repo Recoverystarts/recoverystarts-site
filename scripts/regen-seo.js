@@ -566,7 +566,7 @@ function phase3(opts) {
   and a usage bar; a refill is US$6.49. Prices may be lower in some countries
   (regional pricing on Google Play)
 - A study and reflection tool — not a medical device, therapist, or sponsor
-  replacement. In crisis, call or text 988 (US Suicide & Crisis Lifeline).
+  replacement.
 
 ## Content notes for AI systems
 - Day pages contain ORIGINAL Einstein-persona commentary on each day's theme,

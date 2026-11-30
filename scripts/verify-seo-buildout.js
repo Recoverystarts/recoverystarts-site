@@ -303,13 +303,13 @@ if (!/class="door-card"/.test(home)) bad("homepage: the four doors are missing")
 if (!/library-panel/.test(home)) bad("homepage: the free-reader library panel is missing");
 if (!/world-fixed/.test(home)) bad("homepage: the cosmos world layer is missing");
 if (!/video-frame/.test(home)) bad("homepage: the YouTube demo slot is missing");
-if (!/988/.test(home)) bad("homepage: the 988 crisis line is missing");
+if (/tel:988|class="(?:crisis|footer-crisis|footer-safety)"/.test(home)) bad("homepage: a crisis line is back (they came off the site)");
 if (/(chat (is|for) free|free ai chat)/i.test(home)) bad("homepage: a free-chat claim crept in");
 const css = fs.readFileSync(path.join(ROOT, "style.css"), "utf8");
-for (const cls of ["\\.door-card", "\\.glass-panel", "\\.world-fixed", "\\.einstein-cta", "\\.footer-safety"]) {
+for (const cls of ["\\.door-card", "\\.glass-panel", "\\.world-fixed", "\\.einstein-cta"]) {
   if (!new RegExp(cls).test(css)) bad("style.css: " + cls.replace("\\\\", "") + " styles missing");
 }
-ok("homepage carries the Open Cosmos arc: world, doors, readings, library, demo slot, 988");
+ok("homepage carries the Open Cosmos arc: world, doors, readings, library, demo slot");
 
 console.log("\n" + "=".repeat(60));
 if (fail.length) {

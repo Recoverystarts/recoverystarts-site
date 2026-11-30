@@ -38,6 +38,10 @@ const relOf = (url) => { const u = url.replace(/[?#].*$/, ""); if (!u.startsWith
 
 // which pages this language can have, and which every other built language already has (for hreflang)
 const ready = new Set(Object.entries(pageIds).filter(([rel, ids]) => ids.every((id) => tr[id] != null)).map(([rel]) => rel));
+// a section's "today" page only forwards the reader to that day's reading in the same language. While the section's
+// hub isn't in this language (not translated, and not on disk from an earlier build), the page isn't written: the
+// menu's Today link then stays on the English page, which forwards to the English reading.
+for (const rel of [...ready]) { const m = rel.endsWith("/today/index.html") ? [rel, rel.slice(0, -"/today/index.html".length)] : null; if (m &&!ready.has(`${m[1]}/index.html`) && !fs.existsSync(path.join(ROOT, lang, m[1], "index.html"))) ready.delete(rel); }
 const other = {};
 // which pages each OTHER language has: the ones built on disk, so older live pages stay linked when the English moves
 // ahead of a language

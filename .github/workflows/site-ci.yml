@@ -6,6 +6,10 @@
 #                  without the secret that step is skipped with a warning.
 #   preview-links  waits for Cloudflare Pages' check on the PR's commit, reads its preview URL, and runs
 #                  scripts/ci/preview-links.js against it.
+#   merge          the merge robot for Claude pull requests, as in the map repos: a claude/* PR from this repo that is
+#                  ready for review (not a draft) is merged by GitHub itself once site-check and preview-links have
+#                  both passed, at the commit they checked. Cloudflare Pages deploys main on push. Deleting the job
+#                  turns it off.
 name: Site CI
 
 on:
@@ -110,9 +114,12 @@ jobs:
           URL: ${{ steps.preview.outputs.url }}
         run: node scripts/ci/preview-links.js "$URL"
 
-  # Finished product for automation: no other steps needed. A non-draft claude/* PR merges once site-check passes.
+  # Finished product for automation: no other steps needed. A non-draft claude/* PR merges once the whole of Site CI
+  # passes (site-check and preview-links), at the commit that was checked (--match-head-commit).
+  # GitHub answered "502 Bad Gateway" to the merge of #123 on 2026-11-30 while the merge itself went through, which left
+  # this job red on a merged PR. So a call that fails is followed by a look at the PR: merged = done; otherwise one more try.
   merge:
-    needs: [site-check]
+    needs: [site-check, preview-links]
     if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'claude/') && github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 3
@@ -120,7 +127,18 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - name: Merge
+      - name: Merge the commit that was checked
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh pr merge "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --merge --delete-branch
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          for try in 1 2; do
+            if gh pr merge "$PR" --repo "$REPO" --merge --match-head-commit "$SHA" --delete-branch; then exit 0; fi
+            sleep 10
+            if [ "$(gh pr view "$PR" --repo "$REPO" --json state --jq .state)" = MERGED ]; then
+              echo "merged: the call's own answer was lost"; exit 0
+            fi
+          done
+          echo "::error::could not merge #$PR at $SHA"; exit 1

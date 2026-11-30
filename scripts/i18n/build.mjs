@@ -16,18 +16,18 @@ const lang = process.argv[2];
 if (!lang || !LANGS[lang] || lang === "en") { console.error(`usage: build.mjs <${Object.keys(LANGS).filter((x) => x !== "en").join("|")}> [--only prefix,…]`); process.exit(2); }
 const only = (() => { const i = process.argv.indexOf("--only"); return i > 0 ? process.argv[i + 1].split(",").map((s) => s.replace(/^\//, "")) : null; })();
 const SITE = "https://recoverystarts.com";
-const OG = { es: "es_LA", pt: "pt_BR", fr: "fr_CA", de: "de_DE", fa: "fa_IR", pl: "pl_PL", sv: "sv_SE", nl: "nl_NL", hi: "hi_IN", ja: "ja_JP", ru: "ru_RU", ar: "ar_AR", tr: "tr_TR", en: "en_US" };
+const OG = { es: "es_LA", pt: "pt_BR", fr: "fr_CA", de: "de_DE", fa: "fa_IR", pl: "pl_PL", sv: "sv_SE", nl: "nl_NL", hi: "hi_IN", ja: "ja_JP", ru: "ru_RU", ar: "ar_AR", tr: "tr_TR", he: "he_IL", en: "en_US" };
 
 // a language whose script needs its own type: a sheet loaded after /style.css on its pages
-const LANG_CSS = { hi: "style.hi.css", ja: "style.ja.css", ru: "style.ru.css" };
-// the home page preloads its headline's font; Persian, Arabic and Russian h1s are drawn in Vazirmatn or Literata,
-// so those pages preload that font instead of Fraunces
-const H1_FONT = { fa: "vazirmatn-arabic.woff2", ru: "literata-cyrillic.woff2", ar: "vazirmatn-arabic.woff2" };
+const LANG_CSS = { hi: "style.hi.css", ja: "style.ja.css", ru: "style.ru.css", he: "style.he.css" };
+// the home page preloads its headline's font; Persian, Arabic, Russian and Hebrew h1s are drawn in Vazirmatn, Literata
+// or Frank Ruhl Libre, so those pages preload that font instead of Fraunces
+const H1_FONT = { fa: "vazirmatn-arabic.woff2", ru: "literata-cyrillic.woff2", ar: "vazirmatn-arabic.woff2", he: "frank-ruhl-libre-hebrew.woff2" };
 const langCss = LANG_CSS[lang] ? `/${LANG_CSS[lang]}?v=${crypto.createHash("sha1").update(fs.readFileSync(path.join(ROOT, LANG_CSS[lang]))).digest("hex").slice(0, 10)}` : null;
 // "our translation" note: languages where A.A.'s own wording isn't online for some fixed texts (Steps, Traditions,
 // Concepts, prayers, Big Book quotes) translate those themselves and say so under the h1, with a link to the English
 // page. The words are the language's core id <lang>_ours_note; false here takes the note off every page.
-const OURS_NOTE = { hi: true, ja: true, ru: true, ar: true, tr: true };
+const OURS_NOTE = { hi: true, ja: true, ru: true, ar: true, tr: true, he: true };
 const OURS_SKIP = /^(?:404\.html|about\/|add-meeting\/|download\/|maps\/|meetings\/)/;
 const pageIds = readJson(path.join(I18N, "segments", "pages.json"), null);
 if (!pageIds) { console.error("run extract.mjs first"); process.exit(2); }

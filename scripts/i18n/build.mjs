@@ -1,9 +1,15 @@
 // build.mjs — write /<lang>/… copies of every page whose text is fully translated.
-// node scripts/i18n/build.mjs <lang> [--only <path-prefix>,…]
+// node scripts/i18n/build.mjs <lang> [--only <path-prefix>,…] [--drop]
 // Each English page's segments (lib.mjs segmentsOf) are swapped for their translations in i18n/<lang>/*.json; a page
 // with any segment missing is not written. The copy gets <html lang dir>, its own canonical, hreflang alternates,
-// og:locale and og:url, and links to pages that exist in the same language point there. /<lang>/ is rebuilt from
-// scratch each run.
+// og:locale and og:url, and links to pages that exist in the same language point there.
+//
+// No run takes a page away by itself. A page already in /<lang>/ that this run can't write (its English has segments
+// with no translation yet) is KEPT: the file stays byte for byte as it is, the English page keeps its 🌐 and hreflang
+// link to it, pages written in this run link to it, and the sitemaps and llms.txt (read from disk) keep it. Its own 🌐
+// and hreflang lines are restamp.mjs's to refresh, as they are for every page a run doesn't write.
+// The one page a run may remove is one whose English page no longer exists. A full build lists those and stops, before
+// writing anything, unless it is run with --drop; with --drop it removes them and says which.
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -13,8 +19,10 @@ import { writeSitemaps } from "./sitemap.mjs";
 import { rtlPage } from "./rtl.mjs";
 
 const lang = process.argv[2];
-if (!lang || !LANGS[lang] || lang === "en") { console.error(`usage: build.mjs <${Object.keys(LANGS).filter((x) => x !== "en").join("|")}> [--only prefix,…]`); process.exit(2); }
+if (!lang || !LANGS[lang] || lang === "en") { console.error(`usage: build.mjs <${Object.keys(LANGS).filter((x) => x !== "en").join("|")}> [--only prefix,…] [--drop]`); process.exit(2); }
 const only = (() => { const i = process.argv.indexOf("--only"); return i > 0 ? process.argv[i + 1].split(",").map((s) => s.replace(/^\//, "")) : null; })();
+// --drop: remove the pages of this language whose English page no longer exists (the only pages a run removes)
+const DROP = process.argv.includes("--drop");
 const SITE = "https://recoverystarts.com";
 const OG = { es: "es_LA", pt: "pt_BR", fr: "fr_CA", de: "de_DE", fa: "fa_IR", pl: "pl_PL", sv: "sv_SE", nl: "nl_NL", hi: "hi_IN", ja: "ja_JP", ru: "ru_RU", ar: "ar_AR", tr: "tr_TR", en: "en_US" };
 
@@ -67,7 +75,35 @@ function dataText(v) {
 const ph = readJson(path.join(I18N, lang, "_phrases.json"), null);
 const book = ph ? JSON.stringify({ p: ph.p, r: ph.r ?? [], skip: ph.skip ?? "" }).replace(/</g, "\\u003c") : null;
 const outDir = path.join(ROOT, lang);
-if (!only) fs.rmSync(outDir, { recursive: true, force: true });
+// What is in /<lang>/ now, before anything is written.
+const onDisk = [];
+(function walk(dir) {
+  if (!fs.existsSync(dir)) return;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walk(p); else if (e.name.endsWith(".html")) onDisk.push(path.relative(outDir, p).split(path.sep).join("/"));
+  }
+})(outDir);
+const inScope = (rel) => !only || only.some((p) => rel.startsWith(p));
+// kept: on disk, its English page exists, and this run can't write it whole → it stays exactly as it is
+const kept = new Set(onDisk.filter((rel) => pageIds[rel] && !ready.has(rel)));
+// gone: on disk, and its English page no longer exists → the only pages a run removes, and only with --drop
+const gone = onDisk.filter((rel) => !pageIds[rel] && inScope(rel)).sort();
+if (gone.length) {
+  const say = DROP ? console.log : console.error;
+  say(`${lang}: ${gone.length} page(s) in /${lang}/ have no English page any more (not in i18n/segments/pages.json)${DROP ? ", removed (--drop):" : ":"}`);
+  for (const rel of gone) say(`  /${lang}/${rel}`);
+  if (DROP) {
+    for (const rel of gone) {
+      fs.rmSync(path.join(outDir, rel));
+      // …and the folders that held nothing else
+      for (let d = path.dirname(path.join(outDir, rel)); d !== outDir && fs.readdirSync(d).length === 0; d = path.dirname(d)) fs.rmdirSync(d);
+    }
+  } else if (!only) {
+    console.error(`${lang}: nothing written. A build removes a page only when told to: run again with --drop to remove the page(s) above,\n  or put the English page back and run extract.mjs.`);
+    process.exit(1);
+  } else console.error(`${lang}: left in place (--only removes nothing; a run with --drop removes them).`);
+}
 const L = LANGS[lang];
 let built = 0;
 const globes = new Map();
@@ -100,14 +136,14 @@ for (const rel of Object.keys(pageIds)) {
     const out = walk(data);
     return n ? open + JSON.stringify(out).replace(/<\//g, "<\\/") + close : m;
   });
-  // links to pages that exist in this language: the ones this build can write, and with --only also the ones already on
-  // disk (built earlier; their English may have moved ahead since, but the language's page is still there and live)
+  // links to pages that exist in this language: the ones this build can write, and the kept ones (built earlier; their
+  // English has moved ahead since, but the language's page is still there and live)
   // …and the meeting maps (the same origin, each with its own language switch: ?hl=<lang>): the main map under /meetings/
   // and /online/, and the family, substance, behaviors and balance maps under /family/, /substances/, /behaviors/ and
   // /balance/
   html = html.replace(/(\shref=")(\/[^"]*)"/g, (m, a, url) => {
     const r = relOf(url);
-    if (r && (ready.has(r) || (only && fs.existsSync(path.join(outDir, r))))) return `${a}/${lang}${url}"`;
+    if (r && (ready.has(r) || kept.has(r))) return `${a}/${lang}${url}"`;
     if (/^\/(meetings|online|family|substances|behaviors|balance)(\/|$)/.test(url) && !/[?&]hl=/.test(url)) { const [p, h = ""] = url.split("#"); return `${a}${p}${p.includes("?") ? "&amp;" : "?"}hl=${lang}${h ? "#" + h : ""}"`; }
     return m;
   });
@@ -154,10 +190,10 @@ for (const rel of Object.keys(pageIds)) {
   if (only && !only.some((p) => rel.startsWith(p))) continue;
   const file = path.join(ROOT, rel);
   let html = fs.readFileSync(file, "utf8");
-  // a page this run didn't write but that is still on disk in this language (only with --only: its English has moved
-  // ahead, the older page stays live) keeps its link from the English page
-  const kept = !globes.has(rel) && fs.existsSync(path.join(outDir, rel)) ? { [lang]: `/${lang}${urlOf(rel)}` } : {};
-  const avail = globes.get(rel) ?? { en: urlOf(rel), ...kept, ...Object.fromEntries(Object.entries(other).filter(([, s]) => s.has(rel)).map(([l]) => [l, `/${l}${urlOf(rel)}`])) };
+  // a page this run didn't write but that is still on disk in this language (kept: its English has moved ahead, the
+  // older page stays live; or, with --only, a page outside what this run could write) keeps its link from the English page
+  const stays = !globes.has(rel) && fs.existsSync(path.join(outDir, rel)) ? { [lang]: `/${lang}${urlOf(rel)}` } : {};
+  const avail = globes.get(rel) ?? { en: urlOf(rel), ...stays, ...Object.fromEntries(Object.entries(other).filter(([, s]) => s.has(rel)).map(([l]) => [l, `/${l}${urlOf(rel)}`])) };
   let out = stampGlobe(html, "en", avail);
   out = out.replace(/^[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*" data-i18n>\r?\n/gm, "");
   if (Object.keys(avail).length > 1) {
@@ -170,3 +206,12 @@ const total = Object.keys(pageIds).length;
 // the per-language sitemaps and their index (sitemap.mjs), from what's now on disk
 writeSitemaps({ quiet: true });
 console.log(`${lang}: ${built} pages written to /${lang}/ (${ready.size} of ${total} pages fully translated; ${Object.keys(tr).length} translated segments)`);
+// the kept pages, and why each could not be written
+const keptHere = [...kept].filter(inScope).sort();
+if (keptHere.length) {
+  const untranslated = (rel) => pageIds[rel].filter((id) => tr[id] == null).length;
+  console.log(`${lang}: ${keptHere.length} page(s) kept as they were, their English has segments with no ${lang} yet (the page is the older build, still live):`);
+  for (const rel of keptHere.slice(0, 12)) console.log(`  /${lang}/${rel}  (${untranslated(rel)} untranslated)`);
+  if (keptHere.length > 12) console.log(`  … and ${keptHere.length - 12} more (${keptHere.reduce((n, rel) => n + untranslated(rel), 0)} untranslated segment uses in all; node scripts/i18n/check.mjs ${lang} counts them by part)`);
+}
+if (gone.length && DROP) console.log(`${lang}: ${gone.length} page(s) removed (--drop)`);

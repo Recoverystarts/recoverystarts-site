@@ -1836,5 +1836,29 @@
   "2b2c91303880": "متن ۱۹۳۹ نمی‌گوید چگونه تأمین مالی شد. صفحهٔ حق نشر ویرایش امروز ویرایش اول را از ۱۹۳۹ تا ۱۹۵۵ فهرست می‌کند، و حق نشر اکنون در دست A.A. World Services, Inc. است (ص. iv). پیشگفتار ۱۹۵۵ فقط می‌گوید عزم اعضا «با انتشار این جلد در بهار ۱۹۳۹ به ثمر نشست» (ص. xvii). <0>کتاب بزرگ چرا و چه زمانی نوشته شد؟</0> را ببینید.",
   "0ac591f8ffdf": "شمارهٔ صفحه‌های کتاب بزرگ از ویرایش چهارم انگلیسی (۲۰۰۱) است. <0>Recovery Starts مستقل است و به الکلی‌های گمنام وابسته نیست. نقل‌قول‌ها کوتاه و دارای ارجاع‌اند؛ کتاب بزرگ، P-44،</0> AA به بلوغ می‌رسد <1>و</1> به دیگران برسان <2>© A.A. World Services, Inc. هستند.</2>"
  },
+ "core": {
+  "de9d50e6b77b": "<0>نقشهٔ جلسه‌ها</0>",
+  "bb8608ddb151": "<0>هر جلسه‌ای، هر جایی</0> <1>جلسه‌های آنلاین، هر ساعتی</1> <2>موتور جست‌وجوی کتاب بزرگ</2> <3>گفت‌وگو با Recovery Einstein</3>",
+  "7068b718522e": "پیدا کردن جلسه‌های بهبودی — AA، NA، CMA، GA و بیشتر | Recovery Starts",
+  "d36b2a0a86ff": "فهرست رایگان جلسه‌های بهبودی برای AA، NA، CMA، CA، GA، SAA، Recovery Dharma، SMART Recovery و Celebrate Recovery. همین امروز جلسه‌های حضوری یا آنلاین را پیدا کنید.",
+  "2dfd52ca25da": "پیدا کردن جلسه‌های بهبودی — ۹ انجمن | Recovery Starts",
+  "7f8ce74fbf30": "فهرست رایگان جلسه‌ها برای AA، NA، CMA، CA، GA، SAA، Recovery Dharma، SMART Recovery و Celebrate Recovery.",
+  "449170234744": "جلسه‌ها",
+  "ccaf6385fe87": "شرکت در همهٔ انجمن‌های زیر رایگان است و هیچ‌کس از شما نمی‌خواهد چیزی امضا کنید. چهار انجمن اول فهرست زندهٔ جلسه‌های خود ما را باز می‌کنند — همهٔ جلسه‌هایی که آن انجمن‌ها منتشر می‌کنند، روی یک نقشه. بقیه، جلسه‌یاب خود آن انجمن را باز می‌کنند."
+ },
+ "daily-reflection-1": {
+  "4883fe6d7cc0": "فردا صبح",
+  "7da082a8c21c": "هر روز را با نگاه اینشتین از کتاب بزرگ آغاز کنید — لحظه‌ای آرام پیش از آنکه دنیا پرسروصدا شود.",
+  "5e2f932b0d27": "ایمیل شما",
+  "c94d3175a656": "نشانی ایمیل",
+  "955433839ba4": "برایم بفرستید"
+ },
+ "maps": {
+  "f8db13452d06": "نقشه‌های رایگان جلسه‌ها در سراسر جهان: A.A.، N.A.، C.M.A. و C.A.؛ Al-Anon، Nar-Anon، Gam-Anon، Families Anonymous و Co-Anon برای خانواده‌ها و دوستان؛ M.A.، NicA، D.A.A.، H.A.، Pills A. و DAA UK. نقشهٔ خود را انتخاب کنید.",
+  "ae51bc51b574": "<0><1><2>Al-Anon</2><3>Nar-Anon</3><4>Gam-Anon</4><5>Families Anonymous</5><6>Co-Anon</6></1></0><7>برای خانواده‌ها و دوستان کسی که الکل یا مواد مخدر مصرف می‌کند یا قمار می‌کند</7>",
+  "72fec9e24cce": "Al-Anon · Nar-Anon · Gam-Anon · Families Anonymous · Co-Anon: برای خانواده‌ها و دوستان کسی که الکل یا مواد مخدر مصرف می‌کند یا قمار می‌کند",
+  "00d02f4d5d2c": "جلسه‌های رایگان آنلاین و تلفنی، در هر ساعت: A.A.، N.A.، C.M.A. و C.A.؛ Al-Anon، Nar-Anon، Gam-Anon، Families Anonymous و Co-Anon برای خانواده‌ها و دوستان؛ M.A.، NicA، D.A.A.، H.A.، Pills A. و DAA UK. جلسه‌های خود را انتخاب کنید.",
+  "75130aeed939": "<0><1><2>Al-Anon</2><3>Nar-Anon</3><4>Gam-Anon</4><5>Families Anonymous</5><6>Co-Anon</6></1></0><7>برای خانواده‌ها و دوستان کسی که الکل یا مواد مخدر مصرف می‌کند یا قمار می‌کند</7>"
+ },
  "_note": "Translations whose English segment is no longer on any page (re-extract 2026-11-01, wave jalang1: #444/#448 re-segmented the aa-questions pages with Big Book page links, and the hub links changed). Kept as translation memory for the catch-up; check.mjs and build.mjs skip files starting with _. Grouped by the batch file they came from."
 }

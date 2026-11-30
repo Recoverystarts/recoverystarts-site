@@ -1836,5 +1836,29 @@
   "2b2c91303880": "Le texte de 1939 ne dit pas comment il a été financé. La page de droits d’auteur de l’édition actuelle indique que la première édition court de 1939 à 1955, et les droits d’auteur sont maintenant détenus par A.A. World Services, Inc. (p. iv). L’avant-propos de 1955 dit seulement que la détermination des membres « a porté fruit au printemps 1939 par la publication de ce volume » (p. xvii). Voir <0>Pourquoi le Gros Livre a-t-il été écrit, et quand ?</0>",
   "0ac591f8ffdf": "Les numéros de page du Gros Livre sont ceux de la quatrième édition (2001). <0>Recovery Starts est indépendant et n’est pas affilié aux Alcooliques anonymes. Les citations sont brèves et référencées ; le Gros Livre, le P-44,</0> Le Mouvement des AA devient adulte <1>et</1> Transmets-le <2>sont © A.A. World Services, Inc.</2>"
  },
+ "core": {
+  "de9d50e6b77b": "<0>Carte des réunions</0>",
+  "bb8608ddb151": "<0>Toutes les réunions, partout</0> <1>Réunions en ligne, à toute heure</1> <2>Moteur de recherche du Gros Livre</2> <3>Parler à Recovery Einstein</3>",
+  "7068b718522e": "Trouver des réunions de rétablissement — AA, NA, CMA, GA et plus | Recovery Starts",
+  "d36b2a0a86ff": "Répertoire gratuit de réunions de rétablissement : AA, NA, CMA, CA, GA, SAA, Recovery Dharma, SMART Recovery et Celebrate Recovery. Trouvez une réunion près de chez vous ou en ligne dès aujourd’hui.",
+  "2dfd52ca25da": "Trouver des réunions de rétablissement — 9 fraternités | Recovery Starts",
+  "7f8ce74fbf30": "Répertoire gratuit de réunions : AA, NA, CMA, CA, GA, SAA, Recovery Dharma, SMART Recovery et Celebrate Recovery.",
+  "449170234744": "Les salles",
+  "ccaf6385fe87": "Chaque fraternité ci-dessous est gratuite, et personne ne vous demandera de signer quoi que ce soit. Les quatre premières ouvrent nos propres listes de réunions à jour — toutes les réunions que ces fraternités publient, sur une seule carte. Les autres ouvrent l’outil de recherche de la fraternité elle-même."
+ },
+ "daily-reflection-1": {
+  "4883fe6d7cc0": "Demain matin",
+  "7da082a8c21c": "Commencez chaque journée avec le regard d’Einstein tiré du Gros Livre — un moment de calme avant que le monde ne devienne bruyant.",
+  "5e2f932b0d27": "votre courriel",
+  "c94d3175a656": "Adresse courriel",
+  "955433839ba4": "Envoyez-le-moi"
+ },
+ "maps": {
+  "f8db13452d06": "Des cartes de réunions gratuites, dans le monde entier : A.A., N.A., C.M.A. et C.A. ; Al-Anon, Nar-Anon, Gam-Anon, Families Anonymous et Co-Anon pour les familles et les amis ; M.A., NicA, D.A.A., H.A., Pills A. et DAA UK. Choisissez la vôtre.",
+  "ae51bc51b574": "<0><1><2>Al-Anon</2><3>Nar-Anon</3><4>Gam-Anon</4><5>Families Anonymous</5><6>Co-Anon</6></1></0><7>Pour les familles et les amis d’une personne qui boit, consomme des drogues ou joue à des jeux d’argent</7>",
+  "72fec9e24cce": "Al-Anon · Nar-Anon · Gam-Anon · Families Anonymous · Co-Anon: Pour les familles et les amis d’une personne qui boit, consomme des drogues ou joue à des jeux d’argent",
+  "00d02f4d5d2c": "Des réunions gratuites en ligne et par téléphone, à toute heure : A.A., N.A., C.M.A. et C.A. ; Al-Anon, Nar-Anon, Gam-Anon, Families Anonymous et Co-Anon pour les familles et les amis ; M.A., NicA, D.A.A., H.A., Pills A. et DAA UK. Choisissez les vôtres.",
+  "75130aeed939": "<0><1><2>Al-Anon</2><3>Nar-Anon</3><4>Gam-Anon</4><5>Families Anonymous</5><6>Co-Anon</6></1></0><7>Pour les familles et les amis d’une personne qui boit, consomme des drogues ou joue à des jeux d’argent</7>"
+ },
  "_note": "Translations whose English segment is no longer on any page (re-extract 2026-11-01, wave jalang1: #444/#448 re-segmented the aa-questions pages with Big Book page links, and the hub links changed). Kept as translation memory for the catch-up; check.mjs and build.mjs skip files starting with _. Grouped by the batch file they came from."
 }

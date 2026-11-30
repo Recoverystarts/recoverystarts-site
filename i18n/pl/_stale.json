@@ -1836,5 +1836,29 @@
   "2b2c91303880": "Tekst z 1939 roku nie mówi, jak go sfinansowano. Strona redakcyjna dzisiejszego wydania podaje, że pierwsze wydanie ukazywało się w latach 1939–1955, a prawa autorskie należą dziś do A.A. World Services, Inc. (s. iv). Przedmowa z 1955 roku mówi tylko, że determinacja członków „wydała owoc wiosną 1939 roku w postaci publikacji tej książki” (s. xvii). Zobacz <0>Dlaczego i kiedy napisano Wielką Księgę?</0>",
   "0ac591f8ffdf": "Numery stron Wielkiej Księgi pochodzą z czwartego wydania (2001). <0>Serwis Recovery Starts jest niezależny i niezwiązany z Anonimowymi Alkoholikami. Cytaty są krótkie i opatrzone źródłem; Wielka Księga, P-44,</0> Anonimowi Alkoholicy wkraczają w dojrzałość <1>oraz</1> Przekaż dalej <2>są © A.A. World Services, Inc.</2>"
  },
+ "core": {
+  "de9d50e6b77b": "<0>Mapa mityngów</0>",
+  "bb8608ddb151": "<0>Każdy mityng, wszędzie</0> <1>Mityngi online o każdej porze</1> <2>Wyszukiwarka Wielkiej Księgi</2> <3>Porozmawiaj z Recovery Einsteinem</3>",
+  "7068b718522e": "Znajdź mityngi – AA, NA, CMA, GA i inne | Recovery Starts",
+  "d36b2a0a86ff": "Bezpłatny katalog mityngów AA, NA, CMA, CA, GA, SAA, Recovery Dharma, SMART Recovery i Celebrate Recovery. Znajdź mityng w okolicy albo online jeszcze dziś.",
+  "2dfd52ca25da": "Znajdź mityngi – 9 wspólnot | Recovery Starts",
+  "7f8ce74fbf30": "Bezpłatny katalog mityngów AA, NA, CMA, CA, GA, SAA, Recovery Dharma, SMART Recovery i Celebrate Recovery.",
+  "449170234744": "Sale mityngowe",
+  "ccaf6385fe87": "Udział w każdej z poniższych wspólnot jest bezpłatny i nikt nie poprosi cię o podpisanie czegokolwiek. Pierwsze cztery otwierają nasze własne aktualne wykazy mityngów – każdy mityng, który te wspólnoty publikują, na jednej mapie. Pozostałe otwierają wyszukiwarkę danej wspólnoty."
+ },
+ "daily-reflection-1": {
+  "4883fe6d7cc0": "Jutro rano",
+  "7da082a8c21c": "Zaczynaj każdy dzień od spojrzenia Einsteina opartego na Wielkiej Księdze – chwili ciszy, zanim świat zrobi się głośny.",
+  "5e2f932b0d27": "twój e-mail",
+  "c94d3175a656": "Adres e-mail",
+  "955433839ba4": "Wyślij mi"
+ },
+ "maps": {
+  "f8db13452d06": "Bezpłatne mapy mityngów na całym świecie: A.A., N.A., C.M.A. i C.A.; Al-Anon, Nar-Anon, Gam-Anon, Families Anonymous i Co-Anon dla rodzin i przyjaciół; M.A., NicA, D.A.A., H.A., Pills A. i DAA UK. Wybierz swoją.",
+  "ae51bc51b574": "<0><1><2>Al-Anon</2><3>Nar-Anon</3><4>Gam-Anon</4><5>Families Anonymous</5><6>Co-Anon</6></1></0><7>Dla rodzin i przyjaciół osób, które piją, biorą narkotyki lub uprawiają hazard</7>",
+  "72fec9e24cce": "Al-Anon · Nar-Anon · Gam-Anon · Families Anonymous · Co-Anon: Dla rodzin i przyjaciół osób, które piją, biorą narkotyki lub uprawiają hazard",
+  "00d02f4d5d2c": "Bezpłatne mityngi online i telefoniczne, o każdej porze: A.A., N.A., C.M.A. i C.A.; Al-Anon, Nar-Anon, Gam-Anon, Families Anonymous i Co-Anon dla rodzin i przyjaciół; M.A., NicA, D.A.A., H.A., Pills A. i DAA UK. Wybierz swoje.",
+  "75130aeed939": "<0><1><2>Al-Anon</2><3>Nar-Anon</3><4>Gam-Anon</4><5>Families Anonymous</5><6>Co-Anon</6></1></0><7>Dla rodzin i przyjaciół osób, które piją, biorą narkotyki lub uprawiają hazard</7>"
+ },
  "_note": "Translations whose English segment is no longer on any page (re-extract 2026-11-01, wave jalang1: #444/#448 re-segmented the aa-questions pages with Big Book page links, and the hub links changed). Kept as translation memory for the catch-up; check.mjs and build.mjs skip files starting with _. Grouped by the batch file they came from."
 }

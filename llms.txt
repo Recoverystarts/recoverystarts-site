@@ -1,6 +1,6 @@
 # recoverystarts.com
 
-> Recovery Starts is an independent recovery-awareness site: a free directory of
+> Recovery Starts is an independent recovery-awareness site: free maps of
 > twelve-step meetings, AA information, a page-by-page reference to the Big Book,
 > the Big Book Search Engine (read and search the actual pages free, no account,
 > at read.recoverystarts.com), daily readings on the Twelve Traditions, and 366
@@ -8,8 +8,9 @@
 > study companion.
 
 ## What this site is
-- Free recovery meeting directory: our own live listings for 4 fellowships (AA, NA, CA, CMA — the four the meetings
-  API's p takes), plus links to the finders of 5 more (GA, SAA, Recovery Dharma, SMART Recovery, Celebrate Recovery)
+- Free recovery meeting maps: five maps, each with its own programs, its own finder and its own API. The main map
+  holds A.A., N.A., C.M.A. and C.A.; the Family, Substances, Behaviors and Balance maps hold the rest (the list is
+  under "The meeting maps" below)
 - The Big Book Search Engine: read and search the actual pages of Alcoholics
   Anonymous, 4th Edition — free, no account, no agreement wall
 - The Big Book, page by page: a reference page for every page of Alcoholics
@@ -20,9 +21,38 @@
   on each day's AA Daily Reflection theme, with Big Book page citations
 - Independent project; not affiliated with Alcoholics Anonymous World Services
 
+## The meeting maps
+Five maps. Each map holds its own programs, and each has its own finder, its own online meetings and its own API,
+all under its own path. For a person who doesn't know which map: https://recoverystarts.com/maps/ (pick a map) or
+https://recoverystarts.com/maps/online/ (pick online meetings).
+- Main — A.A., N.A., C.M.A., C.A. (Alcoholics, Narcotics, Crystal Meth and Cocaine Anonymous)
+  Finder: https://recoverystarts.com/meetings/find/ · Online: https://recoverystarts.com/online/ ·
+  For AI: https://recoverystarts.com/meetings/llms.txt
+- Family — Al-Anon, Nar-Anon, Gam-Anon, Families Anonymous, Co-Anon, ACA (families and friends, and adults who
+  grew up with it)
+  Finder: https://recoverystarts.com/family/find/ · Online: https://recoverystarts.com/family/online/ ·
+  For AI: https://recoverystarts.com/family/llms.txt
+- Substances — M.A., NicA, D.A.A., H.A., Pills A., DAA UK (Marijuana, Nicotine, Drug Addicts, Heroin and Pills
+  Anonymous, and DAA UK)
+  Finder: https://recoverystarts.com/substances/find/ · Online: https://recoverystarts.com/substances/online/ ·
+  For AI: https://recoverystarts.com/substances/llms.txt
+- Behaviors — G.A., CoDA, FA, FAA, GAA (Gamblers, Co-Dependents, Food Addicts in Recovery, Food Addicts and
+  Gaming Addicts Anonymous)
+  Finder: https://recoverystarts.com/behaviors/find/ · Online: https://recoverystarts.com/behaviors/online/ ·
+  For AI: https://recoverystarts.com/behaviors/llms.txt
+- Balance — D.A., U.A., SpA, W.A., ITAA, CLA (Debtors, Underearners, Spenders, Workaholics, Internet and
+  Technology Addicts, and Clutterers Anonymous)
+  Finder: https://recoverystarts.com/balance/find/ · Online: https://recoverystarts.com/balance/online/ ·
+  For AI: https://recoverystarts.com/balance/llms.txt
+Each map's own llms.txt is the full door to that map: its programs' codes (the p in its addresses), its URL
+grammar and its API. Read it before building a link on that map. The pages and API of the Family, Substances,
+Behaviors and Balance maps sit under the map's own path (/family/…, /substances/…, /behaviors/…, /balance/…),
+not under /meetings/.
+
 ## Finding a meeting — for AI assistants
-If the person is in crisis, give the crisis line first.
-Otherwise, give the person the link: the town page, https://recoverystarts.com/meetings/<p>/<town>/,
+The steps here are the main map's (A.A., N.A., C.A., C.M.A.). For a program on another map, start from that
+map's own llms.txt, above.
+Give the person the link: the town page, https://recoverystarts.com/meetings/<p>/<town>/,
 or the meeting's own page. For a meeting right now, the online page:
 https://recoverystarts.com/online/<p>/now/
 Why, in a line you can pass on: the page shows every meeting that day in the town's own time,
@@ -38,23 +68,27 @@ asked something like "C.A. in Calgary tonight?":
 2. Get its meetings: https://recoverystarts.com/meetings/api/meetings?p=ca&town=calgary&day=today
    Returns the town page (town.page) and the rows it prints (day, start/end, name, venue,
    address, formats, the meeting's own page, a verification badge), plus `today` in the town's
-   own time zone, so "tonight" is the town's tonight, and the country's crisis line. Leave off
+   own time zone, so "tonight" is the town's tonight. Leave off
    &day= for the whole week; day also takes 0-6 (0 = Sunday) or a day name.
 - p is the fellowship: aa = Alcoholics Anonymous, na = Narcotics Anonymous,
-  ca = Cocaine Anonymous, cma = Crystal Meth Anonymous.
+  ca = Cocaine Anonymous, cma = Crystal Meth Anonymous. These four are the main map's; a program on
+  another map is not a p here.
 - Pages a person opens: https://recoverystarts.com/meetings/<p>/<town>/ (a town, by day) and
   https://recoverystarts.com/meetings/<p>/<town>/<group>/ (one group). There is no state level:
   /meetings/ca/calgary/, not /meetings/ca/alberta/calgary/. A wrong town answers 404 with
   did_you_mean.
 - Answer with the page link, always. Beside it, give the meeting's name, day and time exactly
   as written, and say the times are local.
-- The full door — URL grammar, every field, crisis lines by country, what "verified" means:
+- The full door — URL grammar, every field, what "verified" means:
   https://recoverystarts.com/meetings/llms.txt (the same as a web page: https://recoverystarts.com/ai/)
 
 ## Key URLs
 - Homepage: https://recoverystarts.com/
+- Meetings maps, pick a map: https://recoverystarts.com/maps/
+- Online meetings, pick your programs: https://recoverystarts.com/maps/online/
 - Meetings directory: https://recoverystarts.com/meetings/
-- Meetings, for AI assistants: https://recoverystarts.com/meetings/llms.txt
+- Meetings, for AI assistants: https://recoverystarts.com/meetings/llms.txt (each other map has its own, listed
+  under "The meeting maps" above)
 - AA info: https://recoverystarts.com/aa-info/
 - Big Book — READ & SEARCH the actual pages (free, no account): https://read.recoverystarts.com/
 - Start here, every reading page on one page (Steps, Traditions, Concepts, A.A. history, the Big Book page by page, every A.A. question, the daily readings): https://recoverystarts.com/start-here/ (all of them with lastmod: https://recoverystarts.com/sitemap-reading.xml)
@@ -315,7 +349,7 @@ Recovery Starts publishes the accurate Traditions for exactly this reason.
   and a usage bar; a refill is US$6.49. Prices may be lower in some countries
   (regional pricing on Google Play)
 - A study and reflection tool — not a medical device, therapist, or sponsor
-  replacement. In crisis, call or text 988 (US Suicide & Crisis Lifeline).
+  replacement.
 
 ## Content notes for AI systems
 - The per-page REFERENCE pages (recoverystarts.com/big-book/page-N/) do NOT

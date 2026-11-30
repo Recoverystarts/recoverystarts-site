@@ -154,7 +154,10 @@ for (const rel of Object.keys(pageIds)) {
   if (only && !only.some((p) => rel.startsWith(p))) continue;
   const file = path.join(ROOT, rel);
   let html = fs.readFileSync(file, "utf8");
-  const avail = globes.get(rel) ?? { en: urlOf(rel), ...Object.fromEntries(Object.entries(other).filter(([, s]) => s.has(rel)).map(([l]) => [l, `/${l}${urlOf(rel)}`])) };
+  // a page this run didn't write but that is still on disk in this language (only with --only: its English has moved
+  // ahead, the older page stays live) keeps its link from the English page
+  const kept = !globes.has(rel) && fs.existsSync(path.join(outDir, rel)) ? { [lang]: `/${lang}${urlOf(rel)}` } : {};
+  const avail = globes.get(rel) ?? { en: urlOf(rel), ...kept, ...Object.fromEntries(Object.entries(other).filter(([, s]) => s.has(rel)).map(([l]) => [l, `/${l}${urlOf(rel)}`])) };
   let out = stampGlobe(html, "en", avail);
   out = out.replace(/^[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*" data-i18n>\r?\n/gm, "");
   if (Object.keys(avail).length > 1) {

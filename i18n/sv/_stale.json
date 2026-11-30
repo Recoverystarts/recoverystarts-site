@@ -1836,5 +1836,29 @@
   "2b2c91303880": "Texten från 1939 berättar inte hur den finansierades. Copyrightsidan i dagens upplaga anger att första upplagan löpte från 1939 till 1955, och upphovsrätten innehas nu av A.A. World Services, Inc. (s. iv). Förordet från 1955 säger bara att medlemmarnas beslutsamhet ”bar frukt våren 1939 genom utgivningen av denna volym” (s. xvii). Se <0>Varför skrevs Stora Boken, och när?</0>",
   "0ac591f8ffdf": "Sidnumren i Stora Boken är från fjärde upplagan (2001). <0>Recovery Starts är oberoende och inte knutet till Anonyma Alkoholister. Citaten är korta och har angiven källa; Stora Boken, P-44,</0> AA blir myndigt <1>och</1> För det vidare <2>är © A.A. World Services, Inc.</2>"
  },
+ "core": {
+  "de9d50e6b77b": "<0>Möteskarta</0>",
+  "bb8608ddb151": "<0>Vilket möte som helst, var som helst</0> <1>Onlinemöten, när som helst</1> <2>Sökmotor för Stora Boken</2> <3>Prata med Recovery Einstein</3>",
+  "7068b718522e": "Hitta möten för tillfrisknande – AA, NA, CMA, GA med flera | Recovery Starts",
+  "d36b2a0a86ff": "Kostnadsfri möteskatalog för AA, NA, CMA, CA, GA, SAA, Recovery Dharma, SMART Recovery och Celebrate Recovery. Hitta möten nära dig eller online idag.",
+  "2dfd52ca25da": "Hitta möten för tillfrisknande – 9 gemenskaper | Recovery Starts",
+  "7f8ce74fbf30": "Kostnadsfri möteskatalog för AA, NA, CMA, CA, GA, SAA, Recovery Dharma, SMART Recovery och Celebrate Recovery.",
+  "449170234744": "Mötena",
+  "ccaf6385fe87": "Alla gemenskaper nedan är gratis att gå till, och ingen kommer att be dig skriva under något. De fyra första öppnar våra egna aktuella möteslistor – alla möten som de gemenskaperna publicerar, på en och samma karta. De övriga öppnar gemenskapens egen mötessökning."
+ },
+ "daily-reflection-1": {
+  "4883fe6d7cc0": "I morgon bitti",
+  "7da082a8c21c": "Börja varje dag med Einsteins perspektiv från Stora Boken – en&nbsp;stilla stund innan världen blir högljudd.",
+  "5e2f932b0d27": "din e-postadress",
+  "c94d3175a656": "E-postadress",
+  "955433839ba4": "Skicka den till mig"
+ },
+ "maps": {
+  "f8db13452d06": "Kostnadsfria möteskartor för hela världen: A.A., N.A., C.M.A. och C.A.; Al-Anon, Nar-Anon, Gam-Anon, Families Anonymous och Co-Anon för anhöriga och vänner; M.A., NicA, D.A.A., H.A., Pills A. och DAA UK. Välj din.",
+  "ae51bc51b574": "<0><1><2>Al-Anon</2><3>Nar-Anon</3><4>Gam-Anon</4><5>Families Anonymous</5><6>Co-Anon</6></1></0><7>För anhöriga och vänner till någon som dricker, använder droger eller spelar om pengar</7>",
+  "72fec9e24cce": "Al-Anon · Nar-Anon · Gam-Anon · Families Anonymous · Co-Anon: För anhöriga och vänner till någon som dricker, använder droger eller spelar om pengar",
+  "00d02f4d5d2c": "Kostnadsfria möten online och per telefon, dygnet runt: A.A., N.A., C.M.A. och C.A.; Al-Anon, Nar-Anon, Gam-Anon, Families Anonymous och Co-Anon för anhöriga och vänner; M.A., NicA, D.A.A., H.A., Pills A. och DAA UK. Välj dina.",
+  "75130aeed939": "<0><1><2>Al-Anon</2><3>Nar-Anon</3><4>Gam-Anon</4><5>Families Anonymous</5><6>Co-Anon</6></1></0><7>För anhöriga och vänner till någon som dricker, använder droger eller spelar om pengar</7>"
+ },
  "_note": "Translations whose English segment is no longer on any page (re-extract 2026-11-01, wave jalang1: #444/#448 re-segmented the aa-questions pages with Big Book page links, and the hub links changed). Kept as translation memory for the catch-up; check.mjs and build.mjs skip files starting with _. Grouped by the batch file they came from."
 }

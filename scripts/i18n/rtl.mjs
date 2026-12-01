@@ -52,7 +52,7 @@ html[dir="rtl"] .rs-langs a[lang],html[dir="rtl"] .rs-here,html[dir="rtl"] bdi{u
 
 const ARROWS = { "→": "←", "←": "→", "›": "‹", "‹": "›", "⟶": "⟵", "⟵": "⟶", "▸": "◂", "◂": "▸", "▶": "◀", "◀": "▶", "↗": "↖", "↖": "↗" };
 const swapArrows = (s) => s.replace(/[→←›‹⟶⟵▸◂▶◀↗↖]/g, (c) => ARROWS[c]);
-// ar is not here: Arabic on this site keeps Western 0–9, so its text gets the arrows turned and nothing else
+// ar and he are not here: Arabic and Hebrew on this site keep Western 0–9, so their text gets the arrows turned and nothing else
 const DIGITS = { fa: "۰۱۲۳۴۵۶۷۸۹" };
 // numbers a reader dials, left in Latin digits (the crisis lines: 988 Canada and U.S., Iran's 123 / 1480 / 115) —
 // unless the words just before make it a page ("صفحهٔ ۱۲۳")
@@ -71,14 +71,14 @@ function localDigits(s, lang) {
     return tok.replace(/\d/g, (d) => D[+d]);
   });
 }
-// ar: a Latin abbreviation ending in a period (A.A., N.A., A.A.W.S.) inside Arabic text shows as ".A.A", because the
+// ar, he: a Latin abbreviation ending in a period (A.A., N.A., A.A.W.S.) inside Arabic or Hebrew text shows as ".A.A", because the
 // bidi algorithm gives the last period to the right-to-left run. A left-to-right mark (U+200E) after it keeps the period
 // with its letters, added at build time. fa is left out.
-const LRM_AFTER = { ar: true };
+const LRM_AFTER = { ar: true, he: true };
 const lrm = (s, lang) => (LRM_AFTER[lang] ? s.replace(/(?<![A-Za-z.])((?:[A-Z]\.){2,})(?!\u200e)/g, "$1\u200e") : s);
 // a number range ("pp. 44–57", "7:00–8:30") in right-to-left text shows reversed (57–44): the dash is neutral. A
 // left-to-right mark either side of an en/em dash between two digits keeps the range in reading order. fa is left out.
-const RANGE_LRM = { ar: true };
+const RANGE_LRM = { ar: true, he: true };
 const ranges = (s, lang) => (RANGE_LRM[lang] ? s.replace(/(\d)\u200e?([\u2013\u2014])\u200e?(?=\d)/g, "$1\u200e$2\u200e") : s);
 export const localText = (s, lang) => ranges(lrm(localDigits(swapArrows(s), lang), lang), lang);
 

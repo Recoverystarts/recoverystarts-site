@@ -29,7 +29,7 @@ const HEALTH = `<meta name="health-directed-treatment" content="true">`;
 // identify a reader's health, route to services or give individual direction likely don't need it.
 // Not tagged either: /about/, /privacy/, /add-meeting/, 404.html.
 const HEALTH_SECTIONS = new Set(["meetings", "maps", "download", "index.html"]);
-const LANG_DIR = /^(ar|de|es|fa|fr|hi|ja|nl|pl|pt|ru|sv|tr)\//;
+const LANG_DIR = /^(ar|de|es|fa|fr|he|hi|ja|nl|pl|pt|ru|sv|tr)\//;
 const ADS_JS = /<script src="\/ads\.js"[^>]*><\/script>/g;
 
 const isHealthPage = (rel) => HEALTH_SECTIONS.has(rel.replace(LANG_DIR, "").split("/")[0]);

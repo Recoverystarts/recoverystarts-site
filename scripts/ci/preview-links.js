@@ -16,7 +16,7 @@ const PREVIEW = (process.argv[2] || "").replace(/\/$/, "");
 if (!/^https:\/\/[a-z0-9-]+\.recoverystarts-site\.pages\.dev$/.test(PREVIEW)) { console.log("::error::usage: preview-links.js https://<id>.recoverystarts-site.pages.dev"); process.exit(1); }
 const LIVE = "https://recoverystarts.com";
 const DIST = path.join(__dirname, "..", "..", "dist");
-const LANGS = ["de", "es", "fa", "fr", "hi", "ja", "nl", "pl", "pt", "ru", "sv", "ar", "tr"];
+const LANGS = ["de", "es", "fa", "fr", "hi", "ja", "nl", "pl", "pt", "ru", "sv", "ar", "tr", "he"];
 // paths served by the meetings, family, substances and behaviors Workers, not by Pages (the behaviors Worker also
 // serves /balance)
 const MAP_ROUTE = /^\/(meetings\/(aa|na|ca|cma|find|online|ai|try|about-this-data|tonight)(\/|$)|online(\/|$)|family(\/|$)|substances(\/|$)|behaviors(\/|$)|balance(\/|$))/;

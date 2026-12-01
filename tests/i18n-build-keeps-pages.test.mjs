@@ -142,7 +142,7 @@ test("build: a page whose English is gone stops the run until --drop", { skip: !
 
 // site-check.js on a temp git repo: `n` English pages, each with a copy in every language, committed; then dist/ built
 // from an edited working tree
-const CHECK_LANGS = ["de", "es", "fa", "fr", "hi", "ja", "nl", "pl", "pt", "ru", "sv", "ar", "tr"];
+const CHECK_LANGS = ["de", "es", "fa", "fr", "hi", "ja", "nl", "pl", "pt", "ru", "sv", "ar", "tr", "he"];
 function repo(n) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "rs-check-"));
   write(root, "scripts/ci/site-check.js", fs.readFileSync(path.join(REPO, "scripts", "ci", "site-check.js"), "utf8"));

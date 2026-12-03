@@ -50,6 +50,9 @@
 .btn-in:hover{color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.24) inset,0 10px 40px rgba(139,92,246,.55)}
 .btn-on{background:#2DD4BF;color:#042F2E;box-shadow:0 8px 30px rgba(45,212,191,.38)}
 .btn-on:hover{background:#5EEAD4;color:#042F2E}
+.doors .btn.off{background:transparent;box-shadow:none;border:1.5px solid}
+.btn-in.off{border-color:#8B5CF6;color:#C4B5FD}.btn-in.off:hover{background:rgba(139,92,246,.14);color:#DDD6FE}
+.btn-on.off{border-color:#2DD4BF;color:#5EEAD4}.btn-on.off:hover{background:rgba(45,212,191,.12);color:#99F6E4}
 @media (max-width:480px){.doors .btn{flex:1 1 0}}
 /* the five map cards */
 .home-maps{padding:1rem 0 2.5rem}
@@ -155,7 +158,7 @@ html.pk-lock{overflow:hidden}
     <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu" onclick="document.querySelector('.nav-links').classList.toggle('open');this.setAttribute('aria-expanded',document.querySelector('.nav-links').classList.contains('open'))">☰</button>
     <ul class="nav-links" id="nav-menu">
       <li><a href="/" class="nav-cta nav-cta-map">Meetings Map</a></li>
-      <li><a href="/online/" class="nav-cta nav-cta-online">Online Meetings</a></li>
+      <li><a href="/#online" class="nav-cta nav-cta-online">Online Meetings</a></li>
       <li class="nav-group-start nav-util"><a href="/add-meeting/" class="nav-add-meeting">Add a Meeting</a></li>
       <li class="nav-app"><a href="/download/" class="nav-cta">Get the App</a></li>
     </ul>
@@ -167,7 +170,7 @@ html.pk-lock{overflow:hidden}
   <div class="pk-ov" id="pick" role="dialog" aria-modal="true" aria-labelledby="pick-h" hidden>
     <div class="pk-in">
       <div class="pk-head"><h2 id="pick-h">Pick your map</h2><button type="button" class="pk-x" id="pk-x" aria-label="Close">✕</button></div>
-      <div class="doors"><a class="btn btn-in" href="#pick-maps">In person</a><a class="btn btn-on" href="/online/">Online</a></div>
+      <div class="doors" role="group" aria-label="Meetings"><a class="btn btn-in" href="#in-person" data-mode="in" aria-pressed="true">In person</a><a class="btn btn-on off" href="#online" data-mode="on" aria-pressed="false">Online</a></div>
       <div class="maps" id="pick-maps"></div>
     </div>
   </div>
@@ -180,30 +183,30 @@ html.pk-lock{overflow:hidden}
       <p class="eyebrow"><span class="pulse"></span> Free · No sign-up · Night or day</p>
       <h1>AA, NA, Al-Anon meetings &amp; more</h1>
       <p class="lede">AA, NA, Al-Anon and more, in person and online. An independent directory: every meeting links straight to the website that lists it, and we&rsquo;re not part of any group listed here.</p>
-      <div class="doors"><a class="btn btn-in" href="#maps">In person</a><a class="btn btn-on" href="/online/">Online</a></div>
+      <div class="doors" data-scroll role="group" aria-label="Meetings"><a class="btn btn-in" href="#in-person" data-mode="in" aria-pressed="true">In person</a><a class="btn btn-on off" href="#online" data-mode="on" aria-pressed="false">Online</a></div>
     </section>
 
     <section class="home-maps" aria-label="Meeting maps">
       <div class="maps" id="maps">
         <div class="mapcard" style="--c:#8B5CF6">
-          <a class="mc-top" href="/meetings/find/"><span class="mc-dot"></span><span class="mc-name">Main map</span><span class="mc-go" aria-hidden="true">→</span></a>
-          <div class="mc-pills"><a href="/meetings/find/#p=aa" translate="no">A.A.</a><a href="/meetings/find/#p=na" translate="no">N.A.</a><a href="/meetings/find/#p=cma" translate="no">C.M.A.</a><a href="/meetings/find/#p=ca" translate="no">C.A.</a></div>
+          <a class="mc-top" href="/meetings/find/" data-in="/meetings/find/" data-on="/online/"><span class="mc-dot"></span><span class="mc-name">Main map</span><span class="mc-go" aria-hidden="true">→</span></a>
+          <div class="mc-pills"><a href="/meetings/find/#p=aa" data-in="/meetings/find/#p=aa" data-on="/online/aa/" translate="no">A.A.</a><a href="/meetings/find/#p=na" data-in="/meetings/find/#p=na" data-on="/online/na/" translate="no">N.A.</a><a href="/meetings/find/#p=cma" data-in="/meetings/find/#p=cma" data-on="/online/cma/" translate="no">C.M.A.</a><a href="/meetings/find/#p=ca" data-in="/meetings/find/#p=ca" data-on="/online/ca/" translate="no">C.A.</a></div>
         </div>
         <div class="mapcard" style="--c:#F59E0B">
-          <a class="mc-top" href="/family/find/"><span class="mc-dot"></span><span class="mc-name">Family &amp; friends</span><span class="mc-go" aria-hidden="true">→</span></a>
-          <div class="mc-pills"><a href="/family/find/#p=al-anon" translate="no">Al-Anon</a><a href="/family/find/#p=nar-anon" translate="no">Nar-Anon</a><a href="/family/find/#p=gam-anon" translate="no">Gam-Anon</a><a href="/family/find/#p=families-anonymous" translate="no">Families A.</a><a href="/family/find/#p=co-anon" translate="no">Co-Anon</a><a href="/family/find/#p=aca" translate="no">ACA</a></div>
+          <a class="mc-top" href="/family/find/" data-in="/family/find/" data-on="/family/online/"><span class="mc-dot"></span><span class="mc-name">Family &amp; friends</span><span class="mc-go" aria-hidden="true">→</span></a>
+          <div class="mc-pills"><a href="/family/find/#p=al-anon" data-in="/family/find/#p=al-anon" data-on="/family/online/al-anon/" translate="no">Al-Anon</a><a href="/family/find/#p=nar-anon" data-in="/family/find/#p=nar-anon" data-on="/family/online/nar-anon/" translate="no">Nar-Anon</a><a href="/family/find/#p=gam-anon" data-in="/family/find/#p=gam-anon" data-on="/family/online/gam-anon/" translate="no">Gam-Anon</a><a href="/family/find/#p=families-anonymous" data-in="/family/find/#p=families-anonymous" data-on="/family/online/families-anonymous/" translate="no">Families A.</a><a href="/family/find/#p=co-anon" data-in="/family/find/#p=co-anon" data-on="/family/online/co-anon/" translate="no">Co-Anon</a><a href="/family/find/#p=aca" data-in="/family/find/#p=aca" data-on="/family/online/aca/" translate="no">ACA</a></div>
         </div>
         <div class="mapcard" style="--c:#10B981">
-          <a class="mc-top" href="/substances/find/"><span class="mc-dot"></span><span class="mc-name">Substances</span><span class="mc-go" aria-hidden="true">→</span></a>
-          <div class="mc-pills"><a href="/substances/find/#p=ma" translate="no">M.A.</a><a href="/substances/find/#p=nica" translate="no">NicA</a><a href="/substances/find/#p=daa" translate="no">D.A.A.</a><a href="/substances/find/#p=ha" translate="no">H.A.</a><a href="/substances/find/#p=pa" translate="no">Pills A.</a><a href="/substances/find/#p=daauk" translate="no">DAA UK</a></div>
+          <a class="mc-top" href="/substances/find/" data-in="/substances/find/" data-on="/substances/online/"><span class="mc-dot"></span><span class="mc-name">Substances</span><span class="mc-go" aria-hidden="true">→</span></a>
+          <div class="mc-pills"><a href="/substances/find/#p=ma" data-in="/substances/find/#p=ma" data-on="/substances/online/ma/" translate="no">M.A.</a><a href="/substances/find/#p=nica" data-in="/substances/find/#p=nica" data-on="/substances/online/nica/" translate="no">NicA</a><a href="/substances/find/#p=daa" data-in="/substances/find/#p=daa" data-on="/substances/online/daa/" translate="no">D.A.A.</a><a href="/substances/find/#p=ha" data-in="/substances/find/#p=ha" data-on="/substances/online/ha/" translate="no">H.A.</a><a href="/substances/find/#p=pa" data-in="/substances/find/#p=pa" data-on="/substances/online/pa/" translate="no">Pills A.</a><a href="/substances/find/#p=daauk" data-in="/substances/find/#p=daauk" data-on="/substances/online/daauk/" translate="no">DAA UK</a></div>
         </div>
         <div class="mapcard" style="--c:#3B82F6">
-          <a class="mc-top" href="/behaviors/find/"><span class="mc-dot"></span><span class="mc-name">Behaviors</span><span class="mc-go" aria-hidden="true">→</span></a>
-          <div class="mc-pills"><a href="/behaviors/find/#p=ga" translate="no">G.A.</a><a href="/behaviors/find/#p=coda" translate="no">CoDA</a><a href="/behaviors/find/#p=fa" translate="no">FA</a><a href="/behaviors/find/#p=faa" translate="no">FAA</a><a href="/behaviors/find/#p=gaa" translate="no">GAA</a></div>
+          <a class="mc-top" href="/behaviors/find/" data-in="/behaviors/find/" data-on="/behaviors/online/"><span class="mc-dot"></span><span class="mc-name">Behaviors</span><span class="mc-go" aria-hidden="true">→</span></a>
+          <div class="mc-pills"><a href="/behaviors/find/#p=ga" data-in="/behaviors/find/#p=ga" data-on="/behaviors/online/ga/" translate="no">G.A.</a><a href="/behaviors/find/#p=coda" data-in="/behaviors/find/#p=coda" data-on="/behaviors/online/coda/" translate="no">CoDA</a><a href="/behaviors/find/#p=fa" data-in="/behaviors/find/#p=fa" data-on="/behaviors/online/fa/" translate="no">FA</a><a href="/behaviors/find/#p=faa" data-in="/behaviors/find/#p=faa" data-on="/behaviors/online/faa/" translate="no">FAA</a><a href="/behaviors/find/#p=gaa" data-in="/behaviors/find/#p=gaa" data-on="/behaviors/online/gaa/" translate="no">GAA</a></div>
         </div>
         <div class="mapcard" style="--c:#EC4899">
-          <a class="mc-top" href="/balance/find/"><span class="mc-dot"></span><span class="mc-name">Balance</span><span class="mc-go" aria-hidden="true">→</span></a>
-          <div class="mc-pills"><a href="/balance/find/#p=da" translate="no">D.A.</a><a href="/balance/find/#p=ua" translate="no">U.A.</a><a href="/balance/find/#p=spa" translate="no">SpA</a><a href="/balance/find/#p=wa" translate="no">W.A.</a><a href="/balance/find/#p=itaa" translate="no">ITAA</a><a href="/balance/find/#p=cla" translate="no">CLA</a></div>
+          <a class="mc-top" href="/balance/find/" data-in="/balance/find/" data-on="/balance/online/"><span class="mc-dot"></span><span class="mc-name">Balance</span><span class="mc-go" aria-hidden="true">→</span></a>
+          <div class="mc-pills"><a href="/balance/find/#p=da" data-in="/balance/find/#p=da" data-on="/balance/online/da/" translate="no">D.A.</a><a href="/balance/find/#p=ua" data-in="/balance/find/#p=ua" data-on="/balance/online/ua/" translate="no">U.A.</a><a href="/balance/find/#p=spa" data-in="/balance/find/#p=spa" data-on="/balance/online/spa/" translate="no">SpA</a><a href="/balance/find/#p=wa" data-in="/balance/find/#p=wa" data-on="/balance/online/wa/" translate="no">W.A.</a><a href="/balance/find/#p=itaa" data-in="/balance/find/#p=itaa" data-on="/balance/online/itaa/" translate="no">ITAA</a><a href="/balance/find/#p=cla" data-in="/balance/find/#p=cla" data-on="/balance/online/cla/" translate="no">CLA</a></div>
         </div>
       </div>
     </section>
@@ -223,7 +226,19 @@ html.pk-lock{overflow:hidden}
   <script>/*pick-your-map*/(function(){
 var fab=document.getElementById('pk-fab'),ov=document.getElementById('pick'),x=document.getElementById('pk-x'),box=document.getElementById('pick-maps'),src=document.getElementById('maps');
 if(!fab||!ov)return;var filled=false;
-function open(){if(!filled){box.innerHTML=src.innerHTML;filled=true}ov.hidden=false;fab.setAttribute('aria-expanded','true');document.documentElement.classList.add('pk-lock');x.focus()}
+// In person / Online: one switch for every card, in the hero and in the panel. Online is #online in the address, so
+// the bar's Online Meetings (/#online) opens the page with the cards already on Online; In person is the default.
+var mode='in';
+function setMode(m,scroll){mode=m==='on'?'on':'in';
+  document.querySelectorAll('.maps a[data-in]').forEach(function(a){a.href=a.getAttribute(mode==='on'?'data-on':'data-in')});
+  document.querySelectorAll('.doors .btn[data-mode]').forEach(function(b){var act=b.getAttribute('data-mode')===mode;b.classList.toggle('off',!act);b.setAttribute('aria-pressed',act?'true':'false')});
+  if(scroll){var r=src.getBoundingClientRect();if(r.top>innerHeight-120||r.bottom<0)src.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}}
+function fromHash(){setMode(location.hash==='#online'?'on':'in')}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.doors .btn[data-mode]');if(!b)return;e.preventDefault();
+  var m=b.getAttribute('data-mode');try{history.replaceState(null,'',location.pathname+location.search+(m==='on'?'#online':''))}catch(err){}
+  setMode(m,!!b.closest('[data-scroll]'))});
+addEventListener('hashchange',fromHash);fromHash();
+function open(){if(!filled){box.innerHTML=src.innerHTML;filled=true;setMode(mode)}ov.hidden=false;fab.setAttribute('aria-expanded','true');document.documentElement.classList.add('pk-lock');x.focus()}
 function close(){ov.hidden=true;fab.setAttribute('aria-expanded','false');document.documentElement.classList.remove('pk-lock');fab.focus()}
 fab.addEventListener('click',function(e){e.preventDefault();ov.hidden?open():close()});
 x.addEventListener('click',close);

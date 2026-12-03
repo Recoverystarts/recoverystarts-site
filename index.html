@@ -87,6 +87,12 @@
 .pk-ico{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#F2F4FF;color:#12081F;flex:none}
 .pk-dot{width:8px;height:8px;border-radius:50%;background:#2DD4BF;box-shadow:0 0 10px #2DD4BF;flex:none}
 @media (prefers-reduced-motion:no-preference){.pk-dot{animation:pk-p 2.4s ease-in-out infinite}@keyframes pk-p{50%{opacity:.35}}}
+.pk-fab{transition:opacity .2s,transform .25s var(--ease,ease),padding .2s,visibility 0s}
+/* past the top section it shrinks to its map icon; while a map card is under it, it tucks up out of the way */
+.pk-fab.pk-small{padding:6px;gap:0}
+.pk-fab.pk-small .pk-lab,.pk-fab.pk-small .pk-dot{display:none}
+.pk-fab.pk-tuck{opacity:0;transform:translateY(-14px);visibility:hidden;pointer-events:none;transition:opacity .2s,transform .25s var(--ease,ease),padding .2s,visibility 0s .25s}
+@media (prefers-reduced-motion:reduce){.pk-fab,.pk-fab.pk-tuck{transition:none}}
 .pk-ov{position:fixed;inset:var(--nav-height) 0 0 0;z-index:950;overflow-y:auto;overscroll-behavior:contain;background:#12081F;background-image:radial-gradient(120% 50% at 0% 0%,rgba(167,139,250,.14),transparent 60%),radial-gradient(90% 40% at 100% 0%,rgba(45,212,191,.08),transparent 55%);color:#F2F4FF}
 .pk-ov[hidden]{display:none}
 .pk-in{max-width:1120px;margin:0 auto;padding:1rem 1.25rem 3rem}
@@ -241,6 +247,16 @@ addEventListener('hashchange',fromHash);fromHash();
 function open(){if(!filled){box.innerHTML=src.innerHTML;filled=true;setMode(mode)}ov.hidden=false;fab.setAttribute('aria-expanded','true');document.documentElement.classList.add('pk-lock');x.focus()}
 function close(){ov.hidden=true;fab.setAttribute('aria-expanded','false');document.documentElement.classList.remove('pk-lock');fab.focus()}
 fab.addEventListener('click',function(e){e.preventDefault();ov.hidden?open():close()});
+// Scrolled past the top section: icon only. Where the cards pass under the pill (a phone, a narrow window), it tucks
+// away; it comes back once no card is under it.
+var hero=document.getElementById('top'),tick=false;
+function place(){tick=false;if(!ov.hidden)return;var past=hero.getBoundingClientRect().bottom<fab.getBoundingClientRect().bottom+8;
+  fab.classList.toggle('pk-small',past);var tuck=false;
+  if(past){var f=fab.getBoundingClientRect(),gap=10;
+    [].forEach.call(src.children,function(c){var r=c.getBoundingClientRect();if(r.top<f.bottom+60&&r.bottom>f.top-gap&&r.right>f.left-gap&&r.left<f.right+gap)tuck=true})}
+  fab.classList.toggle('pk-tuck',tuck)}
+function soon(){if(!tick){tick=true;requestAnimationFrame(place)}}
+if(hero&&src){addEventListener('scroll',soon,{passive:true});addEventListener('resize',soon);place()}
 x.addEventListener('click',close);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)close()});
 })();</script>

@@ -68,6 +68,7 @@
   <div class="world-fixed" aria-hidden="true">
     <img class="bg" src="/assets/world/cosmos-bg.webp" alt="" width="1600" height="1066">
     <div class="shade"></div>
+  </div>
 
   <nav class="nav"><div class="nav-inner">
     <a href="/" class="nav-brand">Recovery Starts</a>
@@ -183,6 +184,24 @@
   </main>
 
   <script>
+  // No ads over or inside the form. The ad slots Raptive places in a page's content carry an AdThrive id or class;
+  // one that lands inside this panel is moved to just after it, where it still shows, before it fills.
+  (function () {
+    var panel = document.querySelector('.mi-wrap');
+    if (!panel || !window.MutationObserver) return;
+    var AD = /AdThrive/i;
+    function isAd(n) { return n.nodeType === 1 && AD.test((n.id || '') + ' ' + (typeof n.className === 'string' ? n.className : '')); }
+    function out(n) { panel.parentNode.insertBefore(n, panel.nextSibling); }
+    function sweep(root) {
+      if (isAd(root)) { if (root !== panel && panel.contains(root)) out(root); return; }
+      if (root.querySelectorAll) [].slice.call(root.querySelectorAll('div,ins,aside,section')).forEach(function (n) { if (isAd(n) && panel.contains(n)) out(n); });
+    }
+    sweep(panel);
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1 && panel.contains(n)) sweep(n); }); });
+    }).observe(panel, { childList: true, subtree: true });
+  })();
+
   (function () {
     var f = document.getElementById('mi-form');
     if (!f) return;

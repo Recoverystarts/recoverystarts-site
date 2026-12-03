@@ -1591,3 +1591,4 @@ html[dir="rtl"] input,html[dir="rtl"] textarea,html[dir="rtl"] select,html[dir="
 html[dir="rtl"] .pb.br{right:auto;left:clamp(12px,3vw,24px)}
 @media (min-width:900px){html[dir="rtl"] .pb.tl{right:auto;left:16px}}
 html[dir="rtl"] .rs-langs a[lang],html[dir="rtl"] .rs-here,html[dir="rtl"] bdi{unicode-bidi:isolate}
+html[dir="rtl"] .mc-pills a{direction:ltr}

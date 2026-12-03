@@ -83,7 +83,9 @@
   <style>
     /* Scoped to this page so no site-wide asset re-bust is needed. Colours are
        the existing tokens: teal is THE action accent. */
-    .mi-wrap { max-width: 46rem; margin: 0 auto; }
+    .mi-wrap { max-width: 46rem; margin: 0 auto; background: rgba(18,8,31,.78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.1); border-radius: 20px; padding: clamp(1.25rem, 4vw, 2.25rem); }
+    .mi-wrap h1 { font-weight: 500; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.08; letter-spacing: -.02em; margin-bottom: 1rem; }
+    .mi-note { margin-bottom: 1.4rem; }
     .mi-lead { color: var(--ink-soft); font-size: 1.05rem; line-height: 1.65; }
     .mi-form { display: grid; gap: 1.1rem; margin-top: .5rem; }
     .mi-field label { display: block; font-weight: 600; margin-bottom: .35rem; font-size: .95rem; }

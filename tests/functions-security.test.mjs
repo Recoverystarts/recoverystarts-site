@@ -16,6 +16,7 @@ globalThis.fetch = async (_url, init) => {
 function post(host, ip) {
   const body = new FormData();
   body.set("notes", "Tuesday 7pm, church basement");
+  body.set("your_email", "visitor@example.org");
   return onRequestPost({
     request: new Request(`https://${host}/api/meeting-info`, {
       method: "POST",
@@ -38,6 +39,18 @@ test("meeting form: recoverystarts.com sends", async () => {
   const r = await post("recoverystarts.com", "198.51.100.2");
   assert.equal(r.status, 200);
   assert.equal(sent, 1);
+});
+
+test("meeting form: no email, nothing sent (the visitor is told when it's done)", async () => {
+  sent = 0;
+  const body = new FormData();
+  body.set("notes", "Tuesday 7pm, church basement");
+  const r = await onRequestPost({
+    request: new Request("https://recoverystarts.com/api/meeting-info", { method: "POST", body, headers: { accept: "application/json", "cf-connecting-ip": "198.51.100.4" } }),
+    env: { RESEND_API_KEY: "test-key" },
+  });
+  assert.equal(r.status, 400);
+  assert.equal(sent, 0);
 });
 
 test("meeting form: one address can't flood the inbox", async () => {

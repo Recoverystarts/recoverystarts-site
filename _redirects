@@ -2,6 +2,12 @@
 # then here: one hop off-domain.
 /ads.txt https://ads.adthrive.com/sites/6ae0f40dc893d31cf2e0eb8c/ads.txt 301
 
+# The map chooser is the homepage now
+/maps/ / 301
+/maps / 301
+/maps/online/ /#online 301
+/maps/online /#online 301
+
 # Legacy paths still indexed by Google — walk people home, not to a 404
 /services/ / 301
 /services / 301

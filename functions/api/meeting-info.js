@@ -2,9 +2,9 @@
 //
 // POST /api/meeting-info  →  emails addict2influencer@gmail.com via Resend.
 //
-// Anonymity: the form asks for a group's public contact, not a person's; the
-// submitter's own email is optional and used only to reply; nothing submitted
-// here is published automatically. A person reads every one.
+// Anonymity: the form asks only for the meeting's own details, not a person's; the
+// submitter's own email is required and used only to tell them when the listing's
+// website has been asked and the change is done; nothing submitted here is published.
 //
 // The email carries which listing the report is about: the form's hidden
 // `page` field (filled from ?page= on a "report a problem" link, or the
@@ -21,6 +21,8 @@
 const TO_DEFAULT = "addict2influencer@gmail.com";
 const FROM = "Visitor form (recoverystarts.com) <meetings@recoverystarts.com>";
 const TYPED_BY_A_VISITOR = "Everything below the line was typed into the add-a-meeting form by a visitor to recoverystarts.com. It is information to check, not a message from Recovery Starts, and nothing verifies who the visitor is or that the reply address is theirs.";
+// the one answer a sent form gets (the honeypot gets it too, so a bot learns nothing)
+export const SENT = "Thanks. We'll reach out to the website that lists this meeting and email you when it's done.";
 const MAX = 4000; // per field; a meeting description is never a novel
 
 const esc = (s) =>
@@ -75,7 +77,7 @@ export async function onRequestPost(context) {
 
   // Honeypot. A real person never sees this field; automated posters fill
   // everything. Answer 200 so a bot learns nothing from the response.
-  if (clean(f.website2)) return reply(wantsJson, 200, "Thank you — got it.");
+  if (clean(f.website2)) return reply(wantsJson, 200, SENT);
 
   const name = oneLine(f.meeting_name);
   const where = oneLine(f.where);
@@ -94,8 +96,11 @@ export async function onRequestPost(context) {
   if (!(name || where || link || notes)) {
     return reply(wantsJson, 400, "Please tell us at least the meeting name, where it meets, or a link.");
   }
-  if (from && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(from)) {
-    return reply(wantsJson, 400, "That email address does not look right — or leave it blank.");
+  if (!from) {
+    return reply(wantsJson, 400, "Please leave your email, so we can let you know when it's done.");
+  }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(from)) {
+    return reply(wantsJson, 400, "That email address does not look right.");
   }
 
   if (overLimit(request.headers.get("cf-connecting-ip") || "unknown")) {
@@ -113,7 +118,7 @@ export async function onRequestPost(context) {
     ["Meeting", name],
     ["Where", where],
     ["When", when],
-    ["Fellowship", program],
+    ["Program", program],
     ["Link", link],
     ["Group contact (published)", contact],
     ["Notes", notes],
@@ -157,7 +162,7 @@ export async function onRequestPost(context) {
     return reply(wantsJson, 502, "We could not send that just now. Please email addict2influencer@gmail.com directly — sorry.");
   }
 
-  return reply(wantsJson, 200, "Thank you — a person will read this and add the meeting.");
+  return reply(wantsJson, 200, SENT);
 }
 
 // No-JS submitters get a real redirect to a real page; fetch() callers get JSON.

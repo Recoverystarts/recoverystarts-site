@@ -69,6 +69,16 @@
 .mc-pills{display:flex;flex-wrap:wrap;gap:8px}
 .mc-pills a{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);background:color-mix(in srgb,var(--c) 14%,transparent);color:#F2F4FF;font:600 .95rem/1 var(--font-ui);white-space:nowrap;transition:background .18s}
 .mc-pills a:hover{background:color-mix(in srgb,var(--c) 30%,transparent);color:#fff}
+/* In person / Online, seen at a glance: the cards are the dark purple on In person and the teal on Online. They fade
+   between the two when the switch is pressed (.fade is set on a press, so a page opened at #online paints teal at once). */
+.maps.on .mapcard{background:#2DD4BF;border-color:#99F6E4;box-shadow:0 0 0 1px rgba(255,255,255,.22) inset,0 0 30px -4px rgba(45,212,191,.6)}
+.maps.on .mc-top,.maps.on .mc-top:hover{color:#042F2E}
+.maps.on .mc-dot{box-shadow:0 0 0 2px rgba(4,47,46,.55)}
+.maps.on .mc-go{background:#042F2E;color:#5EEAD4}
+.maps.on .mc-top:hover .mc-go{background:#0B3F3D;box-shadow:0 0 24px rgba(4,47,46,.5)}
+.maps.on .mc-pills a{background:#042F2E;border-color:#042F2E;color:#F2F4FF}
+.maps.on .mc-pills a:hover{background:#0B3F3D;color:#fff}
+@media (prefers-reduced-motion:no-preference){.maps.fade .mapcard,.maps.fade .mc-top,.maps.fade .mc-dot,.maps.fade .mc-go,.maps.fade .mc-pills a{transition:background-color .4s ease,color .4s ease,border-color .4s ease,box-shadow .4s ease}}
 /* What is Recovery Starts? */
 .home-what{padding:1.5rem 0 3rem;max-width:46rem}
 .home-what h2{font-size:var(--step-3);margin-bottom:.9rem;text-shadow:0 2px 20px rgba(0,0,0,.6)}
@@ -235,12 +245,14 @@ if(!fab||!ov)return;var filled=false;
 // the bar's Online Meetings (/#online) opens the page with the cards already on Online; In person is the default.
 var mode='in';
 function setMode(m,scroll){mode=m==='on'?'on':'in';
+  document.querySelectorAll('.maps').forEach(function(g){g.classList.toggle('on',mode==='on')});
   document.querySelectorAll('.maps a[data-in]').forEach(function(a){a.href=a.getAttribute(mode==='on'?'data-on':'data-in')});
   document.querySelectorAll('.doors .btn[data-mode]').forEach(function(b){var act=b.getAttribute('data-mode')===mode;b.classList.toggle('off',!act);b.setAttribute('aria-pressed',act?'true':'false')});
   if(scroll){var r=src.getBoundingClientRect();if(r.top>innerHeight-120||r.bottom<0)src.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}}
 function fromHash(){setMode(location.hash==='#online'?'on':'in')}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.doors .btn[data-mode]');if(!b)return;e.preventDefault();
   var m=b.getAttribute('data-mode');try{history.replaceState(null,'',location.pathname+location.search+(m==='on'?'#online':''))}catch(err){}
+  document.querySelectorAll('.maps').forEach(function(g){g.classList.add('fade')});
   setMode(m,!!b.closest('[data-scroll]'))});
 addEventListener('hashchange',fromHash);fromHash();
 function open(){if(!filled){box.innerHTML=src.innerHTML;filled=true;setMode(mode)}ov.hidden=false;fab.setAttribute('aria-expanded','true');document.documentElement.classList.add('pk-lock');x.focus()}

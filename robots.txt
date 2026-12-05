@@ -3,6 +3,9 @@ Content-Signal: search=yes, ai-input=yes, ai-train=no
 # /add-meeting/ with a query string: every meeting page links the add/fix form as /add-meeting/?page=…&name=…, one
 # copy of the same form per meeting. The plain /add-meeting/ page is open; the per-meeting copies are skipped in every
 # group, because a crawler follows only its most specific group.
+# ?hl= and &hl=: the language copies of the meeting pages (/meetings/…?hl=es and the like). Each already says noindex,
+# nofollow and names the plain page as canonical; skipped in every group that isn't closed outright, for the same
+# reason. /llms.txt, /meetings/llms.txt, /meetings/ai/ and the other pages for AI assistants carry no ?hl= and stay open.
 
 User-agent: *
 Allow: /
@@ -13,9 +16,10 @@ Disallow: /tests/
 Disallow: /data/
 Disallow: /add-meeting/?
 Disallow: /add-meeting?
+Disallow: /*?hl=
+Disallow: /*&hl=
 
-# Googlebot: also skips the ?hl= language copies of meeting pages (they carry noindex + a canonical to the plain
-# page). Other crawlers still read every variant. This group repeats the rules above.
+# Googlebot: the same rules as *, repeated (a crawler reads only its own group).
 User-agent: Googlebot
 Allow: /
 Disallow: /scripts/
@@ -67,4 +71,6 @@ Disallow: /tests/
 Disallow: /data/
 Disallow: /add-meeting/?
 Disallow: /add-meeting?
+Disallow: /*?hl=
+Disallow: /*&hl=
 Crawl-delay: 10

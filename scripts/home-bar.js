@@ -1,19 +1,19 @@
 #!/usr/bin/env node
 /**
- * home-bar.js — THE top bar of the homepage and /add-meeting/, defined once here and stamped on both.
+ * home-bar.js — THE top bar of the homepage, /add-meeting/ and /meetings/, defined once here and stamped on all three.
  *
  * The bar: the brand, the ☰ toggle, Meetings Map · Online Meetings · Add a Meeting, then the language globe. The
  * globe is each page's own (scripts/i18n/globe.mjs stamps it with links to that page in every language), so it is
  * kept from the page and put back right after </ul>, where the globe build puts it.
  *
  * fix-nav.js calls stamp() on these pages; this script can also be run on its own:
- * Usage: node scripts/home-bar.js           stamp the bar on both pages
- *        node scripts/home-bar.js --check   change nothing; exit 1 if either page's bar differs from BAR
+ * Usage: node scripts/home-bar.js           stamp the bar on the three pages
+ *        node scripts/home-bar.js --check   change nothing; exit 1 if any page's bar differs from BAR
  */
 const fs = require("fs");
 const path = require("path");
 
-const PAGES = ["index.html", "add-meeting/index.html"];
+const PAGES = ["index.html", "add-meeting/index.html", "meetings/index.html"];
 
 const BAR = `  <nav class="nav"><div class="nav-inner">
     <a href="/" class="nav-brand">Recovery Starts</a>

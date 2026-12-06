@@ -1,0 +1,13 @@
+name: README kept basic
+on:
+  pull_request:
+  push:
+jobs:
+  size:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          size=$(wc -c < README.md)
+          echo "README.md is $size bytes (kept basic: under 4000)"
+          [ "$size" -le 4000 ]

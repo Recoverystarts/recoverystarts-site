@@ -42,9 +42,21 @@
   }
   </script>
   <link rel="stylesheet" href="/style.css?v=316f600a1e">
-  <style>/* the H1 names the page ("AA meeting finder", in the eyebrow's look); the warm line keeps the big type */
-  .page-head h1.eyebrow{line-height:inherit;font-variation-settings:normal;margin-bottom:.8rem}
-  .page-head .page-h{font-family:var(--font-display);font-weight:550;line-height:1.15;color:var(--ink);text-wrap:balance;font-size:var(--step-4);letter-spacing:-0.02em;font-variation-settings:'opsz' 90;max-width:20ch}</style>
+  <style>/* /meetings/: Derick's design (the fellowship groups) */
+  .mf-main{max-width:1100px;margin:0 auto;padding:calc(var(--nav-height) + 56px) 24px 96px;display:flex;flex-direction:column;gap:40px;font-family:Outfit,var(--font-ui,system-ui),sans-serif;color:#f2f4ff}
+  .mf-eyebrow{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#2dd4bf}
+  .mf-h1{margin:12px 0 0;font-family:Fraunces,serif;font-weight:600;font-size:clamp(34px,6vw,52px);line-height:1.1;color:#f2f4ff}
+  .mf-lede{margin:16px 0 0;max-width:680px;font-size:18px;line-height:1.6;color:#c9c4e3}
+  .mf-group{display:flex;flex-direction:column;gap:12px;padding:0}
+  .mf-group h2{margin:0 0 4px;font-family:Fraunces,serif;font-size:28px;font-weight:600;color:#f2f4ff}
+  .mf-card{display:flex;align-items:center;gap:20px;padding:22px 28px;border-radius:14px;border:1px solid var(--cb);background:#1a1030;text-decoration:none}
+  .mf-card:hover{border-color:var(--c);text-decoration:none}
+  .mf-dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+  .mf-txt{flex:1;min-width:0}
+  .mf-name{display:block;font-weight:600;font-size:19px;color:var(--c)}
+  .mf-sub{display:block;font-size:14px;color:#b8b3d1;margin-top:4px}
+  .mf-card svg{flex:none}
+  @media (max-width:560px){.mf-card{padding:18px 20px;gap:14px}}</style>
 <style id="rs-globe-css">
 .rs-globe{position:relative;order:9;margin-left:12px;flex:none;font-family:var(--font-ui,system-ui)}
 .rs-globe summary{list-style:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#F2F4FF;cursor:pointer}
@@ -106,231 +118,56 @@
   </div></nav>
 
 
-  <!-- Raptive in-content ads: each map's fellowship cards are one group, so an ad lands between one map's cards and the next's, never inside a map's list -->
-  <main id="main" class="dr-wrap">
-    <div class="container">
-      <div class="page-head">
-        <h1 class="eyebrow">AA meeting finder</h1>
-        <p class="page-h">Walking in is the hardest part. Here's where the rooms are.</p>
-        <p class="standfirst">Every fellowship below is free to attend, and nobody will ask you to sign anything. Each one opens its meetings on our maps: every meeting that fellowship publishes, near you and online.</p>
+  <!-- Raptive in-content ads: each map's group is its own section, so an ad lands between groups, never inside one -->
+  <main id="main" class="mf-main">
+      <div class="mf-head">
+        <p class="mf-eyebrow">Free · No sign-up · Night or day</p>
+        <h1 class="mf-h1">Walking in is the hardest part.<br>Here's where the rooms are.</h1>
+        <p class="mf-lede">Every fellowship below is free to attend. Pick one to see its meetings by town and by day, in person and online, or open the map. Every meeting links straight to the website that lists it.</p>
       </div>
-
-      <section style="padding-bottom:0">
-        <a href="/meetings/find/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:26px;border:1px solid rgba(45,212,191,.45);border-radius:14px;background:rgba(45,212,191,.08);text-decoration:none">
-          <span style="font-size:1.6rem" aria-hidden="true">🗺️</span>
-          <span><strong style="color:var(--accent)">Open the Meetings Map</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Every A.A., N.A., C.M.A. and C.A. meeting we carry — near you, today, on one map. Works offline once saved.</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/online/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:26px;border:1px solid rgba(147,197,253,.45);border-radius:14px;background:rgba(147,197,253,.08);text-decoration:none">
-          <span style="font-size:1.6rem" aria-hidden="true">💻</span>
-          <span><strong style="color:#93c5fd">Online meetings — in your time zone</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">29,000+ A.A., N.A., C.A. and C.M.A. rooms you can join from anywhere, sorted by what starts next. No map, no travel, no account.</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <!-- "Meetings tonight": served by the meeting finder at /meetings/tonight/ and /meetings/<aa|na|ca|cma>/tonight/ -->
-        <a href="/meetings/tonight/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:26px;border:1px solid rgba(167,139,250,.45);border-radius:14px;background:rgba(167,139,250,.08);text-decoration:none">
-          <span style="font-size:1.6rem" aria-hidden="true">🌙</span>
-          <span><strong style="color:#c4b5fd">AA &amp; NA meetings tonight</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">From now until late tonight, soonest first: rooms near you and online, with directions or the join link in one tap.</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <!-- holiday hubs: the 20 holiday pages served by the meeting finder -->
-        <section class="fade-in" aria-labelledby="holiday-hubs" style="padding:16px 22px;margin-bottom:26px;border:1px solid rgba(253,224,71,.35);border-radius:14px;background:rgba(253,224,71,.05)">
-          <h2 id="holiday-hubs" style="font-size:1.05rem;margin:0 0 4px"><span aria-hidden="true">🕯️</span> Holiday meetings</h2>
-          <p style="margin:0;color:var(--ink-dim);font-size:.92rem">Online rooms open on each holiday, in your time zone, and the alcathons and marathons groups hold.</p>
-            <p style="margin:6px 0 0;font-size:.92rem;line-height:1.8"><span style="color:var(--ink-dim)">A.A. meetings on the holidays:</span> <a href="/meetings/aa/holidays/thanksgiving/">Thanksgiving</a> · <a href="/meetings/aa/holidays/christmas-eve/">Christmas Eve</a> · <a href="/meetings/aa/holidays/christmas-day/">Christmas Day</a> · <a href="/meetings/aa/holidays/new-years-eve/">New Year's Eve</a> · <a href="/meetings/aa/holidays/new-years-day/">New Year's Day</a></p>
-            <p style="margin:6px 0 0;font-size:.92rem;line-height:1.8"><span style="color:var(--ink-dim)">N.A. meetings on the holidays:</span> <a href="/meetings/na/holidays/thanksgiving/">Thanksgiving</a> · <a href="/meetings/na/holidays/christmas-eve/">Christmas Eve</a> · <a href="/meetings/na/holidays/christmas-day/">Christmas Day</a> · <a href="/meetings/na/holidays/new-years-eve/">New Year's Eve</a> · <a href="/meetings/na/holidays/new-years-day/">New Year's Day</a></p>
-            <p style="margin:6px 0 0;font-size:.92rem;line-height:1.8"><span style="color:var(--ink-dim)">C.M.A. meetings on the holidays:</span> <a href="/meetings/cma/holidays/thanksgiving/">Thanksgiving</a> · <a href="/meetings/cma/holidays/christmas-eve/">Christmas Eve</a> · <a href="/meetings/cma/holidays/christmas-day/">Christmas Day</a> · <a href="/meetings/cma/holidays/new-years-eve/">New Year's Eve</a> · <a href="/meetings/cma/holidays/new-years-day/">New Year's Day</a></p>
-            <p style="margin:6px 0 0;font-size:.92rem;line-height:1.8"><span style="color:var(--ink-dim)">C.A. meetings on the holidays:</span> <a href="/meetings/ca/holidays/thanksgiving/">Thanksgiving</a> · <a href="/meetings/ca/holidays/christmas-eve/">Christmas Eve</a> · <a href="/meetings/ca/holidays/christmas-day/">Christmas Day</a> · <a href="/meetings/ca/holidays/new-years-eve/">New Year's Eve</a> · <a href="/meetings/ca/holidays/new-years-day/">New Year's Day</a></p>
-        </section>
+      <section class="mf-group" style="--c:#3f8cff;--cb:#3f8cff55" aria-labelledby="g-main">
+        <h2 id="g-main">Main map</h2>
+        <a href="/meetings/aa/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">A.A. meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/meetings/na/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">N.A. meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/meetings/cma/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">C.M.A. meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/meetings/ca/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">C.A. meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </section>
-
-      <!-- Meetings Map: one card per fellowship -->
-      <section style="padding:0;margin-bottom:26px">
-        <a href="/meetings/aa/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(63,140,255,.45);border-radius:14px;background:rgba(63,140,255,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#3f8cff" aria-hidden="true"></span>
-          <span><strong style="color:#3f8cff">A.A.</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Meetings Map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/meetings/na/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(180,75,255,.45);border-radius:14px;background:rgba(180,75,255,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#b44bff" aria-hidden="true"></span>
-          <span><strong style="color:#b44bff">N.A.</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Meetings Map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/meetings/cma/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(255,214,10,.45);border-radius:14px;background:rgba(255,214,10,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#ffd60a" aria-hidden="true"></span>
-          <span><strong style="color:#ffd60a">C.M.A.</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Meetings Map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/meetings/ca/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(255,59,48,.45);border-radius:14px;background:rgba(255,59,48,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#ff3b30" aria-hidden="true"></span>
-          <span><strong style="color:#ff3b30">C.A.</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Meetings Map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
+      <section class="mf-group" style="--c:#ffb020;--cb:#ffb02055" aria-labelledby="g-family">
+        <h2 id="g-family">Family &amp; friends</h2>
+        <a href="/family/al-anon/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">Al-Anon meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/family/nar-anon/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">Nar-Anon meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/family/gam-anon/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">Gam-Anon meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/family/families-anonymous/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">Families A. meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/family/co-anon/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">Co-Anon meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/family/aca/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">ACA meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </section>
-      <!-- Family map: one card per fellowship -->
-      <section style="padding:0;margin-bottom:26px">
-        <a href="/family/al-anon/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(46,230,168,.45);border-radius:14px;background:rgba(46,230,168,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#2ee6a8" aria-hidden="true"></span>
-          <span><strong style="color:#2ee6a8">Al-Anon</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Family map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/family/nar-anon/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(255,200,87,.45);border-radius:14px;background:rgba(255,200,87,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#ffc857" aria-hidden="true"></span>
-          <span><strong style="color:#ffc857">Nar-Anon</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Family map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/family/gam-anon/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(255,138,92,.45);border-radius:14px;background:rgba(255,138,92,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#ff8a5c" aria-hidden="true"></span>
-          <span><strong style="color:#ff8a5c">Gam-Anon</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Family map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/family/families-anonymous/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(199,146,255,.45);border-radius:14px;background:rgba(199,146,255,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#c792ff" aria-hidden="true"></span>
-          <span><strong style="color:#c792ff">Families A.</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Family map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/family/co-anon/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(244,114,182,.45);border-radius:14px;background:rgba(244,114,182,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#f472b6" aria-hidden="true"></span>
-          <span><strong style="color:#f472b6">Co-Anon</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Family map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/family/aca/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(90,176,255,.45);border-radius:14px;background:rgba(90,176,255,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#5ab0ff" aria-hidden="true"></span>
-          <span><strong style="color:#5ab0ff">ACA</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Family map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
+      <section class="mf-group" style="--c:#2dd4bf;--cb:#2dd4bf55" aria-labelledby="g-substances">
+        <h2 id="g-substances">Substances</h2>
+        <a href="/substances/ma/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">M.A. meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/substances/nica/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">NicA meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/substances/daa/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">D.A.A. meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/substances/ha/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">H.A. meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/substances/pa/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">Pills A. meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/substances/daauk/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">DAA UK meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </section>
-      <!-- Substances map: one card per fellowship -->
-      <section style="padding:0;margin-bottom:26px">
-        <a href="/substances/ma/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(48,209,88,.45);border-radius:14px;background:rgba(48,209,88,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#30d158" aria-hidden="true"></span>
-          <span><strong style="color:#30d158">M.A.</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Substances map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/substances/nica/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(255,214,10,.45);border-radius:14px;background:rgba(255,214,10,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#ffd60a" aria-hidden="true"></span>
-          <span><strong style="color:#ffd60a">NicA</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Substances map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/substances/daa/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(63,140,255,.45);border-radius:14px;background:rgba(63,140,255,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#3f8cff" aria-hidden="true"></span>
-          <span><strong style="color:#3f8cff">D.A.A.</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Substances map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/substances/ha/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(255,59,48,.45);border-radius:14px;background:rgba(255,59,48,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#ff3b30" aria-hidden="true"></span>
-          <span><strong style="color:#ff3b30">H.A.</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Substances map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/substances/pa/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(255,159,10,.45);border-radius:14px;background:rgba(255,159,10,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#ff9f0a" aria-hidden="true"></span>
-          <span><strong style="color:#ff9f0a">Pills A.</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Substances map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/substances/daauk/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(255,111,174,.45);border-radius:14px;background:rgba(255,111,174,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#ff6fae" aria-hidden="true"></span>
-          <span><strong style="color:#ff6fae">DAA UK</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Substances map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
+      <section class="mf-group" style="--c:#bf5af2;--cb:#bf5af255" aria-labelledby="g-behaviors">
+        <h2 id="g-behaviors">Behaviors</h2>
+        <a href="/behaviors/ga/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">G.A. meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/behaviors/coda/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">CoDA meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/behaviors/fa/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">FA meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/behaviors/faa/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">FAA meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/behaviors/gaa/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">GAA meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </section>
-      <!-- Behaviors map: one card per fellowship -->
-      <section style="padding:0;margin-bottom:26px">
-        <a href="/behaviors/ga/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(148,163,184,.45);border-radius:14px;background:rgba(148,163,184,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#94a3b8" aria-hidden="true"></span>
-          <span><strong style="color:#94a3b8">G.A.</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Behaviors map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/behaviors/coda/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(100,210,255,.45);border-radius:14px;background:rgba(100,210,255,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#64d2ff" aria-hidden="true"></span>
-          <span><strong style="color:#64d2ff">CoDA</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Behaviors map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/behaviors/fa/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(255,69,58,.45);border-radius:14px;background:rgba(255,69,58,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#ff453a" aria-hidden="true"></span>
-          <span><strong style="color:#ff453a">FA</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Behaviors map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/behaviors/faa/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(255,143,209,.45);border-radius:14px;background:rgba(255,143,209,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#ff8fd1" aria-hidden="true"></span>
-          <span><strong style="color:#ff8fd1">FAA</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Behaviors map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/behaviors/gaa/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(163,230,53,.45);border-radius:14px;background:rgba(163,230,53,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#a3e635" aria-hidden="true"></span>
-          <span><strong style="color:#a3e635">GAA</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Behaviors map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
+      <section class="mf-group" style="--c:#8e8cff;--cb:#8e8cff55" aria-labelledby="g-balance">
+        <h2 id="g-balance">Balance</h2>
+        <a href="/balance/da/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">D.A. meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/balance/ua/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">U.A. meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/balance/spa/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">SpA meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/balance/wa/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">W.A. meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/balance/itaa/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">ITAA meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/balance/cla/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">CLA meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/balance/ea/" class="mf-card"><span class="mf-dot" aria-hidden="true"></span><span class="mf-txt"><span class="mf-name">E.A. meetings</span><span class="mf-sub">In person and online, by town and by day</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </section>
-      <!-- Balance map: one card per fellowship -->
-      <section style="padding:0;margin-bottom:clamp(2.5rem, 6vw, 5rem)">
-        <a href="/balance/da/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(63,140,255,.45);border-radius:14px;background:rgba(63,140,255,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#3f8cff" aria-hidden="true"></span>
-          <span><strong style="color:#3f8cff">D.A.</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Balance map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/balance/ua/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(142,140,255,.45);border-radius:14px;background:rgba(142,140,255,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#8e8cff" aria-hidden="true"></span>
-          <span><strong style="color:#8e8cff">U.A.</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Balance map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/balance/spa/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(45,212,191,.45);border-radius:14px;background:rgba(45,212,191,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#2dd4bf" aria-hidden="true"></span>
-          <span><strong style="color:#2dd4bf">SpA</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Balance map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/balance/wa/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(255,159,10,.45);border-radius:14px;background:rgba(255,159,10,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#ff9f0a" aria-hidden="true"></span>
-          <span><strong style="color:#ff9f0a">W.A.</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Balance map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/balance/itaa/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(191,90,242,.45);border-radius:14px;background:rgba(191,90,242,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#bf5af2" aria-hidden="true"></span>
-          <span><strong style="color:#bf5af2">ITAA</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Balance map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/balance/cla/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(200,162,122,.45);border-radius:14px;background:rgba(200,162,122,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#c8a27a" aria-hidden="true"></span>
-          <span><strong style="color:#c8a27a">CLA</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Balance map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-        <a href="/balance/ea/" class="fade-in" style="display:flex;align-items:center;gap:14px;padding:18px 22px;margin-bottom:14px;border:1px solid rgba(255,214,10,.45);border-radius:14px;background:rgba(255,214,10,.08);text-decoration:none">
-          <span style="flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#ffd60a" aria-hidden="true"></span>
-          <span><strong style="color:#ffd60a">E.A.</strong><br>
-          <span style="color:var(--ink-dim);font-size:.92rem">Meetings on the Balance map</span></span>
-          <span class="meeting-card-arrow" style="margin-left:auto">→</span>
-        </a>
-      </section>
-    </div>
-
   </main>
 
   <footer class="footer">

@@ -1,5 +1,7 @@
 # recoverystarts.com
 
+Kept basic: what's here and how to run it.
+
 The static website for **Recovery Starts**: a free recovery-meeting directory and
 the home of the Recovery Einstein AI Big Book companion.
 

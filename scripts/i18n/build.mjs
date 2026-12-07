@@ -35,7 +35,9 @@ const langCss = LANG_CSS[lang] ? `/${LANG_CSS[lang]}?v=${crypto.createHash("sha1
 // "our translation" note: languages where A.A.'s own wording isn't online for some fixed texts (Steps, Traditions,
 // Concepts, prayers, Big Book quotes) translate those themselves and say so under the h1, with a link to the English
 // page. The words are the language's core id <lang>_ours_note; false here takes the note off every page.
-const OURS_NOTE = { hi: true, ja: true, ru: true, ar: true, tr: true, he: true };
+// The reading pages moved to 12stepreflections.com, so no page here carries A.A. texts any more: the note is off
+// everywhere (it was still landing under the Privacy page's h1).
+const OURS_NOTE = {};
 const OURS_SKIP = /^(?:404\.html|about\/|add-meeting\/|download\/|maps\/|meetings\/)/;
 const pageIds = readJson(path.join(I18N, "segments", "pages.json"), null);
 if (!pageIds) { console.error("run extract.mjs first"); process.exit(2); }

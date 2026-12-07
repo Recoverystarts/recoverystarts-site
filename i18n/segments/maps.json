@@ -21,14 +21,6 @@
    "maps/online/index.html"
   ]
  },
- "87641439bfc8": {
-  "t": "<0>Start Here: Every Reading</0>",
-  "kind": "html",
-  "pages": [
-   "maps/index.html",
-   "maps/online/index.html"
-  ]
- },
  "4bbd2d6814f6": {
   "t": "Pick your map.",
   "kind": "html",
@@ -131,14 +123,6 @@
   "kind": "html",
   "pages": [
    "maps/index.html"
-  ]
- },
- "d2f8d69b4354": {
-  "t": "<0>Start here: every reading</0>",
-  "kind": "html",
-  "pages": [
-   "maps/index.html",
-   "maps/online/index.html"
   ]
  },
  "f8b24716b896": {

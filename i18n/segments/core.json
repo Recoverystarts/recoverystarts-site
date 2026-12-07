@@ -11,10 +11,10 @@
   "kind": "html",
   "pages": [
    "404.html",
-   "aa-info/index.html",
    "about/index.html",
    "add-meeting/index.html",
-   "download/index.html"
+   "download/index.html",
+   "index.html"
   ]
  },
  "52092247b825": {
@@ -22,10 +22,10 @@
   "kind": "attr",
   "pages": [
    "404.html",
-   "aa-info/index.html",
    "about/index.html",
    "add-meeting/index.html",
-   "download/index.html"
+   "download/index.html",
+   "index.html"
   ]
  },
  "5cd038b485a8": {
@@ -33,10 +33,10 @@
   "kind": "html",
   "pages": [
    "404.html",
-   "aa-info/index.html",
    "about/index.html",
    "download/index.html",
-   "meetings/index.html"
+   "meetings/index.html",
+   "maps/index.html"
   ]
  },
  "b0277b3e649d": {
@@ -44,502 +44,6 @@
   "kind": "html",
   "pages": [
    "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "b5dc97e3d71b": {
-  "t": "Daily Reading",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "87b0ce4c759b": {
-  "t": "Browse Daily Reading",
-  "kind": "attr",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "dcc18f767d5d": {
-  "t": "Daily Reflection",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "55e20ee3aa90": {
-  "t": "<0>Today's Reflection →</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "e753d2e68983": {
-  "t": "<0>January</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "c3b591e606dc": {
-  "t": "<0>February</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "5389abc0dfd0": {
-  "t": "<0>March</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "887812009d56": {
-  "t": "<0>April</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "39d3315a197f": {
-  "t": "<0>May</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "99383876f101": {
-  "t": "<0>June</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "14fad67646fc": {
-  "t": "<0>July</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "96a0c320da8b": {
-  "t": "<0>August</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "3d644c6dfff2": {
-  "t": "<0>September</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "0a69d555145b": {
-  "t": "<0>October</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "b807c66d936b": {
-  "t": "<0>November</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "f9416d62c8c0": {
-  "t": "<0>December</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "990b8f0ddda0": {
-  "t": "<0>All of Daily Reflection →</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "041577678ffe": {
-  "t": "Daily Tradition",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "45eb01e67efe": {
-  "t": "<0>Today's Tradition →</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "b200121a05a3": {
-  "t": "<0>January<1>Tradition 1</1></0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "37382b5428c6": {
-  "t": "<0>February<1>Tradition 2</1></0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "466107b6cc93": {
-  "t": "<0>March<1>Tradition 3</1></0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "ba9597f7b626": {
-  "t": "<0>April<1>Tradition 4</1></0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "ce38c440c5c1": {
-  "t": "<0>May<1>Tradition 5</1></0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "eeed231349a4": {
-  "t": "<0>June<1>Tradition 6</1></0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "623a7de8fbdd": {
-  "t": "<0>July<1>Tradition 7</1></0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "8a7cfdd8f188": {
-  "t": "<0>August<1>Tradition 8</1></0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "a6938061d4b4": {
-  "t": "<0>September<1>Tradition 9</1></0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "b18d7de469fb": {
-  "t": "<0>October<1>Tradition 10</1></0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "756a9e14d526": {
-  "t": "<0>November<1>Tradition 11</1></0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "aa6ddf0b9995": {
-  "t": "<0>December<1>Tradition 12</1></0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "072ae2196e70": {
-  "t": "<0>All of Daily Traditions →</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "1186b24da25f": {
-  "t": "Big Book",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "51df864dbf47": {
-  "t": "Browse Big Book",
-  "kind": "attr",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "97ada6eb2b8d": {
-  "t": "<0>Search the Big Book</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "3ab271ab418c": {
-  "t": "<0>Page by Page</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "6a55849726ff": {
-  "t": "<0>Get the Big Book</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "fce180364958": {
-  "t": "The Program",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "47eda28e8ed7": {
-  "t": "Browse The Program",
-  "kind": "attr",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "aa4ce077d3ce": {
-  "t": "<0>The 12 Steps</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "d0b614eec9b1": {
-  "t": "<0>The 12 Traditions</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "b27e08a2db7f": {
-  "t": "<0>The 12 Concepts</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "4621e84a06d6": {
-  "t": "<0>A.A. Questions, From the Books</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "d2c851521738": {
-  "t": "<0>AA Info</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "493e93bf10f9": {
-  "t": "<0>Find a Meeting</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
    "about/index.html",
    "download/index.html",
    "meetings/index.html"
@@ -550,10 +54,10 @@
   "kind": "html",
   "pages": [
    "404.html",
-   "aa-info/index.html",
    "download/index.html",
    "meetings/index.html",
-   "12-concepts/index.html"
+   "maps/index.html",
+   "maps/online/index.html"
   ]
  },
  "120f56c3b14c": {
@@ -561,10 +65,10 @@
   "kind": "html",
   "pages": [
    "404.html",
-   "aa-info/index.html",
    "about/index.html",
    "add-meeting/index.html",
-   "download/index.html"
+   "download/index.html",
+   "index.html"
   ]
  },
  "fd30942be07c": {
@@ -572,10 +76,10 @@
   "kind": "html",
   "pages": [
    "404.html",
-   "aa-info/index.html",
    "about/index.html",
-   "add-meeting/index.html",
-   "download/index.html"
+   "download/index.html",
+   "meetings/index.html",
+   "maps/index.html"
   ]
  },
  "c5e46d394aa6": {
@@ -604,65 +108,32 @@
   "kind": "html",
   "pages": [
    "404.html",
-   "aa-info/index.html",
    "about/index.html",
    "download/index.html",
-   "meetings/index.html"
+   "meetings/index.html",
+   "maps/index.html"
   ]
  },
- "852b438f91ad": {
-  "t": "Read",
+ "fce180364958": {
+  "t": "The Program",
   "kind": "html",
   "pages": [
    "404.html",
-   "aa-info/index.html",
    "about/index.html",
    "download/index.html",
-   "meetings/index.html"
+   "meetings/index.html",
+   "maps/index.html"
   ]
  },
- "fee18cbaaf10": {
-  "t": "<0>Daily Reflection</0>",
+ "493e93bf10f9": {
+  "t": "<0>Find a Meeting</0>",
   "kind": "html",
   "pages": [
    "404.html",
-   "aa-info/index.html",
    "about/index.html",
    "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "67a28e288021": {
-  "t": "<0>Daily Tradition</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "e3178a8f9743": {
-  "t": "<0>The Big Book, page by page</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "43f7020d23f4": {
-  "t": "<0>A.A. Questions</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "meetings/index.html"
+   "meetings/index.html",
+   "maps/index.html"
   ]
  },
  "b65463cb6a42": {
@@ -670,10 +141,10 @@
   "kind": "html",
   "pages": [
    "404.html",
-   "aa-info/index.html",
    "about/index.html",
    "download/index.html",
-   "meetings/index.html"
+   "meetings/index.html",
+   "maps/index.html"
   ]
  },
  "12bf0fef5fd9": {
@@ -681,10 +152,10 @@
   "kind": "html",
   "pages": [
    "404.html",
-   "aa-info/index.html",
    "about/index.html",
    "download/index.html",
-   "meetings/index.html"
+   "meetings/index.html",
+   "maps/index.html"
   ]
  },
  "f27dae06a26b": {
@@ -692,10 +163,10 @@
   "kind": "html",
   "pages": [
    "404.html",
-   "aa-info/index.html",
    "about/index.html",
    "download/index.html",
-   "meetings/index.html"
+   "meetings/index.html",
+   "maps/index.html"
   ]
  },
  "e49cc38dac07": {
@@ -703,10 +174,10 @@
   "kind": "html",
   "pages": [
    "404.html",
-   "aa-info/index.html",
    "about/index.html",
    "download/index.html",
-   "meetings/index.html"
+   "meetings/index.html",
+   "maps/index.html"
   ]
  },
  "5aa5a8e8957a": {
@@ -714,10 +185,10 @@
   "kind": "html",
   "pages": [
    "404.html",
-   "aa-info/index.html",
    "about/index.html",
    "download/index.html",
-   "meetings/index.html"
+   "meetings/index.html",
+   "maps/index.html"
   ]
  },
  "808b79bac142": {
@@ -725,10 +196,10 @@
   "kind": "html",
   "pages": [
    "404.html",
-   "aa-info/index.html",
    "about/index.html",
    "download/index.html",
-   "meetings/index.html"
+   "meetings/index.html",
+   "maps/index.html"
   ]
  },
  "8e56679bb597": {
@@ -736,331 +207,10 @@
   "kind": "html",
   "pages": [
    "404.html",
-   "aa-info/index.html",
    "about/index.html",
    "download/index.html",
-   "meetings/index.html"
-  ]
- },
- "1f24903bda9c": {
-  "t": "AA Information — 12 Traditions & 12 Concepts | Recovery Starts",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html"
-  ]
- },
- "bfa6e6f5cc9d": {
-  "t": "Learn about Alcoholics Anonymous — the 12 Traditions (long form) and 12 Concepts for World Service. Essential AA knowledge for newcomers and old-timers.",
-  "kind": "attr",
-  "pages": [
-   "aa-info/index.html"
-  ]
- },
- "17a7513aa1b5": {
-  "t": "AA Info — 12 Traditions & 12 Concepts",
-  "kind": "attr",
-  "pages": [
-   "aa-info/index.html"
-  ]
- },
- "183c5159f6fc": {
-  "t": "Learn about AA — the 12 Traditions, 12 Concepts for World Service. Essential knowledge for newcomers and old-timers.",
-  "kind": "attr",
-  "pages": [
-   "aa-info/index.html"
-  ]
- },
- "9676da8da0f7": {
-  "t": "Recovery Starts - free recovery readings, meetings and the Big Book",
-  "kind": "attr",
-  "pages": [
-   "aa-info/index.html",
-   "about/index.html",
-   "download/index.html",
-   "index.html",
-   "meetings/index.html"
-  ]
- },
- "0a4470d64e9d": {
-  "t": "Skip to content",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "about/index.html",
-   "add-meeting/index.html",
-   "download/index.html",
-   "index.html"
-  ]
- },
- "26db3bea16f6": {
-  "t": "AA <0>Information</0>",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html"
-  ]
- },
- "c47c56f63583": {
-  "t": "The Twelve Traditions and Twelve Concepts for World Service — the framework that keeps AA alive and autonomous.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html"
-  ]
- },
- "8ff1b21ca75a": {
-  "t": "The Twelve Traditions",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "start-here/index.html"
-  ]
- },
- "7a68d874e33f": {
-  "t": "The long form of the Twelve Traditions, as printed in the Big Book (<0>Alcoholics Anonymous</0>, 4th Edition, pp. 563–566).",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html"
-  ]
- },
- "0a41494395b7": {
-  "t": "Each member of Alcoholics Anonymous is but a small part of a great whole. A.A. must continue to live or most of us will surely die. Hence our common welfare comes first. But individual welfare follows close afterward.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-traditions/index.html"
-  ]
- },
- "465c653ab0f5": {
-  "t": "For our group purpose there is but one ultimate authority—a loving God as He may express Himself in our group conscience.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-traditions/index.html"
-  ]
- },
- "8eb976079adb": {
-  "t": "Our membership ought to include all who suffer from alcoholism. Hence we may refuse none who wish to recover. Nor ought A.A. membership ever depend upon money or conformity. Any two or three alcoholics gathered together for sobriety may call themselves an A.A. group, provided that, as a group, they have no other affiliation.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-traditions/index.html"
-  ]
- },
- "c086e0b55760": {
-  "t": "With respect to its own affairs, each A.A. group should be responsible to no other authority than its own conscience. But when its plans concern the welfare of neighboring groups also, those groups ought to be consulted. And no group, regional committee, or individual should ever take any action that might greatly affect A.A. as a whole without conferring with the trustees of the General Service Board. On such issues our common welfare is paramount.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-traditions/index.html"
-  ]
- },
- "0c6ff5809ec1": {
-  "t": "Each Alcoholics Anonymous group ought to be a spiritual entity having but one primary purpose—that of carrying its message to the alcoholic who still suffers.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-traditions/index.html"
-  ]
- },
- "49de96ed8473": {
-  "t": "Problems of money, property, and authority may easily divert us from our primary spiritual aim. We think, therefore, that any considerable property of genuine use to A.A. should be separately incorporated and managed, thus dividing the material from the spiritual. An A.A. group, as such, should never go into business. Secondary aids to A.A., such as clubs or hospitals which require much property or administration, ought to be incorporated and so set apart that, if necessary, they can be freely discarded by the groups. Hence such facilities ought not to use the A.A. name. Their management should be the sole responsibility of those people who financially support them. For clubs, A.A. managers are usually preferred. But hospitals, as well as other places of recuperation, ought to be well outside A.A.—and medically supervised. While an A.A. group may cooperate with anyone, such cooperation ought never go so far as affiliation or endorsement, actual or implied. An A.A. group can bind itself to no one.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-traditions/index.html"
-  ]
- },
- "6d723dab6c8c": {
-  "t": "The A.A. groups themselves ought to be fully supported by the voluntary contributions of their own members. We think that each group should soon achieve this ideal; that any public solicitation of funds using the name of Alcoholics Anonymous is highly dangerous, whether by groups, clubs, hospitals, or other outside agencies; that acceptance of large gifts from any source, or of contributions carrying any obligation whatever, is unwise. Then too, we view with much concern those A.A. treasuries which continue, beyond prudent reserves, to accumulate funds for no stated A.A. purpose. Experience has often warned us that nothing can so surely destroy our spiritual heritage as futile disputes over property, money, and authority.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-traditions/index.html"
-  ]
- },
- "4300607abd45": {
-  "t": "Alcoholics Anonymous should remain forever nonprofessional. We define professionalism as the occupation of counseling alcoholics for fees or hire. But we may employ alcoholics where they are going to perform those services for which we might otherwise have to engage nonalcoholics. Such special services may be well recompensed. But our usual A.A. \"12 Step\" work is never to be paid for.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-traditions/index.html"
-  ]
- },
- "5307f52d3f80": {
-  "t": "Each A.A. group needs the least possible organization. Rotating leadership is the best. The small group may elect its secretary, the large group its rotating committee, and the groups of a large metropolitan area their central or intergroup committee, which often employs a full-time secretary. The trustees of the General Service Board are, in effect, our A.A. General Service Committee. They are the custodians of our A.A. Tradition and the receivers of voluntary A.A. contributions by which we maintain our A.A. General Service Office at New York. They are authorized by the groups to handle our over-all public relations and they guarantee the integrity of our principal newspaper, the A.A. Grapevine. All such representatives are to be guided in the spirit of service, for true leaders in A.A. are but trusted and experienced servants of the whole. They derive no real authority from their titles; they do not govern. Universal respect is the key to their usefulness.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-traditions/index.html"
-  ]
- },
- "f82b3a38d772": {
-  "t": "No A.A. group or member should ever, in such a way as to implicate A.A., express any opinion on outside controversial issues—particularly those of politics, alcohol reform, or sectarian religion. The Alcoholics Anonymous groups oppose no one. Concerning such matters they can express no views whatever.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-traditions/index.html"
-  ]
- },
- "de7b404507cb": {
-  "t": "Our relations with the general public should be characterized by personal anonymity. We think A.A. ought to avoid sensational advertising. Our names and pictures as A.A. members ought not be broadcast, filmed, or publicly printed. Our public relations should be guided by the principle of attraction rather than promotion. There is never need to praise ourselves. We feel it better to let our friends recommend us.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-traditions/index.html"
-  ]
- },
- "b2076a23b5ae": {
-  "t": "And finally, we of Alcoholics Anonymous believe that the principle of anonymity has an immense spiritual significance. It reminds us that we are to place principles before personalities; that we are actually to practice a genuine humility. This to the end that our great blessings may never spoil us; that we shall forever live in thankful contemplation of Him who presides over us all.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-traditions/index.html"
-  ]
- },
- "bc70a8a52c9e": {
-  "t": "<0>The short form and the long form, side by side →</0>",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html"
-  ]
- },
- "d0029f9e6dd7": {
-  "t": "Twelve Concepts for World Service",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "aa-questions/oldest-aa-books/index.html"
-  ]
- },
- "2cf97da69a36": {
-  "t": "The Concepts describe how AA's world service structure operates — from the group conscience to the General Service Board. Written by Bill W. in 1962.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html"
-  ]
- },
- "e32af397e692": {
-  "t": "Final responsibility and ultimate authority for A.A. world services should always reside in the collective conscience of our whole Fellowship.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-concepts/index.html"
-  ]
- },
- "b084094d334e": {
-  "t": "The General Service Conference of A.A. has become, for nearly every practical purpose, the active voice and the effective conscience of our whole Society in its world affairs.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-concepts/index.html"
-  ]
- },
- "264e5cab603c": {
-  "t": "To insure effective leadership, we should endow each element of A.A. — the Conference, the General Service Board and its service corporations, staffs, committees, and executives — with a traditional “Right of Decision.”",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-concepts/index.html"
-  ]
- },
- "3c76cfcd52ff": {
-  "t": "At all responsible levels, we ought to maintain a traditional “Right of Participation,” allowing a voting representation in reasonable proportion to the responsibility that each must discharge.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-concepts/index.html"
-  ]
- },
- "dc8b1bc8dbcb": {
-  "t": "Throughout our structure, a traditional “Right of Appeal” ought to prevail, so that minority opinion will be heard and personal grievances receive careful consideration.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-concepts/index.html"
-  ]
- },
- "6e113351c5ee": {
-  "t": "The Conference recognizes that the chief initiative and active responsibility in most world service matters should be exercised by the trustee members of the Conference acting as the General Service Board.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-concepts/index.html"
-  ]
- },
- "35d8a9b64010": {
-  "t": "The Charter and Bylaws of the General Service Board are legal instruments, empowering the trustees to manage and conduct world service affairs. The Conference Charter is not a legal document; it relies upon tradition and the A.A. purse for final effectiveness.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-concepts/index.html"
-  ]
- },
- "dd04133c0abd": {
-  "t": "The trustees are the principal planners and administrators of overall policy and finance. They have custodial oversight of the separately incorporated and constantly active services, exercising this through their ability to elect all the directors of these entities.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-concepts/index.html"
-  ]
- },
- "f916cd53b9a8": {
-  "t": "Good service leadership at all levels is indispensable for our future functioning and safety. Primary world service leadership, once exercised by the founders, must necessarily be assumed by the trustees.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-concepts/index.html"
-  ]
- },
- "30a723656579": {
-  "t": "Every service responsibility should be matched by an equal service authority, with the scope of such authority well defined.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-concepts/index.html"
-  ]
- },
- "ea8687e4cdf1": {
-  "t": "The trustees should always have the best possible committees, corporate service directors, executives, staffs, and consultants. Composition, qualifications, induction procedures, and rights and duties will always be matters of serious concern.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-concepts/index.html"
-  ]
- },
- "549bf284bc05": {
-  "t": "The Conference shall observe the spirit of A.A. tradition, taking care that it never becomes the seat of perilous wealth or power; that sufficient operating funds and reserve be its prudent financial principle; that it place none of its members in a position of unqualified authority over others; that it reach all important decisions by discussion, vote, and, whenever possible, by substantial unanimity; that its actions never be personally punitive nor an incitement to public controversy; that it never perform acts of government, and that, like the Society it serves, it will always remain democratic in thought and action.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html",
-   "12-concepts/index.html"
-  ]
- },
- "3766e9ad3169": {
-  "t": "Go Deeper with Recovery Einstein",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html"
-  ]
- },
- "c3ff73cd754f": {
-  "t": "Ask Einstein about any Tradition, Concept, or Big Book passage. Four AI modes built on strict AA doctrine.",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html"
-  ]
- },
- "92fe72f22a84": {
-  "t": "<0>Try Recovery Einstein →</0> <1>Visit aa.org</1>",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html"
-  ]
- },
- "08b99f41b372": {
-  "t": "<0>New each day:</0> Recovery Einstein shares a Big Book perspective on every day&rsquo;s AA Daily Reflection theme &mdash; with page references and a question to sit with. <1>Read Einstein&rsquo;s daily Big Book perspective &rarr;</1>",
-  "kind": "html",
-  "pages": [
-   "aa-info/index.html"
+   "meetings/index.html",
+   "maps/index.html"
   ]
  },
  "a0f1140eab1c": {
@@ -1089,6 +239,28 @@
   "kind": "attr",
   "pages": [
    "about/index.html"
+  ]
+ },
+ "9676da8da0f7": {
+  "t": "Recovery Starts - free recovery readings, meetings and the Big Book",
+  "kind": "attr",
+  "pages": [
+   "about/index.html",
+   "download/index.html",
+   "meetings/index.html",
+   "maps/index.html",
+   "maps/online/index.html"
+  ]
+ },
+ "0a4470d64e9d": {
+  "t": "Skip to content",
+  "kind": "html",
+  "pages": [
+   "about/index.html",
+   "add-meeting/index.html",
+   "download/index.html",
+   "index.html",
+   "meetings/index.html"
   ]
  },
  "6d1c2b26ea10": {
@@ -1203,13 +375,6 @@
    "about/index.html"
   ]
  },
- "83613970d49d": {
-  "t": "Recovery Starts also publishes a <0>Daily Reflection</0> &mdash; 366 days of Recovery Einstein&rsquo;s original Big Book perspective on each day&rsquo;s AA theme, free and open to all.",
-  "kind": "html",
-  "pages": [
-   "about/index.html"
-  ]
- },
  "1fdecd299e0b": {
   "t": "Update a Meeting — Recovery Starts",
   "kind": "html",
@@ -1222,6 +387,14 @@
   "kind": "attr",
   "pages": [
    "add-meeting/index.html"
+  ]
+ },
+ "7c09a85da708": {
+  "t": "Recovery Starts: AA, NA, Al-Anon meetings &amp; more. In person &amp; online. An independent meeting directory.",
+  "kind": "attr",
+  "pages": [
+   "add-meeting/index.html",
+   "index.html"
   ]
  },
  "c892b78d3057": {

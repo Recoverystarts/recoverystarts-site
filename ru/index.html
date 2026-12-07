@@ -18,13 +18,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://recoverystarts.com/ru/">
   <meta property="og:site_name" content="Recovery Starts">
-  <meta property="og:image" content="https://recoverystarts.com/assets/og/og-default.jpg">
+  <meta property="og:image" content="https://recoverystarts.com/assets/og/og-home.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Recovery Starts — бесплатные тексты о выздоровлении, собрания и Большая книга">
+  <meta property="og:image:alt" content="Recovery Starts: собрания AA, NA, Al-Anon и другие. Очно и онлайн. Независимый каталог собраний.">
   <meta property="og:locale" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://recoverystarts.com/assets/og/og-default.jpg">
+  <meta name="twitter:image" content="https://recoverystarts.com/assets/og/og-home.jpg">
+  <meta name="twitter:image:alt" content="Recovery Starts: собрания AA, NA, Al-Anon и другие. Очно и онлайн. Независимый каталог собраний.">
   <meta name="twitter:site" content="@addict2influence">
   <meta name="google-site-verification" content="aHppDZJRPNues_d7lKYIOBNn0Og9nnz5CAAbJlGsVVM">
   <meta name="msvalidate.01" content="3E64DA692A700888D0D713F85A38E74A">
@@ -36,7 +37,7 @@
   <link rel="stylesheet" href="/style.css?v=316f600a1e">
   <link rel="stylesheet" href="/style.ru.css?v=5195e33d36">
 <style id="rs-home-css">
-/* the homepage: a meeting-map landing page. Its own bar (four links and the language button), the Pick your map corner
+/* the homepage: a meeting-map landing page. Its own bar (three links and the language button), the Pick your map corner
    pill and its panel, the five map cards, and a three-link footer. */
 .home-hero{padding:3rem 0 2rem;max-width:46rem}
 @media (max-width:699px){.home-hero{padding-top:4.75rem}}
@@ -67,6 +68,16 @@
 .mc-pills{display:flex;flex-wrap:wrap;gap:8px}
 .mc-pills a{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);background:color-mix(in srgb,var(--c) 14%,transparent);color:#F2F4FF;font:600 .95rem/1 var(--font-ui);white-space:nowrap;transition:background .18s}
 .mc-pills a:hover{background:color-mix(in srgb,var(--c) 30%,transparent);color:#fff}
+/* In person / Online, seen at a glance: the cards are the dark purple on In person and the teal on Online. They fade
+   between the two when the switch is pressed (.fade is set on a press, so a page opened at #online paints teal at once). */
+.maps.on .mapcard{background:#2DD4BF;border-color:#99F6E4;box-shadow:0 0 0 1px rgba(255,255,255,.22) inset,0 0 30px -4px rgba(45,212,191,.6)}
+.maps.on .mc-top,.maps.on .mc-top:hover{color:#042F2E}
+.maps.on .mc-dot{box-shadow:0 0 0 2px rgba(4,47,46,.55)}
+.maps.on .mc-go{background:#042F2E;color:#5EEAD4}
+.maps.on .mc-top:hover .mc-go{background:#0B3F3D;box-shadow:0 0 24px rgba(4,47,46,.5)}
+.maps.on .mc-pills a{background:#042F2E;border-color:#042F2E;color:#F2F4FF}
+.maps.on .mc-pills a:hover{background:#0B3F3D;color:#fff}
+@media (prefers-reduced-motion:no-preference){.maps.fade .mapcard,.maps.fade .mc-top,.maps.fade .mc-dot,.maps.fade .mc-go,.maps.fade .mc-pills a{transition:background-color .4s ease,color .4s ease,border-color .4s ease,box-shadow .4s ease}}
 /* What is Recovery Starts? */
 .home-what{padding:1.5rem 0 3rem;max-width:46rem}
 .home-what h2{font-size:var(--step-3);margin-bottom:.9rem;text-shadow:0 2px 20px rgba(0,0,0,.6)}
@@ -77,8 +88,7 @@
 .home-foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 2rem}
 .home-foot a{color:var(--ink-soft);display:inline-flex;align-items:center;min-height:44px}
 .home-foot a:hover{color:var(--accent)}
-/* the bar: only its four links */
-@media (min-width:1021px){.nav-links li.nav-app{margin-left:.25rem}}
+/* the bar: only its three links */
 /* the corner pill, top right just under the bar (as the live-now pill on /online/), and the panel it opens */
 .pk-fab{position:fixed;z-index:900;right:14px;top:calc(var(--nav-height) + 12px);display:flex;align-items:center;gap:8px;border:1px solid rgba(45,212,191,.55);background:rgba(14,17,28,.92);color:#F2F4FF;border-radius:16px;padding:6px 12px 6px 6px;box-shadow:0 10px 28px -10px rgba(0,0,0,.7),0 0 18px -6px rgba(45,212,191,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:600 14px/1 var(--font-ui);white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .pk-fab:hover{color:#fff;border-color:#2DD4BF}
@@ -86,6 +96,12 @@
 .pk-ico{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#F2F4FF;color:#12081F;flex:none}
 .pk-dot{width:8px;height:8px;border-radius:50%;background:#2DD4BF;box-shadow:0 0 10px #2DD4BF;flex:none}
 @media (prefers-reduced-motion:no-preference){.pk-dot{animation:pk-p 2.4s ease-in-out infinite}@keyframes pk-p{50%{opacity:.35}}}
+.pk-fab{transition:opacity .2s,transform .25s var(--ease,ease),padding .2s,visibility 0s}
+/* past the top section it shrinks to its map icon; while a map card is under it, it tucks up out of the way */
+.pk-fab.pk-small{padding:6px;gap:0}
+.pk-fab.pk-small .pk-lab,.pk-fab.pk-small .pk-dot{display:none}
+.pk-fab.pk-tuck{opacity:0;transform:translateY(-14px);visibility:hidden;pointer-events:none;transition:opacity .2s,transform .25s var(--ease,ease),padding .2s,visibility 0s .25s}
+@media (prefers-reduced-motion:reduce){.pk-fab,.pk-fab.pk-tuck{transition:none}}
 .pk-ov{position:fixed;inset:var(--nav-height) 0 0 0;z-index:950;overflow-y:auto;overscroll-behavior:contain;background:#12081F;background-image:radial-gradient(120% 50% at 0% 0%,rgba(167,139,250,.14),transparent 60%),radial-gradient(90% 40% at 100% 0%,rgba(45,212,191,.08),transparent 55%);color:#F2F4FF}
 .pk-ov[hidden]{display:none}
 .pk-in{max-width:1120px;margin:0 auto;padding:1rem 1.25rem 3rem}
@@ -160,7 +176,6 @@ html.pk-lock{overflow:hidden}
       <li><a href="/ru/" class="nav-cta nav-cta-map">Карта собраний</a></li>
       <li><a href="/ru/#online" class="nav-cta nav-cta-online">Онлайн-собрания</a></li>
       <li class="nav-group-start nav-util"><a href="/ru/add-meeting/" class="nav-add-meeting">Добавить собрание</a></li>
-      <li class="nav-app"><a href="/ru/download/" class="nav-cta">Скачать приложение</a></li>
     </ul>
     <details class="rs-globe"><summary aria-label="Language · Idioma · Langue · Sprache · زبان · Język"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg></summary><div class="rs-langs"><span class="rs-here" lang="ru">✓ Русский</span><a href="/" data-hl="en" hreflang="en" lang="en">English</a><a href="/es/" data-hl="es" hreflang="es" lang="es">Español</a><a href="/pt/" data-hl="pt" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/fr/" data-hl="fr" hreflang="fr" lang="fr">Français</a><a href="/fa/" data-hl="fa" hreflang="fa" lang="fa" dir="rtl">فارسی</a><a href="/pl/" data-hl="pl" hreflang="pl" lang="pl">Polski</a><a href="/de/" data-hl="de" hreflang="de" lang="de">Deutsch</a><a href="/sv/" data-hl="sv" hreflang="sv" lang="sv">Svenska</a><a href="/nl/" data-hl="nl" hreflang="nl" lang="nl">Nederlands</a><a href="/hi/" data-hl="hi" hreflang="hi" lang="hi">हिन्दी</a><a href="/ja/" data-hl="ja" hreflang="ja" lang="ja">日本語</a><a href="/ar/" data-hl="ar" hreflang="ar" lang="ar" dir="rtl">العربية</a><a href="/tr/" data-hl="tr" hreflang="tr" lang="tr">Türkçe</a><a href="/he/" data-hl="he" hreflang="he" lang="he" dir="rtl">עברית</a></div><script>/*rs-go*/(function(){try{var c=null;try{c=localStorage.getItem('rs_hl')}catch(e){}if(!c){var m=document.cookie.match(/(?:^|; )rs_hl=([^;]*)/);if(m)c=decodeURIComponent(m[1])}if(!c)return;c=String(c).toLowerCase().split('-')[0];var h=(document.documentElement.lang||'en').toLowerCase().split('-')[0];if(c===h)return;var d=document.currentScript&&document.currentScript.parentNode,a=d&&d.querySelector('a[data-hl="'+c+'"]');if(a&&a.getAttribute('href'))location.replace(a.getAttribute('href')+location.hash)}catch(e){}})();</script></details>
   </div></nav>
@@ -230,17 +245,29 @@ if(!fab||!ov)return;var filled=false;
 // the bar's Online Meetings (/#online) opens the page with the cards already on Online; In person is the default.
 var mode='in';
 function setMode(m,scroll){mode=m==='on'?'on':'in';
+  document.querySelectorAll('.maps').forEach(function(g){g.classList.toggle('on',mode==='on')});
   document.querySelectorAll('.maps a[data-in]').forEach(function(a){a.href=a.getAttribute(mode==='on'?'data-on':'data-in')});
   document.querySelectorAll('.doors .btn[data-mode]').forEach(function(b){var act=b.getAttribute('data-mode')===mode;b.classList.toggle('off',!act);b.setAttribute('aria-pressed',act?'true':'false')});
   if(scroll){var r=src.getBoundingClientRect();if(r.top>innerHeight-120||r.bottom<0)src.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}}
 function fromHash(){setMode(location.hash==='#online'?'on':'in')}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.doors .btn[data-mode]');if(!b)return;e.preventDefault();
   var m=b.getAttribute('data-mode');try{history.replaceState(null,'',location.pathname+location.search+(m==='on'?'#online':''))}catch(err){}
+  document.querySelectorAll('.maps').forEach(function(g){g.classList.add('fade')});
   setMode(m,!!b.closest('[data-scroll]'))});
 addEventListener('hashchange',fromHash);fromHash();
 function open(){if(!filled){box.innerHTML=src.innerHTML;filled=true;setMode(mode)}ov.hidden=false;fab.setAttribute('aria-expanded','true');document.documentElement.classList.add('pk-lock');x.focus()}
 function close(){ov.hidden=true;fab.setAttribute('aria-expanded','false');document.documentElement.classList.remove('pk-lock');fab.focus()}
 fab.addEventListener('click',function(e){e.preventDefault();ov.hidden?open():close()});
+// Scrolled past the top section: icon only. Where the cards pass under the pill (a phone, a narrow window), it tucks
+// away; it comes back once no card is under it.
+var hero=document.getElementById('top'),tick=false;
+function place(){tick=false;if(!ov.hidden)return;var past=hero.getBoundingClientRect().bottom<fab.getBoundingClientRect().bottom+8;
+  fab.classList.toggle('pk-small',past);var tuck=false;
+  if(past){var f=fab.getBoundingClientRect(),gap=10;
+    [].forEach.call(src.children,function(c){var r=c.getBoundingClientRect();if(r.top<f.bottom+60&&r.bottom>f.top-gap&&r.right>f.left-gap&&r.left<f.right+gap)tuck=true})}
+  fab.classList.toggle('pk-tuck',tuck)}
+function soon(){if(!tick){tick=true;requestAnimationFrame(place)}}
+if(hero&&src){addEventListener('scroll',soon,{passive:true});addEventListener('resize',soon);place()}
 x.addEventListener('click',close);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)close()});
 })();</script>

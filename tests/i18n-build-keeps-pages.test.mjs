@@ -146,6 +146,7 @@ const CHECK_LANGS = ["de", "es", "fa", "fr", "hi", "ja", "nl", "pl", "pt", "ru",
 function repo(n) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "rs-check-"));
   write(root, "scripts/ci/site-check.js", fs.readFileSync(path.join(REPO, "scripts", "ci", "site-check.js"), "utf8"));
+  write(root, "scripts/readings-moved.js", fs.readFileSync(path.join(REPO, "scripts", "readings-moved.js"), "utf8"));
   for (let i = 0; i < n; i++) {
     write(root, `p${i}/index.html`, "<html><body>en</body></html>\n");
     for (const l of CHECK_LANGS) write(root, `${l}/p${i}/index.html`, `<html><body>${l}</body></html>\n`);

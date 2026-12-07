@@ -24,8 +24,9 @@ function escapeXml(str) {
 
 export async function onRequest(context) {
   try {
-    // Fetch the reflections data from our own site
-    const dataUrl = new URL('/daily-reflection/reflections.json', context.request.url);
+    // The reflections live with the reading pages on 12stepreflections.com. Its pages.dev address is read, so no
+    // zone WAF stands between this server-to-server fetch and the file.
+    const dataUrl = new URL('https://12stepreflections.pages.dev/daily-reflection/reflections.json');
     const resp = await fetch(dataUrl.toString());
     if (!resp.ok) {
       return new Response('Failed to load reflections data', { status: 500 });
@@ -50,7 +51,7 @@ export async function onRequest(context) {
       const monthSlug = MONTHS[month];
       const monthName = MONTH_NAMES[month];
       const dayStr = String(day);
-      const pageUrl = `https://recoverystarts.com/daily-reflection/${monthSlug}-${dayStr}/`;
+      const pageUrl = `https://12stepreflections.com/daily-reflection/${monthSlug}-${dayStr}/`;
 
       // Build a proper RFC 822 date for pubDate
       const pubDate = new Date(d.getFullYear(), month - 1, day, 6, 0, 0);
@@ -74,7 +75,7 @@ export async function onRequest(context) {
         <p><strong>${escapeXml(ref.book_ref)}</strong></p>
         <hr>
         <p><strong>Something to sit with:</strong> ${escapeXml(ref.discussion)}</p>
-        <p><a href="${pageUrl}">Read on recoverystarts.com →</a></p>
+        <p><a href="${pageUrl}">Read on 12stepreflections.com →</a></p>
         <p><a href="https://app.recoverystarts.com/?utm_source=recoverystarts&utm_medium=site&utm_campaign=366mornings&utm_content=rss-daily">Talk to Recovery Einstein about today's Daily Reflection →</a></p>
       ]]></content:encoded>
     </item>`);
@@ -84,7 +85,7 @@ export async function onRequest(context) {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Recovery Einstein — Daily Big Book Reflection</title>
-    <link>https://recoverystarts.com/daily-reflection/</link>
+    <link>https://12stepreflections.com/daily-reflection/</link>
     <description>Recovery Einstein's original Big Book perspective on the AA Daily Reflection — delivered fresh every morning. Not the official AA text; Einstein's unique reading grounded in exact page citations.</description>
     <language>en-us</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
@@ -92,7 +93,7 @@ export async function onRequest(context) {
     <image>
       <url>https://recoverystarts.com/assets/einstein-daily.png</url>
       <title>Recovery Einstein</title>
-      <link>https://recoverystarts.com/daily-reflection/</link>
+      <link>https://12stepreflections.com/daily-reflection/</link>
     </image>
 ${items.join('\n')}
   </channel>

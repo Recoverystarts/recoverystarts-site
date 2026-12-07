@@ -7,21 +7,10 @@ const { execSync } = require("child_process");
 const path = require("path");
 const ROOT = path.join(__dirname, "..");
 
+// The reading pages (Big Book, Daily Traditions, Traditions, Concepts and the rest) are built and served in
+// Recoverystarts/12stepreflections now; their generators run there. This site keeps the nav on its own pages.
 const STEPS = [
-  ["Extract the Traditions from the book", "node scripts/extract-longform.js"],
-  ["Parse the approved readings",          "node scripts/parse-traditions.js"],
-  ["Vendor the approved source into repo", "node scripts/vendor-source.js"],
-  ["Build the Big Book page library",      "node scripts/build-bigbook-pages.js"],
-  ["Build Daily Traditions",               "node scripts/build-traditions-pages.js"],
-  ["Build the 12 Traditions page",         "node scripts/build-traditions-truth.js"],
-  ["Extract the Concepts from the manual", "node scripts/extract-concepts.js"],
-  ["Build the 12 Concepts page",           "node scripts/build-concepts-truth.js"],
-  ["GATE: Concepts match A.A.'s edition",  "node scripts/verify-concepts-vs-aa.js"],
-  ["Build the sitemap",                    "node scripts/build-sitemap.js"],
   ["Normalise the nav on EVERY page",      "node scripts/fix-nav.js"],
-  ["Reflection day pages: month escape",   "node scripts/patch-reflection-nav.js"],
-  ["GATE: every quotation is real",        "node scripts/audit-readings.js"],
-  ["GATE: verify the whole build",         "node scripts/verify-seo-buildout.js"],
 ];
 
 let n = 0;

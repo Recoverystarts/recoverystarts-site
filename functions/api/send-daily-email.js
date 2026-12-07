@@ -18,7 +18,6 @@ const withUtm = (u) => u + (u.includes('?') ? '&' : '?') + UTM;
 
 export async function onRequestGet(context) {
   const url = new URL(context.request.url);
-  ASSETS = context.env.ASSETS || null;
   const expectedToken = context.env.DAILY_EMAIL_TOKEN;
 
   const auth = context.request.headers.get('Authorization') || '';
@@ -156,19 +155,14 @@ export async function onRequestGet(context) {
   }
 }
 
-// Pages are read from this deployment's own static assets (env.ASSETS): a network self-fetch goes through the
-// zone's WAF, which answers a Pages Function 403. The network fetch is the fallback when ASSETS isn't there.
-let ASSETS = null;
+// The Daily Reflection and Daily Tradition pages are on 12stepreflections.com, not in this deployment. They are read
+// from its pages.dev address, which has no zone WAF in front of it (a zone's WAF can answer a server-to-server fetch
+// 403); the links in the email keep the domain (pageUrl).
+const READINGS = 'https://12stepreflections.com';
+const READINGS_FETCH = 'https://12stepreflections.pages.dev';
 async function fetchPage(pageUrl) {
   const errs = [];
-  if (ASSETS) {
-    try {
-      const r = await ASSETS.fetch(new Request(pageUrl));
-      if (r.ok) return r.text();
-      errs.push(`assets ${r.status}`);
-    } catch (e) { errs.push(`assets ${e && e.message}`); }
-  }
-  const resp = await fetch(pageUrl, {
+  const resp = await fetch(READINGS_FETCH + new URL(pageUrl).pathname, {
     redirect: 'follow',
     headers: { 'User-Agent': 'recoverystarts-daily-email/2 (+https://recoverystarts.com)' },
   });
@@ -178,7 +172,7 @@ async function fetchPage(pageUrl) {
 }
 
 async function getReflection(slug) {
-  const pageUrl = `${SITE}/daily-reflection/${slug}/`;
+  const pageUrl = `${READINGS}/daily-reflection/${slug}/`;
   const html = await fetchPage(pageUrl);
 
   const title = stripHtml(extractBetween(html, '<h1 class="dr-theme">', '</h1>') || '');
@@ -194,7 +188,7 @@ async function getReflection(slug) {
 }
 
 async function getTradition(slug) {
-  const pageUrl = `${SITE}/daily-tradition/${slug}/`;
+  const pageUrl = `${READINGS}/daily-tradition/${slug}/`;
   const html = await fetchPage(pageUrl);
 
   // Page structure: .dt-kicker "Tradition 11 · November 10",
@@ -249,7 +243,7 @@ function composeBody({ displayDate, reflection, tradition, note }) {
       if (tradition.tradHeading) out.push(`**${tradition.tradHeading}**`);
       out.push(`> ${tradition.tradQuote}`);
     }
-    out.push(`[Read it on recoverystarts.com](${withUtm(tradition.pageUrl)})`, '---');
+    out.push(`[Read it on 12stepreflections.com](${withUtm(tradition.pageUrl)})`, '---');
   }
 
   out.push(`**Find a meeting:** [recoverystarts.com/meetings/](${withUtm(SITE + '/meetings/')})`);

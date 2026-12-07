@@ -186,3 +186,17 @@ test("site-check: a language page that goes together with its English page passe
     assert.match(r.stdout, /dropped while their English stays: 0/);
   } finally { done(root); }
 });
+
+test("site-check: pages whose address now 301s in _redirects don't count as lost, past the 2% threshold too", () => {
+  const root = repo(10);
+  try {
+    for (const p of ["p3", "p4"]) {
+      fs.rmSync(path.join(root, p), { recursive: true });
+      for (const l of CHECK_LANGS) fs.rmSync(path.join(root, l, p), { recursive: true });
+    }
+    assert.equal(check(root).status, 1); // 2 of 10 gone: more than 2%
+    write(root, "_redirects", ["/p3/ / 301", "/p4/ / 301", ...CHECK_LANGS.flatMap((l) => [`/${l}/p3/ /${l}/ 301`, `/${l}/p4/ /${l}/ 301`])].join("\n") + "\n");
+    const r = check(root);
+    assert.equal(r.status, 0, r.stdout);
+  } finally { done(root); }
+});

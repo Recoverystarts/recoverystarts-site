@@ -68,7 +68,7 @@ if (run("langs")) {
     // that still has them is compared on the pages this site keeps
     // and without pages whose address _redirects now sends elsewhere (a page taken off on purpose, e.g. /meetings/ and
     // /maps/, which 301 to the homepage)
-    const redirected = new Set(fs.readFileSync(path.join(ROOT, "_redirects"), "utf8").split("\n")
+    const redirected = new Set((fs.existsSync(path.join(ROOT, "_redirects")) ? fs.readFileSync(path.join(ROOT, "_redirects"), "utf8") : "").split("\n")
       .map((l) => l.trim().split(/\s+/)).filter((f) => f.length >= 2 && f[0].startsWith("/") && /^30[12]$/.test(f[2] || "")).map((f) => f[0]));
     const isRedirected = (r) => r.endsWith("index.html") && redirected.has("/" + r.slice(0, -"index.html".length));
     const list = execSync(`git ls-tree -r --name-only ${base}`, { cwd: ROOT, maxBuffer: 1 << 28 }).toString().split("\n").filter((r) => r && !skip.test(r) && !isReadingPath("/" + r) && !isRedirected(r));

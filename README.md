@@ -12,8 +12,8 @@ and `www.recoverystarts.com` point at the project.
 
 The reading pages (Big Book, Steps, Traditions, Concepts, A.A. questions, daily
 readings) are at https://12stepreflections.com, repo `Recoverystarts/12stepreflections`.
-`_redirects` sends their old addresses there (301); `scripts/readings-moved.js`
-lists the folders and points links to them there.
+`_redirects` sends their old addresses there (301). No page here links to them;
+`scripts/readings-moved.js` lists the folders and takes such links off.
 
 ## Structure
 

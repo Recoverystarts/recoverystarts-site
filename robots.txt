@@ -59,8 +59,6 @@ Sitemap: https://recoverystarts.com/substances/sitemap.xml
 Sitemap: https://recoverystarts.com/behaviors/sitemap.xml
 # The balance map (D.A., U.A., SpA, W.A., ITAA and CLA; the behaviors Worker sends /balance to its own service)
 Sitemap: https://recoverystarts.com/balance/sitemap.xml
-# The reading pages (Steps, Traditions, the Big Book, daily readings and the rest) are at https://12stepreflections.com,
-# with their own sitemap there.
 
 # PerplexityBot: same rules as *, plus a crawl delay.
 User-agent: PerplexityBot

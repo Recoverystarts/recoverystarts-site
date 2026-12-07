@@ -54,6 +54,14 @@
 .btn-in.off{border-color:#8B5CF6;color:#C4B5FD}.btn-in.off:hover{background:rgba(139,92,246,.14);color:#DDD6FE}
 .btn-on.off{border-color:#2DD4BF;color:#5EEAD4}.btn-on.off:hover{background:rgba(45,212,191,.12);color:#99F6E4}
 @media (max-width:480px){.doors .btn{flex:1 1 0}}
+/* Download for offline: a third button beside the switch. One tap opens the map, saves the meetings around the visitor
+   to the phone and offers the app (/meetings/find/#dl=1). It sits outside the switch's own group, so the switch's two
+   words stay one translated line and this button is a line of its own. */
+.doors-row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:1.6rem}
+.doors-row .doors{margin-top:0}
+.btn-dl{min-height:52px;justify-content:center;font-size:1.02rem;padding:13px 30px;background:transparent;border:1.5px solid #FBBF24;color:#FDE68A}
+.btn-dl:hover{background:rgba(251,191,36,.14);color:#FEF3C7}
+@media (max-width:480px){.doors-row .doors,.btn-dl{flex:1 1 100%}}
 /* the five map cards */
 .home-maps{padding:1rem 0 2.5rem}
 .maps{display:grid;grid-template-columns:1fr;gap:16px}
@@ -198,14 +206,14 @@ html.pk-lock{overflow:hidden}
       <p class="eyebrow"><span class="pulse"></span> Бесплатно · Без регистрации · Днём и ночью</p>
       <h1>Собрания AA, NA, Al-Anon и другие</h1>
       <p class="lede">AA, NA, Al-Anon и другие, очно и онлайн. Независимый каталог: каждое собрание ведёт прямо на сайт, который его публикует, и мы не входим ни в одну из перечисленных здесь групп.</p>
-      <div class="doors" data-scroll role="group" aria-label="Собрания"><a class="btn btn-in" href="#in-person" data-mode="in" aria-pressed="true">Очно</a><a class="btn btn-on off" href="#online" data-mode="on" aria-pressed="false">Онлайн</a></div>
+      <div class="doors-row"><div class="doors" data-scroll role="group" aria-label="Собрания"><a class="btn btn-in" href="#in-person" data-mode="in" aria-pressed="true">Очно</a><a class="btn btn-on off" href="#online" data-mode="on" aria-pressed="false">Онлайн</a></div><a class="btn btn-dl" href="/meetings/find/?hl=ru#dl=1">Скачать для работы без интернета</a></div>
     </section>
 
     <section class="home-maps" aria-label="Карты собраний">
       <div class="maps" id="maps">
         <div class="mapcard" style="--c:#8B5CF6">
           <a class="mc-top" href="/meetings/find/?hl=ru" data-in="/meetings/find/?hl=ru" data-on="/online/?hl=ru"><span class="mc-dot"></span><span class="mc-name">Основная карта</span><span class="mc-go" aria-hidden="true">→</span></a>
-          <div class="mc-pills"><a href="/meetings/find/?hl=ru#p=aa" data-in="/meetings/find/?hl=ru#p=aa" data-on="/online/aa/?hl=ru" translate="no">A.A.</a><a href="/meetings/find/?hl=ru#p=na" data-in="/meetings/find/?hl=ru#p=na" data-on="/online/na/?hl=ru" translate="no">N.A.</a><a href="/meetings/find/?hl=ru#p=cma" data-in="/meetings/find/?hl=ru#p=cma" data-on="/online/cma/?hl=ru" translate="no">C.M.A.</a><a href="/meetings/find/?hl=ru#p=ca" data-in="/meetings/find/?hl=ru#p=ca" data-on="/online/ca/?hl=ru" translate="no">C.A.</a></div>
+          <div class="mc-pills"><a href="/meetings/find/?hl=ru#p=aa" data-in="/meetings/find/?hl=ru#p=aa" data-on="/online/aa/?hl=ru" translate="no">AA</a><a href="/meetings/find/?hl=ru#p=na" data-in="/meetings/find/?hl=ru#p=na" data-on="/online/na/?hl=ru" translate="no">NA</a><a href="/meetings/find/?hl=ru#p=cma" data-in="/meetings/find/?hl=ru#p=cma" data-on="/online/cma/?hl=ru" translate="no">CMA</a><a href="/meetings/find/?hl=ru#p=ca" data-in="/meetings/find/?hl=ru#p=ca" data-on="/online/ca/?hl=ru" translate="no">CA</a></div>
         </div>
         <div class="mapcard" style="--c:#F59E0B">
           <a class="mc-top" href="/family/find/?hl=ru" data-in="/family/find/?hl=ru" data-on="/family/online/?hl=ru"><span class="mc-dot"></span><span class="mc-name">Родные и друзья</span><span class="mc-go" aria-hidden="true">→</span></a>
@@ -213,15 +221,15 @@ html.pk-lock{overflow:hidden}
         </div>
         <div class="mapcard" style="--c:#10B981">
           <a class="mc-top" href="/substances/find/?hl=ru" data-in="/substances/find/?hl=ru" data-on="/substances/online/?hl=ru"><span class="mc-dot"></span><span class="mc-name">Вещества</span><span class="mc-go" aria-hidden="true">→</span></a>
-          <div class="mc-pills"><a href="/substances/find/?hl=ru#p=ma" data-in="/substances/find/?hl=ru#p=ma" data-on="/substances/online/ma/?hl=ru" translate="no">M.A.</a><a href="/substances/find/?hl=ru#p=nica" data-in="/substances/find/?hl=ru#p=nica" data-on="/substances/online/nica/?hl=ru" translate="no">NicA</a><a href="/substances/find/?hl=ru#p=daa" data-in="/substances/find/?hl=ru#p=daa" data-on="/substances/online/daa/?hl=ru" translate="no">D.A.A.</a><a href="/substances/find/?hl=ru#p=ha" data-in="/substances/find/?hl=ru#p=ha" data-on="/substances/online/ha/?hl=ru" translate="no">H.A.</a><a href="/substances/find/?hl=ru#p=pa" data-in="/substances/find/?hl=ru#p=pa" data-on="/substances/online/pa/?hl=ru" translate="no">Pills A.</a><a href="/substances/find/?hl=ru#p=daauk" data-in="/substances/find/?hl=ru#p=daauk" data-on="/substances/online/daauk/?hl=ru" translate="no">DAA UK</a></div>
+          <div class="mc-pills"><a href="/substances/find/?hl=ru#p=ma" data-in="/substances/find/?hl=ru#p=ma" data-on="/substances/online/ma/?hl=ru" translate="no">MA</a><a href="/substances/find/?hl=ru#p=nica" data-in="/substances/find/?hl=ru#p=nica" data-on="/substances/online/nica/?hl=ru" translate="no">NicA</a><a href="/substances/find/?hl=ru#p=daa" data-in="/substances/find/?hl=ru#p=daa" data-on="/substances/online/daa/?hl=ru" translate="no">DAA</a><a href="/substances/find/?hl=ru#p=ha" data-in="/substances/find/?hl=ru#p=ha" data-on="/substances/online/ha/?hl=ru" translate="no">HA</a><a href="/substances/find/?hl=ru#p=pa" data-in="/substances/find/?hl=ru#p=pa" data-on="/substances/online/pa/?hl=ru" translate="no">Pills A.</a><a href="/substances/find/?hl=ru#p=daauk" data-in="/substances/find/?hl=ru#p=daauk" data-on="/substances/online/daauk/?hl=ru" translate="no">DAA UK</a></div>
         </div>
         <div class="mapcard" style="--c:#3B82F6">
           <a class="mc-top" href="/behaviors/find/?hl=ru" data-in="/behaviors/find/?hl=ru" data-on="/behaviors/online/?hl=ru"><span class="mc-dot"></span><span class="mc-name">Поведение</span><span class="mc-go" aria-hidden="true">→</span></a>
-          <div class="mc-pills"><a href="/behaviors/find/?hl=ru#p=ga" data-in="/behaviors/find/?hl=ru#p=ga" data-on="/behaviors/online/ga/?hl=ru" translate="no">G.A.</a><a href="/behaviors/find/?hl=ru#p=coda" data-in="/behaviors/find/?hl=ru#p=coda" data-on="/behaviors/online/coda/?hl=ru" translate="no">CoDA</a><a href="/behaviors/find/?hl=ru#p=fa" data-in="/behaviors/find/?hl=ru#p=fa" data-on="/behaviors/online/fa/?hl=ru" translate="no">FA</a><a href="/behaviors/find/?hl=ru#p=faa" data-in="/behaviors/find/?hl=ru#p=faa" data-on="/behaviors/online/faa/?hl=ru" translate="no">FAA</a><a href="/behaviors/find/?hl=ru#p=gaa" data-in="/behaviors/find/?hl=ru#p=gaa" data-on="/behaviors/online/gaa/?hl=ru" translate="no">GAA</a></div>
+          <div class="mc-pills"><a href="/behaviors/find/?hl=ru#p=ga" data-in="/behaviors/find/?hl=ru#p=ga" data-on="/behaviors/online/ga/?hl=ru" translate="no">GA</a><a href="/behaviors/find/?hl=ru#p=coda" data-in="/behaviors/find/?hl=ru#p=coda" data-on="/behaviors/online/coda/?hl=ru" translate="no">CoDA</a><a href="/behaviors/find/?hl=ru#p=fa" data-in="/behaviors/find/?hl=ru#p=fa" data-on="/behaviors/online/fa/?hl=ru" translate="no">FA</a><a href="/behaviors/find/?hl=ru#p=faa" data-in="/behaviors/find/?hl=ru#p=faa" data-on="/behaviors/online/faa/?hl=ru" translate="no">FAA</a><a href="/behaviors/find/?hl=ru#p=gaa" data-in="/behaviors/find/?hl=ru#p=gaa" data-on="/behaviors/online/gaa/?hl=ru" translate="no">GAA</a></div>
         </div>
         <div class="mapcard" style="--c:#EC4899">
           <a class="mc-top" href="/balance/find/?hl=ru" data-in="/balance/find/?hl=ru" data-on="/balance/online/?hl=ru"><span class="mc-dot"></span><span class="mc-name">Баланс</span><span class="mc-go" aria-hidden="true">→</span></a>
-          <div class="mc-pills"><a href="/balance/find/?hl=ru#p=da" data-in="/balance/find/?hl=ru#p=da" data-on="/balance/online/da/?hl=ru" translate="no">D.A.</a><a href="/balance/find/?hl=ru#p=ua" data-in="/balance/find/?hl=ru#p=ua" data-on="/balance/online/ua/?hl=ru" translate="no">U.A.</a><a href="/balance/find/?hl=ru#p=spa" data-in="/balance/find/?hl=ru#p=spa" data-on="/balance/online/spa/?hl=ru" translate="no">SpA</a><a href="/balance/find/?hl=ru#p=wa" data-in="/balance/find/?hl=ru#p=wa" data-on="/balance/online/wa/?hl=ru" translate="no">W.A.</a><a href="/balance/find/?hl=ru#p=itaa" data-in="/balance/find/?hl=ru#p=itaa" data-on="/balance/online/itaa/?hl=ru" translate="no">ITAA</a><a href="/balance/find/?hl=ru#p=cla" data-in="/balance/find/?hl=ru#p=cla" data-on="/balance/online/cla/?hl=ru" translate="no">CLA</a></div>
+          <div class="mc-pills"><a href="/balance/find/?hl=ru#p=da" data-in="/balance/find/?hl=ru#p=da" data-on="/balance/online/da/?hl=ru" translate="no">DA</a><a href="/balance/find/?hl=ru#p=ua" data-in="/balance/find/?hl=ru#p=ua" data-on="/balance/online/ua/?hl=ru" translate="no">UA</a><a href="/balance/find/?hl=ru#p=spa" data-in="/balance/find/?hl=ru#p=spa" data-on="/balance/online/spa/?hl=ru" translate="no">SpA</a><a href="/balance/find/?hl=ru#p=wa" data-in="/balance/find/?hl=ru#p=wa" data-on="/balance/online/wa/?hl=ru" translate="no">WA</a><a href="/balance/find/?hl=ru#p=itaa" data-in="/balance/find/?hl=ru#p=itaa" data-on="/balance/online/itaa/?hl=ru" translate="no">ITAA</a><a href="/balance/find/?hl=ru#p=cla" data-in="/balance/find/?hl=ru#p=cla" data-on="/balance/online/cla/?hl=ru" translate="no">CLA</a></div>
         </div>
       </div>
     </section>

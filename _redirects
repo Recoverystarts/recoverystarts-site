@@ -2,6 +2,38 @@
 # then here: one hop off-domain.
 /ads.txt https://ads.adthrive.com/sites/6ae0f40dc893d31cf2e0eb8c/ads.txt 301
 
+# The meeting directory page is the homepage now (meeting-finder answers the same from its Worker)
+/meetings/ / 301
+/meetings / 301
+/es/meetings/ /es/ 301
+/es/meetings /es/ 301
+/pt/meetings/ /pt/ 301
+/pt/meetings /pt/ 301
+/fr/meetings/ /fr/ 301
+/fr/meetings /fr/ 301
+/fa/meetings/ /fa/ 301
+/fa/meetings /fa/ 301
+/pl/meetings/ /pl/ 301
+/pl/meetings /pl/ 301
+/de/meetings/ /de/ 301
+/de/meetings /de/ 301
+/sv/meetings/ /sv/ 301
+/sv/meetings /sv/ 301
+/nl/meetings/ /nl/ 301
+/nl/meetings /nl/ 301
+/hi/meetings/ /hi/ 301
+/hi/meetings /hi/ 301
+/ja/meetings/ /ja/ 301
+/ja/meetings /ja/ 301
+/ru/meetings/ /ru/ 301
+/ru/meetings /ru/ 301
+/ar/meetings/ /ar/ 301
+/ar/meetings /ar/ 301
+/tr/meetings/ /tr/ 301
+/tr/meetings /tr/ 301
+/he/meetings/ /he/ 301
+/he/meetings /he/ 301
+
 # The map chooser is the homepage now
 /maps/ / 301
 /maps / 301

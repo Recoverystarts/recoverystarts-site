@@ -53,6 +53,14 @@
 .btn-in.off{border-color:#8B5CF6;color:#C4B5FD}.btn-in.off:hover{background:rgba(139,92,246,.14);color:#DDD6FE}
 .btn-on.off{border-color:#2DD4BF;color:#5EEAD4}.btn-on.off:hover{background:rgba(45,212,191,.12);color:#99F6E4}
 @media (max-width:480px){.doors .btn{flex:1 1 0}}
+/* Download for offline: a third button beside the switch. One tap opens the map, saves the meetings around the visitor
+   to the phone and offers the app (/meetings/find/#dl=1). It sits outside the switch's own group, so the switch's two
+   words stay one translated line and this button is a line of its own. */
+.doors-row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:1.6rem}
+.doors-row .doors{margin-top:0}
+.btn-dl{min-height:52px;justify-content:center;font-size:1.02rem;padding:13px 30px;background:transparent;border:1.5px solid #FBBF24;color:#FDE68A}
+.btn-dl:hover{background:rgba(251,191,36,.14);color:#FEF3C7}
+@media (max-width:480px){.doors-row .doors,.btn-dl{flex:1 1 100%}}
 /* the five map cards */
 .home-maps{padding:1rem 0 2.5rem}
 .maps{display:grid;grid-template-columns:1fr;gap:16px}
@@ -197,14 +205,14 @@ html.pk-lock{overflow:hidden}
       <p class="eyebrow"><span class="pulse"></span> Bezpłatnie · Bez rejestracji · W dzień i w nocy</p>
       <h1>Mityngi AA, NA, Al-Anon i więcej</h1>
       <p class="lede">AA, NA, Al-Anon i więcej, stacjonarnie i online. Niezależny katalog: każdy mityng prowadzi prosto do strony, która go publikuje, a my nie należymy do żadnej z wymienionych tu grup.</p>
-      <div class="doors" data-scroll role="group" aria-label="Mityngi"><a class="btn btn-in" href="#in-person" data-mode="in" aria-pressed="true">Stacjonarnie</a><a class="btn btn-on off" href="#online" data-mode="on" aria-pressed="false">Online</a></div>
+      <div class="doors-row"><div class="doors" data-scroll role="group" aria-label="Mityngi"><a class="btn btn-in" href="#in-person" data-mode="in" aria-pressed="true">Stacjonarnie</a><a class="btn btn-on off" href="#online" data-mode="on" aria-pressed="false">Online</a></div><a class="btn btn-dl" href="/meetings/find/?hl=pl#dl=1">Pobierz do użytku offline</a></div>
     </section>
 
     <section class="home-maps" aria-label="Mapy mityngów">
       <div class="maps" id="maps">
         <div class="mapcard" style="--c:#8B5CF6">
           <a class="mc-top" href="/meetings/find/?hl=pl" data-in="/meetings/find/?hl=pl" data-on="/online/?hl=pl"><span class="mc-dot"></span><span class="mc-name">Mapa główna</span><span class="mc-go" aria-hidden="true">→</span></a>
-          <div class="mc-pills"><a href="/meetings/find/?hl=pl#p=aa" data-in="/meetings/find/?hl=pl#p=aa" data-on="/online/aa/?hl=pl" translate="no">A.A.</a><a href="/meetings/find/?hl=pl#p=na" data-in="/meetings/find/?hl=pl#p=na" data-on="/online/na/?hl=pl" translate="no">N.A.</a><a href="/meetings/find/?hl=pl#p=cma" data-in="/meetings/find/?hl=pl#p=cma" data-on="/online/cma/?hl=pl" translate="no">C.M.A.</a><a href="/meetings/find/?hl=pl#p=ca" data-in="/meetings/find/?hl=pl#p=ca" data-on="/online/ca/?hl=pl" translate="no">C.A.</a></div>
+          <div class="mc-pills"><a href="/meetings/find/?hl=pl#p=aa" data-in="/meetings/find/?hl=pl#p=aa" data-on="/online/aa/?hl=pl" translate="no">AA</a><a href="/meetings/find/?hl=pl#p=na" data-in="/meetings/find/?hl=pl#p=na" data-on="/online/na/?hl=pl" translate="no">NA</a><a href="/meetings/find/?hl=pl#p=cma" data-in="/meetings/find/?hl=pl#p=cma" data-on="/online/cma/?hl=pl" translate="no">CMA</a><a href="/meetings/find/?hl=pl#p=ca" data-in="/meetings/find/?hl=pl#p=ca" data-on="/online/ca/?hl=pl" translate="no">CA</a></div>
         </div>
         <div class="mapcard" style="--c:#F59E0B">
           <a class="mc-top" href="/family/find/?hl=pl" data-in="/family/find/?hl=pl" data-on="/family/online/?hl=pl"><span class="mc-dot"></span><span class="mc-name">Rodzina i przyjaciele</span><span class="mc-go" aria-hidden="true">→</span></a>
@@ -212,15 +220,15 @@ html.pk-lock{overflow:hidden}
         </div>
         <div class="mapcard" style="--c:#10B981">
           <a class="mc-top" href="/substances/find/?hl=pl" data-in="/substances/find/?hl=pl" data-on="/substances/online/?hl=pl"><span class="mc-dot"></span><span class="mc-name">Substancje</span><span class="mc-go" aria-hidden="true">→</span></a>
-          <div class="mc-pills"><a href="/substances/find/?hl=pl#p=ma" data-in="/substances/find/?hl=pl#p=ma" data-on="/substances/online/ma/?hl=pl" translate="no">M.A.</a><a href="/substances/find/?hl=pl#p=nica" data-in="/substances/find/?hl=pl#p=nica" data-on="/substances/online/nica/?hl=pl" translate="no">NicA</a><a href="/substances/find/?hl=pl#p=daa" data-in="/substances/find/?hl=pl#p=daa" data-on="/substances/online/daa/?hl=pl" translate="no">D.A.A.</a><a href="/substances/find/?hl=pl#p=ha" data-in="/substances/find/?hl=pl#p=ha" data-on="/substances/online/ha/?hl=pl" translate="no">H.A.</a><a href="/substances/find/?hl=pl#p=pa" data-in="/substances/find/?hl=pl#p=pa" data-on="/substances/online/pa/?hl=pl" translate="no">Pills A.</a><a href="/substances/find/?hl=pl#p=daauk" data-in="/substances/find/?hl=pl#p=daauk" data-on="/substances/online/daauk/?hl=pl" translate="no">DAA UK</a></div>
+          <div class="mc-pills"><a href="/substances/find/?hl=pl#p=ma" data-in="/substances/find/?hl=pl#p=ma" data-on="/substances/online/ma/?hl=pl" translate="no">MA</a><a href="/substances/find/?hl=pl#p=nica" data-in="/substances/find/?hl=pl#p=nica" data-on="/substances/online/nica/?hl=pl" translate="no">NicA</a><a href="/substances/find/?hl=pl#p=daa" data-in="/substances/find/?hl=pl#p=daa" data-on="/substances/online/daa/?hl=pl" translate="no">DAA</a><a href="/substances/find/?hl=pl#p=ha" data-in="/substances/find/?hl=pl#p=ha" data-on="/substances/online/ha/?hl=pl" translate="no">HA</a><a href="/substances/find/?hl=pl#p=pa" data-in="/substances/find/?hl=pl#p=pa" data-on="/substances/online/pa/?hl=pl" translate="no">Pills A.</a><a href="/substances/find/?hl=pl#p=daauk" data-in="/substances/find/?hl=pl#p=daauk" data-on="/substances/online/daauk/?hl=pl" translate="no">DAA UK</a></div>
         </div>
         <div class="mapcard" style="--c:#3B82F6">
           <a class="mc-top" href="/behaviors/find/?hl=pl" data-in="/behaviors/find/?hl=pl" data-on="/behaviors/online/?hl=pl"><span class="mc-dot"></span><span class="mc-name">Zachowania</span><span class="mc-go" aria-hidden="true">→</span></a>
-          <div class="mc-pills"><a href="/behaviors/find/?hl=pl#p=ga" data-in="/behaviors/find/?hl=pl#p=ga" data-on="/behaviors/online/ga/?hl=pl" translate="no">G.A.</a><a href="/behaviors/find/?hl=pl#p=coda" data-in="/behaviors/find/?hl=pl#p=coda" data-on="/behaviors/online/coda/?hl=pl" translate="no">CoDA</a><a href="/behaviors/find/?hl=pl#p=fa" data-in="/behaviors/find/?hl=pl#p=fa" data-on="/behaviors/online/fa/?hl=pl" translate="no">FA</a><a href="/behaviors/find/?hl=pl#p=faa" data-in="/behaviors/find/?hl=pl#p=faa" data-on="/behaviors/online/faa/?hl=pl" translate="no">FAA</a><a href="/behaviors/find/?hl=pl#p=gaa" data-in="/behaviors/find/?hl=pl#p=gaa" data-on="/behaviors/online/gaa/?hl=pl" translate="no">GAA</a></div>
+          <div class="mc-pills"><a href="/behaviors/find/?hl=pl#p=ga" data-in="/behaviors/find/?hl=pl#p=ga" data-on="/behaviors/online/ga/?hl=pl" translate="no">GA</a><a href="/behaviors/find/?hl=pl#p=coda" data-in="/behaviors/find/?hl=pl#p=coda" data-on="/behaviors/online/coda/?hl=pl" translate="no">CoDA</a><a href="/behaviors/find/?hl=pl#p=fa" data-in="/behaviors/find/?hl=pl#p=fa" data-on="/behaviors/online/fa/?hl=pl" translate="no">FA</a><a href="/behaviors/find/?hl=pl#p=faa" data-in="/behaviors/find/?hl=pl#p=faa" data-on="/behaviors/online/faa/?hl=pl" translate="no">FAA</a><a href="/behaviors/find/?hl=pl#p=gaa" data-in="/behaviors/find/?hl=pl#p=gaa" data-on="/behaviors/online/gaa/?hl=pl" translate="no">GAA</a></div>
         </div>
         <div class="mapcard" style="--c:#EC4899">
           <a class="mc-top" href="/balance/find/?hl=pl" data-in="/balance/find/?hl=pl" data-on="/balance/online/?hl=pl"><span class="mc-dot"></span><span class="mc-name">Równowaga</span><span class="mc-go" aria-hidden="true">→</span></a>
-          <div class="mc-pills"><a href="/balance/find/?hl=pl#p=da" data-in="/balance/find/?hl=pl#p=da" data-on="/balance/online/da/?hl=pl" translate="no">D.A.</a><a href="/balance/find/?hl=pl#p=ua" data-in="/balance/find/?hl=pl#p=ua" data-on="/balance/online/ua/?hl=pl" translate="no">U.A.</a><a href="/balance/find/?hl=pl#p=spa" data-in="/balance/find/?hl=pl#p=spa" data-on="/balance/online/spa/?hl=pl" translate="no">SpA</a><a href="/balance/find/?hl=pl#p=wa" data-in="/balance/find/?hl=pl#p=wa" data-on="/balance/online/wa/?hl=pl" translate="no">W.A.</a><a href="/balance/find/?hl=pl#p=itaa" data-in="/balance/find/?hl=pl#p=itaa" data-on="/balance/online/itaa/?hl=pl" translate="no">ITAA</a><a href="/balance/find/?hl=pl#p=cla" data-in="/balance/find/?hl=pl#p=cla" data-on="/balance/online/cla/?hl=pl" translate="no">CLA</a></div>
+          <div class="mc-pills"><a href="/balance/find/?hl=pl#p=da" data-in="/balance/find/?hl=pl#p=da" data-on="/balance/online/da/?hl=pl" translate="no">DA</a><a href="/balance/find/?hl=pl#p=ua" data-in="/balance/find/?hl=pl#p=ua" data-on="/balance/online/ua/?hl=pl" translate="no">UA</a><a href="/balance/find/?hl=pl#p=spa" data-in="/balance/find/?hl=pl#p=spa" data-on="/balance/online/spa/?hl=pl" translate="no">SpA</a><a href="/balance/find/?hl=pl#p=wa" data-in="/balance/find/?hl=pl#p=wa" data-on="/balance/online/wa/?hl=pl" translate="no">WA</a><a href="/balance/find/?hl=pl#p=itaa" data-in="/balance/find/?hl=pl#p=itaa" data-on="/balance/online/itaa/?hl=pl" translate="no">ITAA</a><a href="/balance/find/?hl=pl#p=cla" data-in="/balance/find/?hl=pl#p=cla" data-on="/balance/online/cla/?hl=pl" translate="no">CLA</a></div>
         </div>
       </div>
     </section>

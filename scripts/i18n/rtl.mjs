@@ -7,6 +7,7 @@
 //   - the page's own <style> blocks and style="" attributes, mirrored the same way (a "Next →" link's text-align:right).
 //   - arrows in the text point the way the page reads: "Next →" becomes "← Next" in meaning ("بعدی ←"), the order of
 //     pages doesn't change (next is still the higher page), only which way the arrow points.
+//   - the homepage's program pills (A.A., N.A. …) are set left to right, so the last period stays after its letters
 //   - digits in the text as the language writes them (LANGS digits: Persian ۰–۹), except where a reader types or dials
 //     them: a tel: link, a phone number, anything joined to Latin letters (P-17, 4th, a URL), code.
 import fs from "node:fs";
@@ -44,6 +45,7 @@ html[dir="rtl"] input,html[dir="rtl"] textarea,html[dir="rtl"] select,html[dir="
 html[dir="rtl"] .pb.br{right:auto;left:clamp(12px,3vw,24px)}
 @media (min-width:900px){html[dir="rtl"] .pb.tl{right:auto;left:16px}}
 html[dir="rtl"] .rs-langs a[lang],html[dir="rtl"] .rs-here,html[dir="rtl"] bdi{unicode-bidi:isolate}
+html[dir="rtl"] .mc-pills a{direction:ltr}
 `;
   fs.writeFileSync(path.join(ROOT, "style.rtl.css"), css);
   sheet = `/style.rtl.css?v=${crypto.createHash("sha1").update(css).digest("hex").slice(0, 10)}`;

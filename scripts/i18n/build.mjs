@@ -144,8 +144,9 @@ for (const rel of Object.keys(pageIds)) {
   // English has moved ahead since, but the language's page is still there and live)
   // …and the meeting maps (the same origin, each with its own language switch: ?hl=<lang>): the main map under /meetings/
   // and /online/, and the family, substance, behaviors and balance maps under /family/, /substances/, /behaviors/ and
-  // /balance/
-  html = html.replace(/(\shref=")(\/[^"]*)"/g, (m, a, url) => {
+  // /balance/. The homepage's map cards keep both of each link's addresses in data-in / data-on (its In person / Online
+  // switch copies one into href), so those are rewritten the same way.
+  html = html.replace(/(\s(?:href|data-in|data-on)=")(\/[^"]*)"/g, (m, a, url) => {
     const r = relOf(url);
     if (r && (ready.has(r) || kept.has(r))) return `${a}/${lang}${url}"`;
     if (/^\/(meetings|online|family|substances|behaviors|balance)(\/|$)/.test(url) && !/[?&]hl=/.test(url)) { const [p, h = ""] = url.split("#"); return `${a}${p}${p.includes("?") ? "&amp;" : "?"}hl=${lang}${h ? "#" + h : ""}"`; }

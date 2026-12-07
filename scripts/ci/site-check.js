@@ -16,6 +16,7 @@
 const fs = require("fs");
 const path = require("path");
 const { execSync } = require("child_process");
+const { isReadingPath } = require("../readings-moved.js");
 
 const ROOT = path.join(__dirname, "..", "..");
 const DIST = path.join(ROOT, "dist");
@@ -63,7 +64,9 @@ if (run("langs")) {
   if (base) {
     // the base's served files: everything pages-dist.sh copies (the same excludes)
     const skip = /^(\.github|functions|i18n|scripts|tests|grok-handoff|node_modules|dist)\//;
-    const list = execSync(`git ls-tree -r --name-only ${base}`, { cwd: ROOT, maxBuffer: 1 << 28 }).toString().split("\n").filter((r) => r && !skip.test(r));
+    // and without the reading pages, which are served by 12stepreflections.com (scripts/readings-moved.js), so a base
+    // that still has them is compared on the pages this site keeps
+    const list = execSync(`git ls-tree -r --name-only ${base}`, { cwd: ROOT, maxBuffer: 1 << 28 }).toString().split("\n").filter((r) => r && !skip.test(r) && !isReadingPath("/" + r));
     was = count(list);
     // a language page on the base that is gone from dist/ while its English page (the same path without /<lang>/) is
     // still in dist/: no build or edit takes a language page away while its English stays

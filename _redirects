@@ -13,22 +13,71 @@
 /services / 301
 
 # Old (pre-rebuild) Daily Reflections addresses.
-/daily-reflections /daily-reflection/ 301
-/daily-reflections/ /daily-reflection/ 301
-/dailyreflections-january /daily-reflection/january/ 301
-/dailyreflections-february /daily-reflection/february/ 301
-/dailyreflections-march /daily-reflection/march/ 301
-/dailyreflections-april /daily-reflection/april/ 301
-/dailyreflections-may /daily-reflection/may/ 301
-/dailyreflections-june /daily-reflection/june/ 301
-/dailyreflections-july /daily-reflection/july/ 301
-/dailyreflections-august /daily-reflection/august/ 301
-/dailyreflections-september /daily-reflection/september/ 301
-/dailyreflections-october /daily-reflection/october/ 301
-/dailyreflections-november /daily-reflection/november/ 301
-/dailyreflections-december /daily-reflection/december/ 301
+/daily-reflections https://12stepreflections.com/daily-reflection/ 301
+/daily-reflections/ https://12stepreflections.com/daily-reflection/ 301
+/dailyreflections-january https://12stepreflections.com/daily-reflection/january/ 301
+/dailyreflections-february https://12stepreflections.com/daily-reflection/february/ 301
+/dailyreflections-march https://12stepreflections.com/daily-reflection/march/ 301
+/dailyreflections-april https://12stepreflections.com/daily-reflection/april/ 301
+/dailyreflections-may https://12stepreflections.com/daily-reflection/may/ 301
+/dailyreflections-june https://12stepreflections.com/daily-reflection/june/ 301
+/dailyreflections-july https://12stepreflections.com/daily-reflection/july/ 301
+/dailyreflections-august https://12stepreflections.com/daily-reflection/august/ 301
+/dailyreflections-september https://12stepreflections.com/daily-reflection/september/ 301
+/dailyreflections-october https://12stepreflections.com/daily-reflection/october/ 301
+/dailyreflections-november https://12stepreflections.com/daily-reflection/november/ 301
+/dailyreflections-december https://12stepreflections.com/daily-reflection/december/ 301
 
 # /ai/ is the readable twin of the meetings' llms.txt,
 # served by the meeting finder under /meetings/ (the worker proxies /meetings/*).
 /ai /meetings/ai/ 302
 /ai/ /meetings/ai/ 302
+
+# The reading pages live at https://12stepreflections.com (repo Recoverystarts/12stepreflections); recoverystarts.com is
+# the meeting finder. Every reading address, in English and in every language (/:lang/), goes to the same path there.
+# The folder list is ROOTS in scripts/readings-moved.js. A splat also matches the folder itself with its slash.
+/12-concepts https://12stepreflections.com/12-concepts/ 301
+/12-concepts/* https://12stepreflections.com/12-concepts/:splat 301
+/12-steps https://12stepreflections.com/12-steps/ 301
+/12-steps/* https://12stepreflections.com/12-steps/:splat 301
+/12-traditions https://12stepreflections.com/12-traditions/ 301
+/12-traditions/* https://12stepreflections.com/12-traditions/:splat 301
+/aa-history https://12stepreflections.com/aa-history/ 301
+/aa-history/* https://12stepreflections.com/aa-history/:splat 301
+/aa-info https://12stepreflections.com/aa-info/ 301
+/aa-info/* https://12stepreflections.com/aa-info/:splat 301
+/aa-questions https://12stepreflections.com/aa-questions/ 301
+/aa-questions/* https://12stepreflections.com/aa-questions/:splat 301
+/big-book https://12stepreflections.com/big-book/ 301
+/big-book/* https://12stepreflections.com/big-book/:splat 301
+/daily-reflection https://12stepreflections.com/daily-reflection/ 301
+/daily-reflection/* https://12stepreflections.com/daily-reflection/:splat 301
+/daily-tradition https://12stepreflections.com/daily-tradition/ 301
+/daily-tradition/* https://12stepreflections.com/daily-tradition/:splat 301
+/start-here https://12stepreflections.com/start-here/ 301
+/start-here/* https://12stepreflections.com/start-here/:splat 301
+/steps https://12stepreflections.com/steps/ 301
+/steps/* https://12stepreflections.com/steps/:splat 301
+/:lang/12-concepts https://12stepreflections.com/:lang/12-concepts/ 301
+/:lang/12-concepts/* https://12stepreflections.com/:lang/12-concepts/:splat 301
+/:lang/12-steps https://12stepreflections.com/:lang/12-steps/ 301
+/:lang/12-steps/* https://12stepreflections.com/:lang/12-steps/:splat 301
+/:lang/12-traditions https://12stepreflections.com/:lang/12-traditions/ 301
+/:lang/12-traditions/* https://12stepreflections.com/:lang/12-traditions/:splat 301
+/:lang/aa-history https://12stepreflections.com/:lang/aa-history/ 301
+/:lang/aa-history/* https://12stepreflections.com/:lang/aa-history/:splat 301
+/:lang/aa-info https://12stepreflections.com/:lang/aa-info/ 301
+/:lang/aa-info/* https://12stepreflections.com/:lang/aa-info/:splat 301
+/:lang/aa-questions https://12stepreflections.com/:lang/aa-questions/ 301
+/:lang/aa-questions/* https://12stepreflections.com/:lang/aa-questions/:splat 301
+/:lang/big-book https://12stepreflections.com/:lang/big-book/ 301
+/:lang/big-book/* https://12stepreflections.com/:lang/big-book/:splat 301
+/:lang/daily-reflection https://12stepreflections.com/:lang/daily-reflection/ 301
+/:lang/daily-reflection/* https://12stepreflections.com/:lang/daily-reflection/:splat 301
+/:lang/daily-tradition https://12stepreflections.com/:lang/daily-tradition/ 301
+/:lang/daily-tradition/* https://12stepreflections.com/:lang/daily-tradition/:splat 301
+/:lang/start-here https://12stepreflections.com/:lang/start-here/ 301
+/:lang/start-here/* https://12stepreflections.com/:lang/start-here/:splat 301
+/:lang/steps https://12stepreflections.com/:lang/steps/ 301
+/:lang/steps/* https://12stepreflections.com/:lang/steps/:splat 301
+/sitemap-reading.xml https://12stepreflections.com/sitemap-reading.xml 301

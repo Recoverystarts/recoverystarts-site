@@ -7,4 +7,6 @@ mkdir dist
 tar --exclude=./dist --exclude=./.git --exclude=./.github --exclude=./node_modules --exclude='*/node_modules' \
     --exclude=./functions --exclude=./i18n --exclude=./scripts --exclude=./tests --exclude=./grok-handoff \
     -cf - . | tar -xf - -C dist
+# The reading pages are at 12stepreflections.com: none ship here, and links to them go there.
+node scripts/readings-moved.js dist
 echo "pages-dist: $(find dist -type f | wc -l) files in dist/"

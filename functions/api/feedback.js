@@ -9,6 +9,11 @@
 // /meetings/api/rooms) comes with meeting_page, the link to its page on our map: kept only when it is one of ours,
 // and its name leads the subject.
 //
+// The panel speaks the page's language (rs-feedback.js and /rs-feedback/<code>.js), and what reaches our inbox keeps
+// English around the visitor's own words: the labels here are English, the panel builds its meeting line in English,
+// and `lang`, the page's <html lang>, is a row of its own ("Panel language") when it isn't English. Every answer
+// carries a `code` beside its English message, so the panel can say it in its own language.
+//
 // The mail is marked the same way as the add-a-meeting form's (meeting-info.js): From name and subject start with
 // "Visitor feedback", a first line says every field was typed by a visitor, one-line fields stay on one line, and each
 // line of the message starts with "> ". It shares that form's hosts and per-address limit.
@@ -24,6 +29,8 @@ const TYPED_BY_A_VISITOR = "Everything below the line was typed into the Feedbac
 export const KINDS = { broken: "Something's broken", feature: "Feature idea", meeting: "Meeting info is wrong" };
 export const THANKS = "Thanks, it's in our inbox. We read every one and will write back to the email you left.";
 const MAX = 4000;
+// the languages the panel comes in, as the mail names them
+export const PANEL_LANGS = { pt: "Portuguese", es: "Spanish", fr: "French", pl: "Polish", fa: "Persian", de: "German", sv: "Swedish", nl: "Dutch", hi: "Hindi", ja: "Japanese", ru: "Russian", ar: "Arabic", tr: "Turkish", he: "Hebrew" };
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -32,7 +39,7 @@ const clean = (v) => String(v ?? "").trim().slice(0, MAX);
 export async function onRequestPost(context) {
   const { request, env } = context;
   const host = new URL(request.url).hostname;
-  if (!SEND_HOSTS.has(host)) return reply(403, "Please send this from recoverystarts.com, or email addict2influencer@gmail.com.");
+  if (!SEND_HOSTS.has(host)) return reply(403, "Please send this from recoverystarts.com, or email addict2influencer@gmail.com.", "host");
 
   let f = {};
   try {
@@ -40,10 +47,10 @@ export async function onRequestPost(context) {
     if (ct.includes("application/json")) f = await request.json();
     else for (const [k, v] of (await request.formData()).entries()) f[k] = v;
   } catch {
-    return reply(400, "That couldn't be read. Try again, or email addict2influencer@gmail.com.");
+    return reply(400, "That couldn't be read. Try again, or email addict2influencer@gmail.com.", "unread");
   }
 
-  if (clean(f.website2)) return reply(200, THANKS); // honeypot: a bot learns nothing
+  if (clean(f.website2)) return reply(200, THANKS, "thanks"); // honeypot: a bot learns nothing
 
   const kind = Object.hasOwn(KINDS, f.kind) ? f.kind : "broken";
   const message = clean(f.message);
@@ -53,15 +60,19 @@ export async function onRequestPost(context) {
   const ours = (u) => (/^https?:\/\/(www\.)?recoverystarts\.com\//.test(u) ? oneLine(u) : "");
   const page = ours(clean(f.page)) || ours(clean(request.headers.get("referer")));
   const meetingPage = kind === "meeting" ? ours(clean(f.meeting_page)) : "";
+  // the page's language, only when it is one the panel comes in: "fa (Persian)"; nothing for English
+  const tag = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})?$/.test(String(f.lang ?? "")) ? String(f.lang) : "";
+  const langName = Object.hasOwn(PANEL_LANGS, tag.toLowerCase().split("-")[0]) ? PANEL_LANGS[tag.toLowerCase().split("-")[0]] : "";
+  const panelLang = langName ? `${tag} (${langName})` : "";
 
-  if (!message && !(kind === "meeting" && meeting)) return reply(400, "Please tell us a little about it first.");
-  if (!from) return reply(400, "Please leave your email, so we can talk it through with you.");
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(from)) return reply(400, "That email address doesn't look right.");
+  if (!message && !(kind === "meeting" && meeting)) return reply(400, "Please tell us a little about it first.", "no_message");
+  if (!from) return reply(400, "Please leave your email, so we can talk it through with you.", "no_email");
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(from)) return reply(400, "That email address doesn't look right.", "bad_email");
   if (overLimit(request.headers.get("cf-connecting-ip") || "unknown")) {
-    return reply(429, "That's a lot at once. Please wait a few minutes, or email addict2influencer@gmail.com.");
+    return reply(429, "That's a lot at once. Please wait a few minutes, or email addict2influencer@gmail.com.", "busy");
   }
   const key = env.RESEND_API_KEY;
-  if (!key) return reply(500, "Our form is misconfigured right now. Please email addict2influencer@gmail.com directly, sorry.");
+  if (!key) return reply(500, "Our form is misconfigured right now. Please email addict2influencer@gmail.com directly, sorry.", "config");
 
   const rows = [
     ["Kind", KINDS[kind]],
@@ -69,6 +80,7 @@ export async function onRequestPost(context) {
     ["Meeting", meeting],
     ["Meeting's page", meetingPage],
     ["Message", message],
+    ["Panel language", panelLang],
     ["Reply address the visitor typed (not verified)", from],
   ].filter(([, v]) => v);
 
@@ -102,17 +114,17 @@ export async function onRequestPost(context) {
     });
     if (!r.ok) {
       console.error("resend failed", r.status, (await r.text()).slice(0, 300));
-      return reply(502, "We couldn't send that just now. Please email addict2influencer@gmail.com directly, sorry.");
+      return reply(502, "We couldn't send that just now. Please email addict2influencer@gmail.com directly, sorry.", "send");
     }
   } catch (e) {
     console.error("resend threw", String(e));
-    return reply(502, "We couldn't send that just now. Please email addict2influencer@gmail.com directly, sorry.");
+    return reply(502, "We couldn't send that just now. Please email addict2influencer@gmail.com directly, sorry.", "send");
   }
-  return reply(200, THANKS);
+  return reply(200, THANKS, "thanks");
 }
 
-function reply(status, message) {
-  return new Response(JSON.stringify({ ok: status === 200, message }), {
+function reply(status, message, code) {
+  return new Response(JSON.stringify({ ok: status === 200, code, message }), {
     status,
     headers: { "content-type": "application/json", "cache-control": "no-store" },
   });

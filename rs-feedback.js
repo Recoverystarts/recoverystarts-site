@@ -1,10 +1,10 @@
 /* rs-feedback.js — the Feedback button, on the main site and on the meeting pages.
  *
  * One file for both: the main site loads it from app.js, the meeting pages (meeting-finder server/sitenav.mjs) with a
- * <script src="/rs-feedback.js" defer>. It puts a glowing "Feedback" button in the top bar (the main site's .nav-inner or
- * the meeting pages' .rsn-in), and on the home page a second one at the top left, beside "Pick your map", while the
- * hero is on screen. Tapping either opens a panel with three choices: something's broken, a feature idea, or a meeting's
- * info is wrong. Each asks for the visitor's email and posts to /api/feedback (recoverystarts-site
+ * <script src="/rs-feedback.js" defer>. It puts a round, glowing feedback bubble in the top bar (the main site's .nav-inner
+ * or the meeting pages' .rsn-in), and on the home page a "Feedback · Report or suggest" button at the top left, beside
+ * "Pick your map", while the hero is on screen. Tapping either opens a panel with three choices: something's broken, a feature idea, or a meeting's
+ * info is wrong. The panel sits above anything pinned over the bottom of the screen (the sticky ad). Each asks for the visitor's email and posts to /api/feedback (recoverystarts-site
  * functions/api/feedback.js), which emails addict2influencer@gmail.com with the visitor as reply-to.
  * Plain script, no libraries; everything it adds is classed rsfb- so nothing collides. English for now.
  */
@@ -23,23 +23,28 @@
     '.rsfb-btn svg{flex:none;color:#F5B942}',
     '.rsfb-btn .rsfb-dot{position:absolute;top:-2px;right:-2px;width:10px;height:10px;border-radius:50%;background:#F5B942;box-shadow:0 0 0 0 rgba(245,185,66,.7);animation:rsfb-ping 2.4s ease-out infinite}',
     '@keyframes rsfb-ping{0%{box-shadow:0 0 0 0 rgba(245,185,66,.7)}70%{box-shadow:0 0 0 9px rgba(245,185,66,0)}100%{box-shadow:0 0 0 0 rgba(245,185,66,0)}}',
+    /* the top-bar bubble: icon only, round, the globe's size */
+    '.rsfb-bar{width:40px;height:40px;padding:0;justify-content:center}.rsfb-bar .rsfb-lab{display:none}.rsfb-bar svg{width:21px;height:21px}',
     /* main-site bar: beside the globe; the globe gives up its auto margin to the button */
-    '.nav-inner .rsfb-bar{order:8;margin-left:12px}',
-    '@media (max-width:1020px){.nav-inner .rsfb-bar{order:1;margin-left:auto;margin-right:8px}.rsfb-on .rs-globe{margin-left:0!important}}',
-    '.rs-tight .nav-inner .rsfb-bar{order:1;margin-left:auto;margin-right:8px}',
+    '.nav-inner .rsfb-bar{order:8;margin-inline-start:12px}',
+    /* on a desktop the bar spreads its items out (space-between), which would float the bubble away from the globe: the
+       menu takes the free space on both sides instead, so it stays where it was and the bubble sits by the globe */
+    '@media (min-width:1021px){.rsfb-on:not(.rs-tight) .nav-links:not(.rs-bb~.nav-links){margin-inline:auto}}',
+    '@media (max-width:1020px){.nav-inner .rsfb-bar{order:1;margin-inline-start:auto;margin-inline-end:8px}.rsfb-on .rs-globe{margin-inline-start:0!important}}',
+    '.rs-tight .nav-inner .rsfb-bar{order:1;margin-inline-start:auto;margin-inline-end:8px}',
     /* meeting-pages bar */
-    '.rsn-in .rsfb-bar{margin-left:12px}',
-    '@media (max-width:1180px){.rsn-in .rsfb-bar{margin-left:auto;margin-right:8px}.rsfb-on .rsn-globe{margin-left:0!important}}',
-    '.rsn-tight .rsn-in .rsfb-bar{margin-left:auto;margin-right:8px}.rsn-tight.rsfb-on .rsn-globe{margin-left:0!important}',
-    '@media (max-width:380px){.rsfb-bar .rsfb-lab{display:none}.rsfb-bar{padding:0 11px}}',
+    '.rsn-in .rsfb-bar{margin-inline-start:12px}',
+    '@media (max-width:1180px){.rsn-in .rsfb-bar{margin-inline-start:auto;margin-inline-end:8px}.rsfb-on .rsn-globe{margin-inline-start:0!important}}',
+    '.rsn-tight .rsn-in .rsfb-bar{margin-inline-start:auto;margin-inline-end:8px}.rsn-tight.rsfb-on .rsn-globe{margin-inline-start:0!important}',
     /* home hero: top left, the mirror of Pick your map */
     '.rsfb-fab{position:fixed;z-index:900;left:14px;max-width:calc(50vw - 24px);top:calc(var(--nav-height,64px) + 12px);height:auto;padding:9px 16px 9px 12px;border-radius:16px;font-size:15px;transition:opacity .25s,transform .25s}',
     '.rsfb-fab .rsfb-sub{display:block;font-weight:500;font-size:12px;color:#9FB0C6;margin-top:3px}',
     '.rsfb-fab.rsfb-gone{opacity:0;transform:translateY(-8px);pointer-events:none}',
     /* the panel */
-    '.rsfb-ov{position:fixed;inset:0;z-index:2000;background:rgba(4,6,13,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}',
-    '@media (min-width:640px){.rsfb-ov{align-items:center}}',
-    '.rsfb-box{width:100%;max-width:520px;max-height:92vh;overflow-y:auto;background:#12081F;background-image:radial-gradient(120% 60% at 0% 0%,rgba(139,92,246,.18),transparent 60%),radial-gradient(90% 50% at 100% 0%,rgba(45,212,191,.12),transparent 55%);',
+    '.rsfb-ov{position:fixed;inset:0;z-index:2000;box-sizing:border-box;padding-top:12px;background:rgba(4,6,13,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;transition:padding-bottom .2s}',
+    '.rsfb-ov[hidden]{display:none!important}',
+    '@media (min-width:640px){.rsfb-ov{align-items:center;padding-top:16px}}',
+    '.rsfb-box{width:100%;max-width:520px;max-height:100%;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;background:#12081F;background-image:radial-gradient(120% 60% at 0% 0%,rgba(139,92,246,.18),transparent 60%),radial-gradient(90% 50% at 100% 0%,rgba(45,212,191,.12),transparent 55%);',
     'color:#F2F4FF;border:1px solid rgba(255,255,255,.12);border-radius:22px 22px 0 0;padding:22px 20px 26px;font:16px/1.5 var(--font-ui,system-ui,sans-serif);box-shadow:0 -20px 60px rgba(0,0,0,.6)}',
     '@media (min-width:640px){.rsfb-box{border-radius:22px}}',
     '.rsfb-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}',
@@ -63,7 +68,7 @@
     '.rsfb-msg{margin-top:12px;font-size:15px}.rsfb-msg.err{color:#FCA5A5}',
     '.rsfb-done{text-align:center;padding:10px 0 4px}.rsfb-done p{color:#D0D7EE}',
     '.rsfb-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}',
-    '@media (prefers-reduced-motion:reduce){.rsfb-btn .rsfb-dot{animation:none}.rsfb-fab{transition:none}}'
+    '@media (prefers-reduced-motion:reduce){.rsfb-btn .rsfb-dot{animation:none}.rsfb-fab,.rsfb-ov{transition:none}}'
   ].join('');
 
   var ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 8v4M12 15.5h.01"/></svg>';
@@ -82,24 +87,58 @@
     b.type = 'button';
     b.setAttribute('aria-haspopup', 'dialog');
     b.innerHTML = ICON + '<span class="rsfb-lab">Feedback' + (sub ? '<span class="rsfb-sub">' + sub + '</span>' : '') + '</span><span class="rsfb-dot" aria-hidden="true"></span>';
+    if (!sub) { b.setAttribute('aria-label', 'Feedback'); b.title = 'Feedback'; }
     b.addEventListener('click', open);
     return b;
   }
 
-  var ov = null, lastFocus = null;
+  var ov = null, lastFocus = null, prevOverflow = '', liftTimer = null;
   function open() {
     lastFocus = d.activeElement;
     if (!ov) build();
     showChoices();
+    if (ov.hidden) prevOverflow = d.documentElement.style.overflow;
     ov.hidden = false;
     d.documentElement.style.overflow = 'hidden';
+    lift();
+    clearInterval(liftTimer); liftTimer = setInterval(lift, 800);   // the ad can arrive, change size or close while the panel is open
     var f = ov.querySelector('.rsfb-choice'); if (f) f.focus();
   }
   function close() {
-    if (!ov) return;
+    if (!ov || ov.hidden) return;
     ov.hidden = true;
-    d.documentElement.style.overflow = '';
+    clearInterval(liftTimer); liftTimer = null;
+    d.documentElement.style.overflow = prevOverflow;
     if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  // How much of the bottom of the screen is covered by something drawn above the panel, such as the sticky ad.
+  // Looks along the bottom edge: anything listed before the panel is on top of it; its pinned (fixed) container's
+  // height is how far the panel moves up.
+  function coverH() {
+    if (!d.elementsFromPoint) return 0;
+    var H = window.innerHeight, W = window.innerWidth, best = 0;
+    [0.5, 0.12, 0.88].forEach(function (fx) {
+      var list = d.elementsFromPoint(W * fx, H - 3);
+      for (var i = 0; i < list.length; i++) {
+        var e = list[i];
+        if (e === ov || ov.contains(e)) break;
+        for (var a = e; a && a !== d.body && a !== d.documentElement; a = a.parentElement) {
+          var pos = getComputedStyle(a).position;
+          if (pos === 'fixed' || pos === 'sticky') {
+            var r = a.getBoundingClientRect();
+            if (r.height > 0 && r.top > H * 0.5) best = Math.max(best, H - r.top);
+            break;
+          }
+        }
+      }
+    });
+    return Math.min(Math.ceil(best), Math.round(H * 0.4));
+  }
+  function lift() {
+    if (!ov || ov.hidden) return;
+    var h = coverH(), v = h ? (h + 8) + 'px' : '';
+    if (ov.style.paddingBottom !== v) ov.style.paddingBottom = v;
   }
   function build() {
     ov = el('div', 'rsfb-ov');
@@ -111,6 +150,7 @@
     ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
     ov.querySelector('.rsfb-x').addEventListener('click', close);
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov && !ov.hidden) close(); });
+    window.addEventListener('resize', lift);
     d.body.appendChild(ov);
   }
   function body() { return ov.querySelector('.rsfb-body'); }

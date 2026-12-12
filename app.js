@@ -185,3 +185,7 @@
   }
   for (var x in how) window.addEventListener(x, hand, { capture: true, passive: true });
 })();
+
+// The Feedback button (top bar on every page, and beside Pick your map on the home page): rs-feedback.js, shared with
+// the meeting pages, which load it themselves.
+(function () { try { var s = document.createElement('script'); s.src = '/rs-feedback.js'; s.defer = true; document.head.appendChild(s); } catch (e) {} })();

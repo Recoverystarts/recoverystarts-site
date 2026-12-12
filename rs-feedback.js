@@ -93,10 +93,13 @@
     '.rsfb-picked{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(45,212,191,.55);background:rgba(45,212,191,.08)}',
     '.rsfb-picked>div{flex:1;min-width:0}.rsfb-picked b{display:block;font-weight:600}.rsfb-picked span{display:block;color:#B9C3DA;font-size:13px}',
     '.rsfb-picked .rsfb-link{margin:0;flex:none}',
-    '.rsfb-chips{display:flex;flex-wrap:wrap;gap:8px}.rsfb-chips+input{margin-top:12px}',
-    '.rsfb-prog{display:flex;align-items:baseline;gap:10px;margin-top:14px}.rsfb-prog>span{flex:1;min-width:0}.rsfb-prog b{font-weight:600}.rsfb-prog span span{color:#9FB0C6;font-size:13px;margin-inline-start:8px}.rsfb-prog .rsfb-link{margin:0;flex:none}',
-    '.rsfb-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#F2F4FF;font:600 15px var(--font-ui,system-ui,sans-serif);cursor:pointer}',
-    '.rsfb-chip:hover,.rsfb-chip:focus-visible{border-color:#2DD4BF;outline:none}',
+    '.rsfb-pick{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;min-height:48px;margin-top:14px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#F2F4FF;font:600 16px/1.3 var(--font-ui,system-ui,sans-serif);text-align:start;cursor:pointer}',
+    '.rsfb-pick:hover,.rsfb-pick:focus-visible,.rsfb-pick[aria-expanded="true"]{border-color:#2DD4BF;outline:none}',
+    '.rsfb-pick.on{border-color:rgba(45,212,191,.55);background:rgba(45,212,191,.08)}',
+    '.rsfb-pick>span{flex:1;min-width:0}.rsfb-pick b{font-weight:600}.rsfb-pick span span{color:#B9C3DA;font-size:13px;font-weight:400;margin-inline-start:8px}',
+    '.rsfb-pick::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0;border-right:2px solid #2DD4BF;border-bottom:2px solid #2DD4BF;transform:rotate(45deg)}',
+    '.rsfb-pick[aria-expanded="true"]::after{margin-top:4px;transform:rotate(225deg)}',
+    '.rsfb-pick+input{margin-top:8px}',
     '.rsfb-link{display:inline-block;margin-top:8px;padding:6px 2px;border:0;background:none;color:#2DD4BF;font:600 14px var(--font-ui,system-ui,sans-serif);text-decoration:underline;text-underline-offset:3px;cursor:pointer}',
     '.rsfb-row2{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.rsfb-row2 .rsfb-link{margin:0}',
     '.rsfb-hp{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}',
@@ -133,7 +136,7 @@
     town: 'Town or city', whichTown: 'Which town or city?', townPh: 'Start typing, like Calgary', looking: 'Looking…',
     nMeetings: '{n} meetings', noTown: 'No town by that name on our map yet.',
     noLoad: 'That didn’t load. Tap “{cant}” to type it instead.',
-    whichFellowship: 'Which program?', whichProg: 'Which {p} meeting?', otherFellowship: 'Another program',
+    whichFellowship: 'Which program?', progPh: 'Start typing, like Al-Anon', whichProg: 'Which {p} meeting?',
     meetingSearchPh: 'Its name, building or street', loadingList: 'Loading {town}’s {p} meetings…',
     noMatch: 'Nothing matches that. Try fewer words, or tap “{cant}”.',
     showing: 'Showing {a} of {b}. Keep typing to narrow it down.',
@@ -266,10 +269,11 @@
   }
 
   // ---- "This meeting's info is wrong": find the meeting on our maps ---------------------------------------------
-  // Three short steps: the program (a few buttons, the rest behind "another program"), then in person, a town and the
+  // Three short steps: the program (one button, "Which program?", that opens a list of every map's programs, narrowed
+  // as you type; once picked the button names the program, and a tap on it changes it), then in person, a town and the
   // meeting, searched by name, building or street in that town's list; or online, the room's name. "I can't find it"
   // turns any step into a plain text box. On a meeting's own page the meeting is already picked; on a town page the
-  // program and town are; on any page of a map, that map's programs are the buttons.
+  // program and town are; on any page of a map, that map's programs lead the list.
   //
   // THE MAPS. Five maps, each on its own server, each answering the same three lookups under its own address:
   //   <base>/api/cities?q=<typed>&p=<program>    towns where that program meets
@@ -318,8 +322,8 @@
     var here = location.href.split('#')[0].split('?')[0], fromPath = null;
     if (from) { try { fromPath = new URL(from.page, location.href).pathname; } catch (e) {} }
     var loc = placeOf(fromPath || location.pathname);
-    var home = placeOf(location.pathname).map || loc.map || MAPS[0];   // whose programs are the buttons
-    var st = { mode: loc.online ? 'online' : 'place', prog: loc.prog, more: false, town: null, list: null, pick: null, manual: false, manualText: '', manualLead: '', manualPre: '' };
+    var home = placeOf(location.pathname).map || loc.map || MAPS[0];   // whose programs lead the list
+    var st = { mode: loc.online ? 'online' : 'place', prog: loc.prog, open: false, town: null, list: null, pick: null, manual: false, manualText: '', manualLead: '', manualPre: '' };
     var seq = 0, timer = null;
     function P() { return PROG[st.prog]; }
     function api(what) { return P().map.base + '/api/' + what; }
@@ -416,13 +420,7 @@
         return;
       }
       if (!st.prog) return renderPrograms(keepId === 'rsfb-p' ? keepVal : '');
-      // the program, on one line
-      var pr = el('div', 'rsfb-prog'), pn = el('span');
-      pn.appendChild(name(P().label));
-      if (P().full) { var pf = el('span'); pf.textContent = P().full; pn.appendChild(pf); }
-      pr.appendChild(pn);
-      pr.appendChild(linkBtn(T('change'), function () { seq++; st.prog = null; st.more = false; st.town = null; st.list = null; render(); focusIn('.rsfb-chip'); }));
-      box.appendChild(pr);
+      box.appendChild(progButton());
       // in person or online
       var seg = el('div', 'rsfb-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', T('where'));
       [['place', '📍 ' + T('inPerson')], ['online', '💻 ' + T('online')]].forEach(function (x) {
@@ -442,38 +440,45 @@
       renderMeetings(keepId === 'rsfb-q' ? keepVal : '');
     }
 
-    // The program: the buttons are the programs of the map the visitor is on (the main map's four anywhere else).
-    // "Another program" brings a search box and the other maps' programs, each with its full name.
-    function renderPrograms(val) {
-      box.appendChild(lab(T('whichFellowship')));
-      var choose = function (code) { st.prog = code; st.more = false; render(); nextBox(); };
-      var chips = el('div', 'rsfb-chips');
-      home.progs.forEach(function (p) {
-        var b = el('button', 'rsfb-chip'); b.type = 'button'; if (p.full) b.title = p.full;
-        b.textContent = p.label;
-        b.addEventListener('click', function () { choose(p.code); });
-        chips.appendChild(b);
+    // The program: one button. With nothing picked it asks "Which program?"; a tap opens the list under it, every
+    // program of every map (the map the visitor is on first), each with its full name, narrowed as they type. With a
+    // program picked it names the program, and a tap opens the list again to change it.
+    function progButton() {
+      var b = el('button', 'rsfb-pick' + (st.prog ? ' on' : '')), t = el('span');
+      b.type = 'button'; b.setAttribute('aria-expanded', String(!st.prog && st.open));
+      if (st.prog) {
+        t.appendChild(name(P().label));
+        if (P().full) { var pf = el('span'); pf.textContent = P().full; t.appendChild(pf); }
+        b.setAttribute('aria-label', T('whichFellowship') + ' ' + P().label + (P().full ? ', ' + P().full : '') + '. ' + T('change'));
+      } else t.textContent = T('whichFellowship');
+      b.appendChild(t);
+      b.addEventListener('click', function () {
+        seq++;
+        if (st.prog) { st.prog = null; st.town = null; st.list = null; st.open = true; } else st.open = !st.open;
+        render();
+        // a phone's keyboard would cover the list it has just opened: there the box waits for a tap
+        if (st.open && !(window.matchMedia && matchMedia('(pointer:coarse)').matches)) focusIn('#rsfb-p'); else focusIn('.rsfb-pick');
       });
-      box.appendChild(chips);
-      if (!st.more) {
-        var row = el('div', 'rsfb-row2');
-        row.appendChild(linkBtn(T('otherFellowship'), function () { st.more = true; render(); focusIn('#rsfb-p'); }));
-        row.appendChild(cantFind());
-        box.appendChild(row);
-        return;
-      }
-      var others = [];
-      MAPS.forEach(function (m) { if (m !== home) others = others.concat(m.progs); });
+      return b;
+    }
+    function renderPrograms(val) {
+      box.appendChild(progButton());
+      if (!st.open) { box.appendChild(cantFind()); return; }
+      var choose = function (code) { st.prog = code; st.open = false; render(); nextBox(); };
+      var all = home.progs.slice();
+      MAPS.forEach(function (m) { if (m !== home) all = all.concat(m.progs); });
       var opts = el('div', 'rsfb-opts'), note = el('p', 'rsfb-note'); note.setAttribute('aria-live', 'polite');
+      opts.setAttribute('role', 'group'); opts.setAttribute('aria-label', T('whichFellowship'));
       var show = function () {
         var words = fold(i.value).split(/\s+/).filter(Boolean);
         // every typed word starts one of the program's words: "al" finds Al-Anon, "gam" Gamblers and Gam-Anon, "da" DA and DAA
-        var hits = others.filter(function (p) { return words.every(function (w) { return p.words.some(function (x) { return x.indexOf(w) === 0; }); }); });
+        var hits = all.filter(function (p) { return words.every(function (w) { return p.words.some(function (x) { return x.indexOf(w) === 0; }); }); });
         opts.innerHTML = '';
         hits.forEach(function (p) { opts.appendChild(option(p.label, p.full, function () { choose(p.code); })); });
         note.textContent = hits.length ? '' : T('noMatch');
       };
-      var i = searchInput('rsfb-p', T('roomPh'), function () { show(); });
+      var i = searchInput('rsfb-p', T('progPh'), function () { show(); });
+      i.setAttribute('aria-label', T('whichFellowship'));
       box.appendChild(i); box.appendChild(opts); box.appendChild(note); box.appendChild(cantFind());
       if (val) { i.value = val; flow(i); }
       show();
@@ -570,7 +575,7 @@
         if (st.manual) { var typed = st.manualText.trim(); return { meeting: typed && typed !== st.manualPre.trim() ? st.manualLead + typed : '', page: '' }; }
         return { meeting: '', page: '' };
       },
-      first: function () { return box.querySelector('#rsfb-c, #rsfb-q, #rsfb-m, .rsfb-chip'); }
+      first: function () { return box.querySelector('#rsfb-c, #rsfb-q, #rsfb-m, .rsfb-pick'); }
     };
   }
 

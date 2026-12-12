@@ -4,6 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { onRequestPost, PER_IP_LIMIT } from "../functions/api/meeting-info.js";
 import { onRequestGet as sendDaily } from "../functions/api/send-daily-email.js";
+import { onRequestPost as feedback, KINDS } from "../functions/api/feedback.js";
 
 let sent = 0;
 let lastMail = null;
@@ -94,4 +95,64 @@ test("daily email: a token in the URL no longer opens it", async () => {
     env,
   });
   assert.equal(wrong.status, 401);
+});
+
+// ---- the Feedback button (functions/api/feedback.js)
+function fb(host, ip, fields) {
+  return feedback({
+    request: new Request(`https://${host}/api/feedback`, {
+      method: "POST",
+      body: JSON.stringify(fields),
+      headers: { "content-type": "application/json", accept: "application/json", "cf-connecting-ip": ip },
+    }),
+    env: { RESEND_API_KEY: "test-key" },
+  });
+}
+
+test("feedback: pages.dev sends nothing", async () => {
+  sent = 0;
+  const r = await fb("recoverystarts-site.pages.dev", "203.0.113.1", { kind: "broken", message: "map is blank", your_email: "v@example.org" });
+  assert.equal(r.status, 403);
+  assert.equal(sent, 0);
+});
+
+test("feedback: each kind sends, with the visitor as reply-to and the kind in the subject", async () => {
+  let ip = 10;
+  for (const kind of Object.keys(KINDS)) {
+    sent = 0;
+    const r = await fb("recoverystarts.com", `203.0.113.${ip++}`, { kind, message: "the 7pm moved to 7:30", your_email: "v@example.org", page: "https://recoverystarts.com/meetings/aa/calgary/" });
+    assert.equal(r.status, 200);
+    assert.equal(sent, 1);
+    assert.equal(lastMail.reply_to, "v@example.org");
+    assert.ok(lastMail.subject.startsWith(`[Visitor feedback] ${KINDS[kind]}: `));
+    assert.match(lastMail.text, /Page: https:\/\/recoverystarts\.com\/meetings\/aa\/calgary\//);
+  }
+});
+
+test("feedback: no email, or no message, sends nothing", async () => {
+  sent = 0;
+  assert.equal((await fb("recoverystarts.com", "203.0.113.30", { kind: "feature", message: "dark mode please" })).status, 400);
+  assert.equal((await fb("recoverystarts.com", "203.0.113.31", { kind: "feature", your_email: "v@example.org" })).status, 400);
+  assert.equal(sent, 0);
+});
+
+test("feedback: a visitor's words are quoted and can't pose as a field; a page that isn't ours is dropped", async () => {
+  const r = await fb("recoverystarts.com", "203.0.113.40", {
+    kind: "meeting", meeting: "Serenity\nFrom: Derick", message: "line one\nReply to: someone-else@example.org",
+    your_email: "v@example.org", page: "https://evil.example/phish",
+  });
+  assert.equal(r.status, 200);
+  assert.doesNotMatch(lastMail.subject, /[\r\n]/);
+  const lines = lastMail.text.split("\n");
+  assert.match(lines[0], /typed into the Feedback button/);
+  assert.ok(lines.includes("> Reply to: someone-else@example.org"));
+  assert.ok(lines.includes("Meeting: Serenity From: Derick"));
+  assert.doesNotMatch(lastMail.text, /evil\.example/);
+});
+
+test("feedback: the honeypot gets a thank-you and sends nothing", async () => {
+  sent = 0;
+  const r = await fb("recoverystarts.com", "203.0.113.50", { kind: "broken", message: "x", your_email: "v@example.org", website2: "bot" });
+  assert.equal(r.status, 200);
+  assert.equal(sent, 0);
 });

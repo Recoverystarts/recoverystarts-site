@@ -45,7 +45,7 @@ window.RSFB_T = {
   searchInstead: "לחפש ברשימה שלנו",
   town: "עיר או יישוב",
   whichTown: "איזו עיר או יישוב?",
-  townPh: "הקלידו באותיות לטיניות, למשל Tel Aviv",
+  townPh: "התחילו להקליד, למשל תל אביב",
   looking: "מחפשים…",
   nMeetings: "פגישות: {n}",
   noTown: "עדיין אין במפה שלנו יישוב בשם הזה.",

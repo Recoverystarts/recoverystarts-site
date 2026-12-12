@@ -45,7 +45,7 @@ window.RSFB_T = {
   searchInstead: "一覧から探す",
   town: "市区町村",
   whichTown: "どの市区町村ですか？",
-  townPh: "ローマ字で入力（例：Tokyo）",
+  townPh: "入力を始めてください（例：東京）",
   looking: "検索中…",
   nMeetings: "ミーティング {n} 件",
   noTown: "その名前の町は、まだ地図にありません。",

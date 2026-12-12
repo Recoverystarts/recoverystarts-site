@@ -5,6 +5,9 @@
 //
 // Three kinds: "broken" (something on the site isn't working), "feature" (an idea for the map) and "meeting" (a
 // meeting's details look wrong). The visitor's email is required; nothing submitted here is published.
+// A meeting picked from the map's list (the panel searches /meetings/api/cities, /meetings/api/meetings and
+// /meetings/api/rooms) comes with meeting_page, the link to its page on our map: kept only when it is one of ours,
+// and its name leads the subject.
 //
 // The mail is marked the same way as the add-a-meeting form's (meeting-info.js): From name and subject start with
 // "Visitor feedback", a first line says every field was typed by a visitor, one-line fields stay on one line, and each
@@ -49,6 +52,7 @@ export async function onRequestPost(context) {
   // which page they were on, only if it's one of ours
   const ours = (u) => (/^https?:\/\/(www\.)?recoverystarts\.com\//.test(u) ? oneLine(u) : "");
   const page = ours(clean(f.page)) || ours(clean(request.headers.get("referer")));
+  const meetingPage = kind === "meeting" ? ours(clean(f.meeting_page)) : "";
 
   if (!message && !(kind === "meeting" && meeting)) return reply(400, "Please tell us a little about it first.");
   if (!from) return reply(400, "Please leave your email, so we can talk it through with you.");
@@ -63,6 +67,7 @@ export async function onRequestPost(context) {
     ["Kind", KINDS[kind]],
     ["Page", page],
     ["Meeting", meeting],
+    ["Meeting's page", meetingPage],
     ["Message", message],
     ["Reply address the visitor typed (not verified)", from],
   ].filter(([, v]) => v);
@@ -71,12 +76,15 @@ export async function onRequestPost(context) {
     `<h2 style="font:600 18px system-ui">${esc(KINDS[kind])}: feedback from recoverystarts.com</h2>` +
     `<p style="font:13px system-ui;color:#444;border-left:3px solid #999;padding-left:8px">${esc(TYPED_BY_A_VISITOR)}</p>` +
     `<table cellpadding="6" style="font:14px/1.5 system-ui;border-collapse:collapse">` +
-    rows.map(([k, v]) => `<tr><td style="vertical-align:top;color:#555"><strong>${esc(k)}</strong></td><td style="white-space:pre-wrap">${k === "Page" ? `<a href="${esc(v)}">${esc(v)}</a>` : esc(v)}</td></tr>`).join("") +
+    rows.map(([k, v]) => `<tr><td style="vertical-align:top;color:#555"><strong>${esc(k)}</strong></td><td style="white-space:pre-wrap">${k === "Page" || k === "Meeting's page" ? `<a href="${esc(v)}">${esc(v)}</a>` : esc(v)}</td></tr>`).join("") +
     `</table><p style="font:13px system-ui;color:#666">Sent ${new Date().toISOString()} · country ${esc(request.headers.get("cf-ipcountry") || "?")}. Nothing here is published.</p>`;
   const text = `${TYPED_BY_A_VISITOR}\n${"-".repeat(60)}\n` +
     rows.map(([k, v]) => (k === "Message" ? `${k}:\n${quoted(v)}` : `${k}: ${v}`)).join("\n") +
     `\n${"-".repeat(60)}\nEnd of what the visitor typed.`;
-  const gist = oneLine(message).slice(0, 60) || meeting || "no details";
+  // a meeting report leads with the meeting's name (the text before the first " · " the panel writes)
+  const gist = kind === "meeting" && meeting
+    ? [meeting.split(" · ")[0].slice(0, 60), oneLine(message).slice(0, 50)].filter(Boolean).join(": ")
+    : oneLine(message).slice(0, 60) || meeting || "no details";
 
   try {
     const r = await fetch("https://api.resend.com/emails", {

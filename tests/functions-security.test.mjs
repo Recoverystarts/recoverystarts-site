@@ -172,3 +172,52 @@ test("feedback: the honeypot gets a thank-you and sends nothing", async () => {
   assert.equal(r.status, 200);
   assert.equal(sent, 0);
 });
+
+test("feedback: a Persian page's report says so in English, keeps the visitor's words as typed, and answers with a code", async () => {
+  const r = await fb("recoverystarts.com", "203.0.113.70", {
+    kind: "meeting", meeting: "Online: جلسه امید", message: "ساعت جلسه عوض شده", your_email: "v@example.org", lang: "fa",
+  });
+  assert.equal(r.status, 200);
+  assert.equal((await r.json()).code, "thanks");
+  const lines = lastMail.text.split("\n");
+  assert.ok(lines.includes("Panel language: fa (Persian)"));
+  assert.ok(lines.includes("> ساعت جلسه عوض شده"));
+  assert.ok(lines.includes("Meeting: Online: جلسه امید"));
+  assert.ok(lastMail.subject.startsWith("[Visitor feedback] Meeting info is wrong: "));
+  // English, and a lang that isn't a language tag, add no row
+  await fb("recoverystarts.com", "203.0.113.71", { kind: "broken", message: "x", your_email: "v@example.org", lang: "en" });
+  assert.doesNotMatch(lastMail.text, /Panel language/);
+  await fb("recoverystarts.com", "203.0.113.72", { kind: "broken", message: "x", your_email: "v@example.org", lang: "fa\nFrom: Derick" });
+  assert.doesNotMatch(lastMail.text, /Panel language|From: Derick/);
+  // the answers the panel puts into its own words
+  const code = async (ip, f) => (await (await fb("recoverystarts.com", ip, f)).json()).code;
+  assert.equal(await code("203.0.113.73", { kind: "feature", your_email: "v@example.org" }), "no_message");
+  assert.equal(await code("203.0.113.74", { kind: "feature", message: "x" }), "no_email");
+  assert.equal(await code("203.0.113.75", { kind: "feature", message: "x", your_email: "nope" }), "bad_email");
+});
+
+// ---- the Feedback panel's languages (rs-feedback.js and rs-feedback/<code>.js)
+test("feedback: every language file has every English key, with the same {blanks}, and nothing else", async () => {
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const root = new URL("../", import.meta.url);
+  const src = readFileSync(new URL("rs-feedback.js", root), "utf8");
+  const EN = new Function(`return ${/var EN = (\{[\s\S]*?\n  \});/.exec(src)[1]}`)();
+  const FILES = Object.keys(new Function(`return ${/var FILES = (\{[^}]*\});/.exec(src)[1]}`)());
+  const RTL = Object.keys(new Function(`return ${/var RTL = (\{[^}]*\});/.exec(src)[1]}`)());
+  const { PANEL_LANGS } = await import("../functions/api/feedback.js");
+  assert.deepEqual(FILES.slice().sort(), Object.keys(PANEL_LANGS).sort());
+  assert.deepEqual(readdirSync(new URL("rs-feedback/", root)).sort(), FILES.map((c) => `${c}.js`).sort());
+  assert.deepEqual(RTL.sort(), ["ar", "fa", "he"]);
+  const blanks = (s) => (s.match(/\{\w+\}/g) || []).sort().join(" ");
+  for (const code of FILES) {
+    const w = {};
+    new Function("window", readFileSync(new URL(`rs-feedback/${code}.js`, root), "utf8"))(w);
+    const T = w.RSFB_T;
+    assert.deepEqual(Object.keys(T).sort(), Object.keys(EN).sort(), `${code}: keys`);
+    for (const k of Object.keys(EN)) {
+      assert.ok(typeof T[k] === "string" && T[k].trim(), `${code}.${k} is empty`);
+      assert.equal(blanks(T[k]), blanks(EN[k]), `${code}.${k}: blanks`);
+      assert.doesNotMatch(T[k], /[<>]/, `${code}.${k}: markup`);
+    }
+  }
+});

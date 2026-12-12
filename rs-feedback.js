@@ -7,6 +7,8 @@
  * info is wrong; that one finds the meeting on our map: in person (town → fellowship → meeting, searched as they type) or
  * online (by the room's name), with "I can't find it" for a plain text box at any step. The panel sits above anything pinned over the bottom of the screen (the sticky ad). Each asks for the visitor's email and posts to /api/feedback (recoverystarts-site
  * functions/api/feedback.js), which emails addict2influencer@gmail.com with the visitor as reply-to.
+ * A meeting page's own "Report a problem with this meeting" link (/add-meeting/?page=…&name=…) opens the panel too, at
+ * "This meeting's info is wrong" with that meeting picked; without JavaScript the link opens the older form.
  * Plain script, no libraries; everything it adds is classed rsfb- so nothing collides.
  *
  * LANGUAGES. The panel speaks the page's own language, read from <html lang>: English is the table EN below, and each
@@ -179,16 +181,18 @@
   }
 
   var ov = null, lastFocus = null, prevOverflow = '', liftTimer = null;
-  function open() {
+  // open(): the three choices. open(meeting): straight to "This meeting's info is wrong" with that meeting picked
+  // ({ page, name }, from a meeting page's report link).
+  function open(meeting) {
     lastFocus = d.activeElement;
     if (!ov) build();
-    showChoices();
+    if (meeting) showForm(CHOICES[2], meeting); else showChoices();
     if (ov.hidden) prevOverflow = d.documentElement.style.overflow;
     ov.hidden = false;
     d.documentElement.style.overflow = 'hidden';
     lift();
     clearInterval(liftTimer); liftTimer = setInterval(lift, 800);   // the ad can arrive, change size or close while the panel is open
-    var f = ov.querySelector('.rsfb-choice'); if (f) f.focus();
+    var f = ov.querySelector(meeting ? '#rsfb-t' : '.rsfb-choice'); if (f) f.focus();
   }
   function close() {
     if (!ov || ov.hidden) return;
@@ -281,19 +285,26 @@
   }
   function join(parts, sep) { return parts.filter(function (x) { return x; }).join(sep || ' · '); }
 
-  function finder(box) {
+  // `from`: the meeting a report link names ({ page, name }); without it, the page the visitor is on says where to start
+  function finder(box, from) {
     var st = { mode: 'place', town: null, prog: null, list: null, pick: null, manual: false, manualText: '', manualLead: '' };
     var seq = 0, timer = null;
-    var path = location.pathname.replace(/\/+$/, '').split('/').filter(Boolean);   // ["meetings","aa","calgary","group"]
+    var here = location.href.split('#')[0].split('?')[0], fromPath = null;
+    if (from) { try { fromPath = new URL(from.page, location.href).pathname; } catch (e) {} }
+    var path = (fromPath || location.pathname).replace(/\/+$/, '').split('/').filter(Boolean);   // ["meetings","aa","calgary","group"]
     var progHere = path[0] === 'meetings' && FELLOWSHIPS[path[1]] ? path[1] : null;
     // /meetings/aa/<town>/ is a town page and /meetings/aa/<town>/<group>/ a meeting's; these words are other pages
     var other = { online: 1, tonight: 1, holidays: 1, state: 1, country: 1 };
     if (path[0] === 'online' || (progHere && path[2] === 'online')) st.mode = 'online';
     if (progHere && other[path[2]]) progHere = null;
-    if (progHere && path.length === 4) {
+    if (fromPath && from.name) {
+      // a report link: the meeting it names, whatever page the link is on
+      var same = fromPath.replace(/\/+$/, '') === location.pathname.replace(/\/+$/, '');
+      st.pick = { name: from.name, line: join([progHere && FELLOWSHIPS[progHere], same && T('thisPage')]), text: join([from.name, progHere && FELLOWSHIPS[progHere], 'from its page']), page: from.page };
+    } else if (progHere && path.length === 4) {
       var h1 = d.querySelector('main h1, h1');
       var nm = (h1 && h1.textContent.trim()) || d.title.split(/[|·–—]/)[0].trim();
-      st.pick = { name: nm, line: T('thisPage'), text: join([nm, FELLOWSHIPS[progHere], 'from its page']), page: location.href.split('#')[0].split('?')[0] };
+      st.pick = { name: nm, line: T('thisPage'), text: join([nm, FELLOWSHIPS[progHere], 'from its page']), page: fromPath ? from.page : here };
     } else if (progHere && path.length === 3) {
       loadList(path[2], progHere, true);
     }
@@ -509,7 +520,7 @@
   }
 
   var find = null;
-  function showForm(c) {
+  function showForm(c, meeting) {
     var b = body();
     b.innerHTML = '<form class="rsfb-form" novalidate>' +
       '<p class="rsfb-lede" style="margin-bottom:0"><strong></strong></p>' +
@@ -528,7 +539,7 @@
     say(b, '.rsfb-send', T('send'));
     var t = b.querySelector('#rsfb-t'); t.placeholder = T(c.k + 'Ph');
     t.addEventListener('input', function () { flow(t); });
-    find = c.k === 'meeting' ? finder(b.querySelector('.rsfb-find')) : null;
+    find = c.k === 'meeting' ? finder(b.querySelector('.rsfb-find'), meeting) : null;
     try { var saved = localStorage.getItem('rsfb-email'); if (saved) b.querySelector('#rsfb-e').value = saved; } catch (e) {}
     b.querySelector('.rsfb-back').addEventListener('click', showChoices);
     b.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); send(c, e.target); });
@@ -579,7 +590,34 @@
       });
   }
 
+  // ---- a meeting page's "Report a problem with this meeting" link ----------------------------------------------
+  // Every meeting page ends with a link to /add-meeting/?page=<the meeting's page>&name=<its name> (meeting-finder
+  // server/pages.mjs grp.report; the address is the same in every language). That address is the older form, which
+  // stays for a browser without JavaScript. With this script on the page, a plain tap on such a link opens the panel
+  // instead, with that meeting picked. A tap with Ctrl/Cmd/Shift, a middle click or a link made to open elsewhere goes
+  // to the form as before.
+  function reportLink(a) {
+    try {
+      var u = new URL(a.getAttribute('href'), location.href);
+      if (u.hostname !== location.hostname && !/^(www\.)?recoverystarts\.com$/.test(u.hostname)) return null;
+      if (!/^\/(?:[a-z]{2}\/)?add-meeting\/?$/.test(u.pathname)) return null;
+      var page = u.searchParams.get('page') || '';
+      if (!/^https?:\/\/(www\.)?recoverystarts\.com\//.test(page) && page.indexOf(location.origin + '/') !== 0) return null;
+      return { page: page, name: (u.searchParams.get('name') || '').trim() };
+    } catch (e) { return null; }
+  }
+  function onClick(e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="add-meeting/?page="]') : null;
+    if (!a || (a.target && a.target !== '_self')) return;
+    var m = reportLink(a);
+    if (!m) return;
+    e.preventDefault();
+    open(m);
+  }
+
   function place() {
+    d.addEventListener('click', onClick);
     var st = el('style'); st.id = 'rsfb-css'; st.textContent = CSS; d.head.appendChild(st);
     // the top bar: main site (.nav-inner) or meeting pages (.rsn-in), just before the globe
     var bar = d.querySelector('nav.nav .nav-inner') || d.querySelector('header.rsn .rsn-in');

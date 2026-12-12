@@ -150,6 +150,22 @@ test("feedback: a visitor's words are quoted and can't pose as a field; a page t
   assert.doesNotMatch(lastMail.text, /evil\.example/);
 });
 
+test("feedback: a meeting picked from the list carries its page (ours only) and leads the subject", async () => {
+  const r = await fb("recoverystarts.com", "203.0.113.60", {
+    kind: "meeting", meeting: "Squirrelly Sunday · CMA · Sunday 1:00 PM · Central United Church, Calgary",
+    meeting_page: "https://recoverystarts.com/meetings/cma/calgary/squirrelly-sunday/", message: "it moved to 2pm",
+    your_email: "v@example.org",
+  });
+  assert.equal(r.status, 200);
+  assert.equal(lastMail.subject, "[Visitor feedback] Meeting info is wrong: Squirrelly Sunday: it moved to 2pm");
+  assert.match(lastMail.text, /Meeting's page: https:\/\/recoverystarts\.com\/meetings\/cma\/calgary\/squirrelly-sunday\//);
+  assert.match(lastMail.html, /<a href="https:\/\/recoverystarts\.com\/meetings\/cma\/calgary\/squirrelly-sunday\/">/);
+  await fb("recoverystarts.com", "203.0.113.61", {
+    kind: "meeting", meeting: "Serenity", meeting_page: "https://evil.example/x", message: "x", your_email: "v@example.org",
+  });
+  assert.doesNotMatch(lastMail.text, /evil\.example|Meeting's page/);
+});
+
 test("feedback: the honeypot gets a thank-you and sends nothing", async () => {
   sent = 0;
   const r = await fb("recoverystarts.com", "203.0.113.50", { kind: "broken", message: "x", your_email: "v@example.org", website2: "bot" });

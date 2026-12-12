@@ -4,7 +4,8 @@
  * <script src="/rs-feedback.js" defer>. It puts a round, glowing feedback bubble in the top bar (the main site's .nav-inner
  * or the meeting pages' .rsn-in), and on the home page a "Feedback · Report or suggest" button at the top left, beside
  * "Pick your map", while the hero is on screen. Tapping either opens a panel with three choices: something's broken, a feature idea, or a meeting's
- * info is wrong. The panel sits above anything pinned over the bottom of the screen (the sticky ad). Each asks for the visitor's email and posts to /api/feedback (recoverystarts-site
+ * info is wrong; that one finds the meeting on our map: in person (town → fellowship → meeting, searched as they type) or
+ * online (by the room's name), with "I can't find it" for a plain text box at any step. The panel sits above anything pinned over the bottom of the screen (the sticky ad). Each asks for the visitor's email and posts to /api/feedback (recoverystarts-site
  * functions/api/feedback.js), which emails addict2influencer@gmail.com with the visitor as reply-to.
  * Plain script, no libraries; everything it adds is classed rsfb- so nothing collides. English for now.
  */
@@ -67,6 +68,25 @@
     '.rsfb-send[disabled]{opacity:.6;cursor:default}',
     '.rsfb-msg{margin-top:12px;font-size:15px}.rsfb-msg.err{color:#FCA5A5}',
     '.rsfb-done{text-align:center;padding:10px 0 4px}.rsfb-done p{color:#D0D7EE}',
+    /* the meeting finder */
+    '.rsfb-seg{display:flex;gap:8px;margin-top:14px}',
+    '.rsfb-seg button{flex:1;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#D0D7EE;font:600 15px var(--font-ui,system-ui,sans-serif);cursor:pointer}',
+    '.rsfb-seg button[aria-pressed="true"]{border-color:#2DD4BF;background:rgba(45,212,191,.12);color:#F2F4FF}',
+    '.rsfb-form input[type=search]::-webkit-search-cancel-button{filter:invert(1)}',
+    '.rsfb-opts{display:grid;gap:6px;margin-top:8px;max-height:min(42vh,320px);overflow-y:auto;overscroll-behavior:contain}',
+    '.rsfb-opts:empty{display:none}',
+    '.rsfb-opt{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#F2F4FF;font:inherit;cursor:pointer}',
+    '.rsfb-opt:hover,.rsfb-opt:focus-visible{border-color:#2DD4BF;background:rgba(45,212,191,.08);outline:none}',
+    '.rsfb-opt b{display:block;font-weight:600;font-size:15px}.rsfb-opt span{display:block;color:#9FB0C6;font-size:13px;margin-top:2px}',
+    '.rsfb-picked{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(45,212,191,.55);background:rgba(45,212,191,.08)}',
+    '.rsfb-picked>div{flex:1;min-width:0}.rsfb-picked b{display:block;font-weight:600}.rsfb-picked span{display:block;color:#B9C3DA;font-size:13px}',
+    '.rsfb-picked .rsfb-link{margin:0;flex:none}',
+    '.rsfb-chips{display:flex;flex-wrap:wrap;gap:8px}',
+    '.rsfb-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#F2F4FF;font:600 15px var(--font-ui,system-ui,sans-serif);cursor:pointer}',
+    '.rsfb-chip span{font-weight:500;font-size:13px;color:#9FB0C6}',
+    '.rsfb-chip:hover,.rsfb-chip:focus-visible{border-color:#2DD4BF;outline:none}',
+    '.rsfb-link{display:inline-block;margin-top:8px;padding:6px 2px;border:0;background:none;color:#2DD4BF;font:600 14px var(--font-ui,system-ui,sans-serif);text-decoration:underline;text-underline-offset:3px;cursor:pointer}',
+    '.rsfb-row2{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.rsfb-row2 .rsfb-link{margin:0}',
     '.rsfb-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}',
     '@media (prefers-reduced-motion:reduce){.rsfb-btn .rsfb-dot{animation:none}.rsfb-fab,.rsfb-ov{transition:none}}'
   ].join('');
@@ -170,13 +190,251 @@
     });
   }
 
-  function onMeetingPage() { return /\/meetings\/|\/online\//.test(location.pathname); }
+  // ---- "This meeting's info is wrong": find the meeting on our map ----------------------------------------------
+  // In person: a town (the map's own town search, /meetings/api/cities), then a fellowship that meets there (with its
+  // count), then the meeting, searched by name, building or street in that town's list (/meetings/api/meetings).
+  // Online: the room's name (/meetings/api/rooms). "I can't find it" turns any step into a plain text box. On a meeting's
+  // own page the meeting is already picked; on a town page the town and fellowship are.
+  var FELLOWSHIPS = { aa: 'AA', na: 'NA', ca: 'CA', cma: 'CMA' };
+  var FULL = { aa: 'Alcoholics Anonymous', na: 'Narcotics Anonymous', ca: 'Cocaine Anonymous', cma: 'Crystal Meth Anonymous' };
+  var SHOW = 30;
+  var cache = {};
+  function fold(s) { return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function getJSON(url) {
+    if (cache[url]) return cache[url];
+    var p = fetch(url, { headers: { accept: 'application/json' } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    cache[url] = p;
+    p.catch(function () { delete cache[url]; });
+    return p;
+  }
+  function join(parts, sep) { return parts.filter(function (x) { return x; }).join(sep || ' · '); }
 
+  function finder(box) {
+    var st = { mode: 'place', town: null, prog: null, list: null, pick: null, manual: false, manualText: '' };
+    var seq = 0, timer = null;
+    var path = location.pathname.replace(/\/+$/, '').split('/').filter(Boolean);   // ["meetings","aa","calgary","group"]
+    var progHere = path[0] === 'meetings' && FELLOWSHIPS[path[1]] ? path[1] : null;
+    // /meetings/aa/<town>/ is a town page and /meetings/aa/<town>/<group>/ a meeting's; these words are other pages
+    var other = { online: 1, tonight: 1, holidays: 1, state: 1, country: 1 };
+    if (path[0] === 'online' || (progHere && path[2] === 'online')) st.mode = 'online';
+    if (progHere && other[path[2]]) progHere = null;
+    if (progHere && path.length === 4) {
+      var h1 = d.querySelector('main h1, h1');
+      var nm = (h1 && h1.textContent.trim()) || d.title.split(/[|·–—]/)[0].trim();
+      st.pick = { name: nm, line: 'The meeting on this page', text: join([nm, FELLOWSHIPS[progHere], 'from its page']), page: location.href.split('#')[0].split('?')[0] };
+    } else if (progHere && path.length === 3) {
+      loadList(path[2], progHere, true);
+    }
+
+    function loadList(slug, prog, fromPage) {
+      st.prog = prog; st.list = 'loading';
+      var my = ++seq;
+      getJSON('/meetings/api/meetings?town=' + encodeURIComponent(slug) + '&p=' + prog).then(function (j) {
+        if (my !== seq) return;
+        if (fromPage && j.town) { var c = {}; c[prog] = j.count; st.town = { city: j.town.city, slug: j.town.slug, region: j.town.region, country: j.town.country, progs: c }; }
+        st.list = (j.meetings || []).map(function (m) {
+          return { m: m, hay: fold(join([m.name, m.group, m.venue, m.address, m.day_name, m.start_12h], ' ')) };
+        });
+        render();
+      }).catch(function () { if (my !== seq) return; st.list = 'error'; render(); });
+      render();
+    }
+
+    function lab(text, forId) { var l = el('label'); if (forId) l.htmlFor = forId; l.textContent = text; return l; }
+    function linkBtn(text, fn) { var b = el('button', 'rsfb-link'); b.type = 'button'; b.textContent = text; b.addEventListener('click', fn); return b; }
+    function picked(title, sub, onChange) {
+      var p = el('div', 'rsfb-picked'), t = el('div');
+      var b = el('b'); b.textContent = title; t.appendChild(b);
+      if (sub) { var s = el('span'); s.textContent = sub; t.appendChild(s); }
+      p.appendChild(t); p.appendChild(linkBtn('Change', onChange));
+      return p;
+    }
+    function option(title, sub, fn) {
+      var o = el('button', 'rsfb-opt'); o.type = 'button';
+      var b = el('b'); b.textContent = title; o.appendChild(b);
+      if (sub) { var s = el('span'); s.textContent = sub; o.appendChild(s); }
+      o.addEventListener('click', fn);
+      return o;
+    }
+    function cantFind() {
+      return linkBtn('I can’t find it', function () {
+        st.manual = true;
+        st.manualText = st.mode === 'online' ? 'Online: ' : st.town ? join([st.prog && FELLOWSHIPS[st.prog], st.town.city], ', ') + ': ' : '';
+        render(); focusIn('#rsfb-m', true);
+      });
+    }
+    function focusIn(sel, end) { var f = box.closest('form'), e = box.querySelector(sel) || (f && f.querySelector(sel)); if (!e) return; e.focus(); if (end && e.setSelectionRange) { var n = e.value.length; e.setSelectionRange(n, n); } }
+    // a search box whose Enter picks the first match instead of sending the form
+    function searchInput(id, ph, onInput) {
+      var i = el('input'); i.id = id; i.type = 'search'; i.autocomplete = 'off'; i.setAttribute('autocapitalize', 'off'); i.setAttribute('enterkeyhint', 'search'); i.placeholder = ph;
+      i.addEventListener('input', onInput);
+      i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); var f = box.querySelector('.rsfb-opt'); if (f) f.click(); } });
+      return i;
+    }
+
+    // redrawn on every step; the box being typed in keeps its words and the cursor
+    function render() {
+      var keepId = d.activeElement && box.contains(d.activeElement) ? d.activeElement.id : null;
+      var keepVal = keepId ? d.activeElement.value : null;
+      draw(keepId, keepVal);
+      var f = box.closest('form'), mg = f && f.querySelector('.rsfb-msg.err');
+      if (mg) { mg.className = 'rsfb-msg'; mg.textContent = ''; }
+      var k = keepId && box.querySelector('#' + keepId);
+      if (k && d.activeElement !== k) { k.focus(); if (k.setSelectionRange && k.type !== 'search') { var n = k.value.length; k.setSelectionRange(n, n); } }
+    }
+    function draw(keepId, keepVal) {
+      box.innerHTML = '';
+      // in person or online
+      var seg = el('div', 'rsfb-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Where the meeting is held');
+      [['place', '📍 In person'], ['online', '💻 Online']].forEach(function (x) {
+        var b = el('button'); b.type = 'button'; b.textContent = x[1]; b.setAttribute('aria-pressed', String(st.mode === x[0]));
+        b.addEventListener('click', function () {
+          if (st.mode === x[0]) return;
+          seq++; st = { mode: x[0], town: null, prog: null, list: null, pick: null, manual: false, manualText: '' };
+          render(); focusIn(x[0] === 'online' ? '#rsfb-q' : '#rsfb-c');
+        });
+        seg.appendChild(b);
+      });
+      box.appendChild(seg);
+
+      if (st.pick) {
+        box.appendChild(lab('The meeting'));
+        box.appendChild(picked(st.pick.name, st.pick.line, function () { st.pick = null; render(); focusIn('#rsfb-q'); }));
+        return;
+      }
+      if (st.manual) {
+        box.appendChild(lab('Which meeting?', 'rsfb-m'));
+        var m = el('input'); m.id = 'rsfb-m'; m.name = 'meeting'; m.autocomplete = 'off'; m.placeholder = 'Its name and town, or the link to its page'; m.value = st.manualText;
+        m.addEventListener('input', function () { st.manualText = m.value; });
+        box.appendChild(m);
+        box.appendChild(linkBtn('Search our list instead', function () { st.manual = false; render(); focusIn(st.mode === 'online' || st.prog ? '#rsfb-q' : '#rsfb-c'); }));
+        return;
+      }
+      if (st.mode === 'online') return renderRooms(keepId === 'rsfb-q' ? keepVal : '');
+      if (!st.town) return renderTowns(keepId === 'rsfb-c' ? keepVal : '');
+      box.appendChild(lab('Town or city'));
+      box.appendChild(picked(st.town.city, join([st.town.region, st.town.country], ', '), function () { seq++; st.town = null; st.prog = null; st.list = null; render(); focusIn('#rsfb-c'); }));
+      if (!st.prog) return renderFellowships();
+      renderMeetings(keepId === 'rsfb-q' ? keepVal : '');
+    }
+
+    function renderTowns(val) {
+      box.appendChild(lab('Which town or city?', 'rsfb-c'));
+      var opts = el('div', 'rsfb-opts'), note = el('p', 'rsfb-note'); note.setAttribute('aria-live', 'polite');
+      var i = searchInput('rsfb-c', 'Start typing, like Calgary', function () {
+        clearTimeout(timer);
+        var q = i.value.trim();
+        if (q.length < 2) { opts.innerHTML = ''; note.textContent = ''; return; }
+        timer = setTimeout(function () {
+          var my = ++seq; note.textContent = 'Looking…';
+          getJSON('/meetings/api/cities?q=' + encodeURIComponent(q)).then(function (j) {
+            if (my !== seq) return;
+            var rows = (j.cities || []).filter(function (c) { return c.slug && c.progs && Object.keys(c.progs).some(function (k) { return FELLOWSHIPS[k] && c.progs[k] > 0; }); }).slice(0, 8);
+            opts.innerHTML = '';
+            rows.forEach(function (c) {
+              opts.appendChild(option(c.city, join([join([c.region, c.country], ', '), (c.total || c.sessions) + ' meetings']), function () {
+                st.town = { city: c.city, slug: c.slug, region: c.region, country: c.country, progs: c.progs };
+                var ks = Object.keys(c.progs).filter(function (k) { return FELLOWSHIPS[k] && c.progs[k] > 0; });
+                if (ks.length === 1) loadList(c.slug, ks[0]); else render();
+                focusIn(ks.length === 1 ? '#rsfb-q' : '.rsfb-chip');
+              }));
+            });
+            note.textContent = rows.length ? '' : 'No town by that name on our map yet.';
+          }).catch(function () { if (my === seq) note.textContent = 'That didn’t load. Tap “I can’t find it” to type it instead.'; });
+        }, 220);
+      });
+      box.appendChild(i); box.appendChild(opts); box.appendChild(note); box.appendChild(cantFind());
+      if (val) { i.value = val; i.dispatchEvent(new Event('input')); }
+    }
+
+    function renderFellowships() {
+      box.appendChild(lab('Which fellowship?'));
+      var chips = el('div', 'rsfb-chips');
+      Object.keys(FELLOWSHIPS).forEach(function (k) {
+        var n = st.town.progs && st.town.progs[k];
+        if (!n) return;
+        var b = el('button', 'rsfb-chip'); b.type = 'button'; b.title = FULL[k];
+        b.innerHTML = '<b></b><span></span>'; b.querySelector('b').textContent = FELLOWSHIPS[k]; b.querySelector('span').textContent = n;
+        b.addEventListener('click', function () { loadList(st.town.slug, k); focusIn('#rsfb-q'); });
+        chips.appendChild(b);
+      });
+      box.appendChild(chips); box.appendChild(cantFind());
+    }
+
+    function renderMeetings(val) {
+      var head = el('div', 'rsfb-row2');
+      head.appendChild(lab('Which ' + FELLOWSHIPS[st.prog] + ' meeting?', 'rsfb-q'));
+      head.appendChild(linkBtn('Other fellowship', function () { seq++; st.prog = null; st.list = null; render(); focusIn('.rsfb-chip'); }));
+      box.appendChild(head);
+      var opts = el('div', 'rsfb-opts'), note = el('p', 'rsfb-note'); note.setAttribute('aria-live', 'polite');
+      var i = searchInput('rsfb-q', 'Its name, building or street', show);
+      box.appendChild(i); box.appendChild(opts); box.appendChild(note); box.appendChild(cantFind());
+      if (val) i.value = val;
+      show();
+      function show() {
+        opts.innerHTML = '';
+        if (st.list === 'loading' || st.list == null) { note.textContent = 'Loading ' + st.town.city + '’s ' + FELLOWSHIPS[st.prog] + ' meetings…'; return; }
+        if (st.list === 'error') { note.textContent = 'That list didn’t load. Tap “I can’t find it” to type it instead.'; return; }
+        var words = fold(i.value).split(/\s+/).filter(Boolean);
+        var hits = st.list.filter(function (r) { return words.every(function (w) { return r.hay.indexOf(w) >= 0; }); });
+        hits.slice(0, SHOW).forEach(function (r) {
+          var m = r.m;
+          opts.appendChild(option(m.name, join([m.day_name + ' ' + m.start_12h, join([m.venue, m.address], ', ')]), function () {
+            st.pick = { name: m.name, line: join([FELLOWSHIPS[st.prog], m.day_name + ' ' + m.start_12h, m.venue || m.address]),
+              text: join([m.name, FELLOWSHIPS[st.prog], m.day_name + ' ' + m.start_12h, join([m.venue, m.address], ', ')]), page: m.page || '' };
+            render(); focusIn('#rsfb-t');
+          }));
+        });
+        note.textContent = !hits.length ? 'Nothing matches that. Try fewer words, or tap “I can’t find it”.'
+          : hits.length > SHOW ? 'Showing ' + SHOW + ' of ' + hits.length + '. Keep typing to narrow it down.' : '';
+      }
+    }
+
+    function renderRooms(val) {
+      box.appendChild(lab('Which online meeting?', 'rsfb-q'));
+      var opts = el('div', 'rsfb-opts'), note = el('p', 'rsfb-note'); note.setAttribute('aria-live', 'polite');
+      var i = searchInput('rsfb-q', 'Type its name', function () {
+        clearTimeout(timer);
+        var q = i.value.trim();
+        if (q.length < 2) { opts.innerHTML = ''; note.textContent = ''; return; }
+        timer = setTimeout(function () {
+          var my = ++seq; note.textContent = 'Looking…';
+          getJSON('/meetings/api/rooms?q=' + encodeURIComponent(q)).then(function (j) {
+            if (my !== seq) return;
+            opts.innerHTML = '';
+            (j.rooms || []).forEach(function (r) {
+              var when = join([r.day_name, r.time_12h], ' ') + (r.timezone ? ' (' + r.timezone.replace(/_/g, ' ') + ')' : '');
+              opts.appendChild(option(r.name, join([r.fellowship, when, r.town && 'also in ' + r.town]), function () {
+                st.pick = { name: r.name, line: join([r.fellowship, 'online', when]), text: join([r.name, r.fellowship, 'online', when]), page: r.page || '' };
+                render(); focusIn('#rsfb-t');
+              }));
+            });
+            note.textContent = !(j.rooms || []).length ? 'No online meeting by that name on our map.'
+              : j.more ? 'And ' + j.more + ' more. Add a word to narrow it down.' : '';
+          }).catch(function () { if (my === seq) note.textContent = 'That didn’t load. Tap “I can’t find it” to type it instead.'; });
+        }, 250);
+      });
+      box.appendChild(i); box.appendChild(opts); box.appendChild(note); box.appendChild(cantFind());
+      if (val) { i.value = val; i.dispatchEvent(new Event('input')); }
+    }
+
+    render();
+    return {
+      value: function () {
+        if (st.pick) return { meeting: st.pick.text, page: st.pick.page };
+        if (st.manual) return { meeting: st.manualText.trim(), page: '' };
+        return { meeting: '', page: '' };
+      },
+      first: function () { return box.querySelector('#rsfb-c, #rsfb-q, #rsfb-m'); }
+    };
+  }
+
+  var find = null;
   function showForm(c) {
     var b = body();
     b.innerHTML = '<form class="rsfb-form" novalidate>' +
       '<p class="rsfb-lede" style="margin-bottom:0"><strong></strong></p>' +
-      (c.k === 'meeting' ? '<label for="rsfb-m">Which meeting?</label><input id="rsfb-m" name="meeting" autocomplete="off" placeholder="Its name, or the link to its page">' : '') +
+      (c.k === 'meeting' ? '<div class="rsfb-find"></div>' : '') +
       '<label for="rsfb-t"></label><textarea id="rsfb-t" name="message"></textarea>' +
       '<label for="rsfb-e">Your email</label><input id="rsfb-e" name="your_email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">' +
       '<p class="rsfb-note">So we can write back and talk it through. We don’t share it or add it to any list.</p>' +
@@ -186,12 +444,12 @@
     b.querySelector('strong').textContent = c.t;
     b.querySelector('label[for="rsfb-t"]').textContent = c.q;
     var t = b.querySelector('#rsfb-t'); t.placeholder = c.ph;
-    var m = b.querySelector('#rsfb-m');
-    if (m && onMeetingPage()) m.value = location.href.split('#')[0];
+    find = c.k === 'meeting' ? finder(b.querySelector('.rsfb-find')) : null;
     try { var saved = localStorage.getItem('rsfb-email'); if (saved) b.querySelector('#rsfb-e').value = saved; } catch (e) {}
     b.querySelector('.rsfb-back').addEventListener('click', showChoices);
     b.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); send(c, e.target); });
-    (m && !m.value ? m : t).focus();
+    var first = find && find.first();
+    (first || t).focus();
   }
 
   function send(c, form) {
@@ -199,13 +457,15 @@
     var data = {
       kind: c.k,
       message: form.message.value.trim(),
-      meeting: form.meeting ? form.meeting.value.trim() : '',
+      meeting: find ? find.value().meeting : '',
+      meeting_page: find ? find.value().page : '',
       your_email: form.your_email.value.trim(),
       website2: form.website2.value,
       page: location.href.split('#')[0]
     };
     msg.className = 'rsfb-msg';
-    if (!data.message && !(c.k === 'meeting' && data.meeting)) { msg.className = 'rsfb-msg err'; msg.textContent = 'Please tell us a little about it first.'; form.message.focus(); return; }
+    if (c.k === 'meeting' && !data.meeting) { msg.className = 'rsfb-msg err'; msg.textContent = 'Please pick the meeting from the list, or tap “I can’t find it” and type it.'; var f0 = find && find.first(); if (f0) f0.focus(); return; }
+    if (!data.message) { msg.className = 'rsfb-msg err'; msg.textContent = c.k === 'meeting' ? 'Please tell us what’s wrong with it.' : 'Please tell us a little about it first.'; form.message.focus(); return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.your_email)) { msg.className = 'rsfb-msg err'; msg.textContent = 'Please leave an email we can write back to.'; form.your_email.focus(); return; }
     btn.disabled = true; btn.textContent = 'Sending…';
     try { localStorage.setItem('rsfb-email', data.your_email); } catch (e) {}

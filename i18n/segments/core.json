@@ -180,8 +180,8 @@
    "privacy/index.html"
   ]
  },
- "808b79bac142": {
-  "t": "<0><1>Privacy</1>:</0> We use Google Analytics and Cloudflare Web Analytics to see which pages help people and where to improve; Google sets analytics cookies. <2>Independence:</2> Not affiliated with any fellowship. <3>No Medical Advice:</3> Not a substitute for professional care.",
+ "dbf60c3d4b3d": {
+  "t": "<0><1>Privacy</1>:</0> We use Google Analytics and Cloudflare Web Analytics to see which pages help people and where to improve; Google sets analytics cookies. <2>Independence:</2> Not affiliated with any fellowship.",
   "kind": "html",
   "pages": [
    "404.html",
@@ -200,29 +200,15 @@
    "privacy/index.html"
   ]
  },
- "a0f1140eab1c": {
-  "t": "About Recovery Starts — Built in Recovery, For Recovery",
+ "0331e0ea7e2b": {
+  "t": "About Recovery Starts, an independent meeting directory",
   "kind": "html",
   "pages": [
    "about/index.html"
   ]
  },
- "20413800579c": {
-  "t": "Recovery Starts was built by Derick — a recovery advocate with 3+ years sober who got clean on the streets of Red Deer. Not corporate wellness. Real recovery.",
-  "kind": "attr",
-  "pages": [
-   "about/index.html"
-  ]
- },
- "a751a6e3ea8b": {
-  "t": "About Recovery Starts — Built in Recovery",
-  "kind": "attr",
-  "pages": [
-   "about/index.html"
-  ]
- },
- "f3d8adf1ad46": {
-  "t": "Built by Derick — a recovery advocate with 3+ years sober who got clean on the streets. Not corporate wellness. Real recovery.",
+ "23fd30388891": {
+  "t": "Recovery Starts is an independent, free meeting directory and locations map built by Derick. Every meeting links to the website that lists it. Not affiliated with any fellowship.",
   "kind": "attr",
   "pages": [
    "about/index.html"
@@ -1107,8 +1093,8 @@
    "index.html"
   ]
  },
- "8f75f32d9b3a": {
-  "t": "<0>DA</0><1>UA</1><2>SpA</2><3>WA</3><4>ITAA</4><5>CLA</5>",
+ "2e8d4a47c9c9": {
+  "t": "<0>DA</0><1>UA</1><2>SpA</2><3>WA</3><4>ITAA</4><5>CLA</5><6>EA</6>",
   "kind": "html",
   "pages": [
    "index.html"

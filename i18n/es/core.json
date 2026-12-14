@@ -77,10 +77,6 @@
  "c3ff73cd754f": "Pregúntale a Einstein sobre cualquier Tradición, Concepto o pasaje del Libro Grande. Cuatro modos de IA fundados estrictamente en la doctrina de A.A.",
  "92fe72f22a84": "<0>Prueba Recovery Einstein →</0> <1>Visita aa.org</1>",
  "08b99f41b372": "<0>Nuevo cada día:</0> Recovery Einstein comparte una mirada desde el Libro Grande sobre el tema de la Reflexión diaria de A.A. de cada día — con referencias de página y una pregunta para meditar. <1>Lee la mirada diaria de Einstein desde el Libro Grande →</1>",
- "a0f1140eab1c": "Quiénes somos — Recovery Starts, hecho en recuperación, para la recuperación",
- "20413800579c": "Recovery Starts lo creó Derick — un defensor de la recuperación con más de 3 años sobrio que se limpió en las calles de Red Deer. No es bienestar corporativo. Es recuperación de verdad.",
- "a751a6e3ea8b": "Quiénes somos — Recovery Starts, hecho en recuperación",
- "f3d8adf1ad46": "Lo creó Derick — un defensor de la recuperación con más de 3 años sobrio que se limpió en la calle. No es bienestar corporativo. Es recuperación de verdad.",
  "6d1c2b26ea10": "<0>Quiénes somos</0>",
  "c60ebb016a0e": "Hecho en <0>recuperación</0>",
  "374110cc8f70": "No lo hizo una corporación. Ni una empresa de bienestar. Lo hizo alguien que lo vivió.",
@@ -238,7 +234,7 @@
  "80ff06a2ebc9": "Los precios pueden ser más bajos en tu país",
  "d6981f74767d": "Suscríbete",
  "3589346b1ffc": "Cuando quieras hablarlo, Einstein está aquí — de día o de noche. El lector gratis se queda en este sitio. El chat con IA vive en la app: prueba 5 respuestas gratis y luego un solo plan. Precios honestos, sin anzuelos.",
- "808b79bac142": "<0><1>Privacidad</1>:</0> Usamos Google Analytics y Cloudflare Web Analytics para ver qué páginas ayudan a la gente y dónde mejorar; la de Google pone cookies de analítica. <2>Independencia:</2> Sin vínculo con ninguna comunidad. <3>Sin consejo médico:</3> No sustituye la atención profesional.",
+ "dbf60c3d4b3d": "<0><1>Privacidad</1>:</0> Usamos Google Analytics y Cloudflare Web Analytics para ver qué páginas ayudan a la gente y dónde mejorar; la de Google pone cookies de analítica. <2>Independencia:</2> Sin vínculo con ninguna comunidad.",
  "5cd038b485a8": "<0>Mapa de reuniones</0>",
  "78c6668fb3dd": "<0>Reuniones en línea</0>",
  "87641439bfc8": "<0>Empieza aquí: todas las lecturas</0>",
@@ -279,5 +275,7 @@
  "ede394a7479e": "Recovery Starts es un directorio independiente de reuniones de <0>AA</0>, <1>NA</1>, <2>Al-Anon</2>, <3>Nar-Anon</3>, <4>ACA</4>, <5>CoDA</5> y otras, en persona y en línea. Lo crea AutoGrow AI Solutions, una pequeña empresa de software independiente donde una persona y la IA trabajan juntas en herramientas para algunos de los mayores problemas del mundo. No estamos afiliados a ningún programa, grupo u organización de los que aparecen aquí, y no somos una organización sin fines de lucro. Cada reunión proviene de un sitio web que la publica, y cada listado enlaza directamente a él. Mira cómo construimos en <6>claudeslab.com</6>.",
  "26c01e70a337": "Pie de página",
  "01f2b382d64e": "<0>Quiénes somos</0><1>Agregar reunión</1><2>Privacidad</2>",
- "7c09a85da708": "Recovery Starts: reuniones de AA, NA, Al-Anon y más. En persona y en línea. Un directorio de reuniones independiente."
+ "7c09a85da708": "Recovery Starts: reuniones de AA, NA, Al-Anon y más. En persona y en línea. Un directorio de reuniones independiente.",
+ "0331e0ea7e2b": "Acerca de Recovery Starts, un directorio independiente de reuniones",
+ "23fd30388891": "Recovery Starts es un directorio de reuniones y mapa de ubicaciones independiente y gratuito, creado por Derick. Cada reunión enlaza al sitio web que la publica. Sin vínculo con ninguna comunidad."
 }

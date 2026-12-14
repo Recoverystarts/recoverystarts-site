@@ -1,7 +1,7 @@
 {
   "name": "Recovery Starts",
   "short_name": "Recovery Starts",
-  "description": "Free recovery readings, the Big Book page by page, and a worldwide meeting directory.",
+  "description": "A free meeting directory and locations map, in person and online.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

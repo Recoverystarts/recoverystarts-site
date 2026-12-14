@@ -107,10 +107,6 @@
  "c3ff73cd754f": "Fråga Einstein om vilken Tradition, vilket Koncept eller vilket stycke i Stora Boken som helst. Fyra AI-lägen byggda strikt på AA:s lära.",
  "92fe72f22a84": "<0>Prova Recovery Einstein →</0> <1>Besök aa.org</1>",
  "08b99f41b372": "<0>Nytt varje dag:</0> Recovery Einstein delar ett perspektiv från Stora Boken på temat i varje dags AA-reflektion – med sidhänvisningar och en fråga att fundera på. <1>Läs Einsteins dagliga perspektiv från Stora Boken →</1>",
- "a0f1140eab1c": "Om Recovery Starts – byggt i tillfrisknande, för tillfrisknande",
- "20413800579c": "Recovery Starts byggdes av Derick – en förespråkare för tillfrisknande, nykter i över 3 år, som blev drogfri på gatorna i Red Deer. Ingen företagswellness. Riktigt tillfrisknande.",
- "a751a6e3ea8b": "Om Recovery Starts – byggt i tillfrisknande",
- "f3d8adf1ad46": "Byggt av Derick – en förespråkare för tillfrisknande, nykter i över 3 år, som blev drogfri på gatan. Ingen företagswellness. Riktigt tillfrisknande.",
  "6d1c2b26ea10": "<0>Om oss</0>",
  "c60ebb016a0e": "Byggt i <0>tillfrisknande</0>",
  "374110cc8f70": "Inte av ett företag. Inte av en wellness-startup. Av någon som har levt det.",
@@ -262,7 +258,7 @@
  "80ff06a2ebc9": "Priserna kan vara lägre i ditt land",
  "d6981f74767d": "Prenumerera",
  "3589346b1ffc": "När du än är redo att prata igenom det finns Einstein här – dag som natt. Den kostnadsfria läsaren finns kvar på den här webbplatsen. AI-chatten finns i appen: prova 5 svar gratis, sedan ett enda abonnemang. Ärliga priser, inget lockbete.",
- "808b79bac142": "<0><1>Integritet</1>:</0> Vi använder Google Analytics och Cloudflare Web Analytics för att se vilka sidor som hjälper människor och vad vi kan förbättra; Google sätter analyskakor. <2>Oberoende:</2> Inte knutet till någon gemenskap. <3>Inga medicinska råd:</3> Ersätter inte professionell vård.",
+ "dbf60c3d4b3d": "<0><1>Integritet</1>:</0> Vi använder Google Analytics och Cloudflare Web Analytics för att se vilka sidor som hjälper människor och vad vi kan förbättra; Google sätter analyskakor. <2>Oberoende:</2> Inte knutet till någon gemenskap.",
  "5cd038b485a8": "<0>Möteskarta</0>",
  "78c6668fb3dd": "<0>Onlinemöten</0>",
  "87641439bfc8": "<0>Börja här: all läsning</0>",
@@ -303,5 +299,7 @@
  "ede394a7479e": "Recovery Starts är en oberoende katalog över <0>AA</0>-, <1>NA</1>-, <2>Al-Anon</2>-, <3>Nar-Anon</3>-, <4>ACA</4>-, <5>CoDA</5>- och andra möten, på plats och online. Den byggs av AutoGrow AI Solutions, ett litet oberoende mjukvaruföretag där en människa och AI arbetar tillsammans med verktyg för några av världens största problem. Vi är inte knutna till något program, någon grupp eller organisation som finns här, och vi är ingen ideell organisation. Varje möte kommer från en webbplats som publicerar det, och varje post länkar direkt tillbaka dit. Se hur vi bygger på <6>claudeslab.com</6>.",
  "26c01e70a337": "Sidfot",
  "01f2b382d64e": "<0>Om oss</0><1>Lägg till ett möte</1><2>Integritet</2>",
- "7c09a85da708": "Recovery Starts: AA-, NA-, Al-Anon-möten och mer. På plats och online. En oberoende möteskatalog."
+ "7c09a85da708": "Recovery Starts: AA-, NA-, Al-Anon-möten och mer. På plats och online. En oberoende möteskatalog.",
+ "0331e0ea7e2b": "Om Recovery Starts, en oberoende möteskatalog",
+ "23fd30388891": "Recovery Starts är en oberoende, gratis möteskatalog och platskarta, byggd av Derick. Varje möte länkar till webbplatsen som listar det. Inte knutet till någon gemenskap."
 }

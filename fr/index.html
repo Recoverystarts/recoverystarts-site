@@ -94,6 +94,7 @@
 .home-foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 2rem}
 .home-foot a{color:var(--ink-soft);display:inline-flex;align-items:center;min-height:44px}
 .home-foot a:hover{color:var(--accent)}
+.home-note{color:var(--ink-soft);text-align:center;font-size:.92rem;line-height:1.5;margin:0 auto .5rem;max-width:40rem}
 /* the bar: only its three links */
 /* the corner pill, top right just under the bar (as the live-now pill on /online/), and the panel it opens */
 .pk-fab{position:fixed;z-index:900;right:14px;top:calc(var(--nav-height) + 12px);display:flex;align-items:center;gap:8px;border:1px solid rgba(45,212,191,.55);background:rgba(14,17,28,.92);color:#F2F4FF;border-radius:16px;padding:6px 12px 6px 6px;box-shadow:0 10px 28px -10px rgba(0,0,0,.7),0 0 18px -6px rgba(45,212,191,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:600 14px/1 var(--font-ui);white-space:nowrap;-webkit-tap-highlight-color:transparent}
@@ -242,6 +243,7 @@ html.pk-lock{overflow:hidden}
   </div>
 
   <footer class="home-foot">
+    <p class="home-note">Une carte de réunions indépendante. Sans affiliation à aucune fraternité ni à aucun programme.</p>
     <nav aria-label="Pied de page"><a href="/fr/about/">À propos</a><a href="/fr/add-meeting/">Ajouter une réunion</a><a href="/privacy/">Confidentialité</a></nav>
   </footer>
   <script>/*pick-your-map*/(function(){

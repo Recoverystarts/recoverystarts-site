@@ -83,10 +83,6 @@
  "c3ff73cd754f": "Zapytaj Einsteina o dowolną Tradycję, Koncepcję albo fragment Wielkiej Księgi. Cztery tryby AI oparte ściśle na nauce AA.",
  "92fe72f22a84": "<0>Wypróbuj Recovery Einsteina →</0> <1>Odwiedź aa.org</1>",
  "08b99f41b372": "<0>Codziennie nowe:</0> Recovery Einstein dzieli się spojrzeniem Wielkiej Księgi na temat każdej codziennej refleksji AA – z odnośnikami do stron i pytaniem do przemyślenia. <1>Przeczytaj codzienne spojrzenie Einsteina na Wielką Księgę →</1>",
- "a0f1140eab1c": "O Recovery Starts – zbudowane w zdrowieniu, dla zdrowienia",
- "20413800579c": "Recovery Starts zbudował Derick – rzecznik zdrowienia, trzeźwy od ponad 3 lat, który wyszedł z nałogu na ulicach Red Deer. To nie korporacyjny wellness. To prawdziwe zdrowienie.",
- "a751a6e3ea8b": "O Recovery Starts – zbudowane w zdrowieniu",
- "f3d8adf1ad46": "Zbudował je Derick – rzecznik zdrowienia, trzeźwy od ponad 3 lat, który wyszedł z nałogu na ulicy. To nie korporacyjny wellness. To prawdziwe zdrowienie.",
  "6d1c2b26ea10": "<0>O nas</0>",
  "c60ebb016a0e": "Zbudowane w <0>zdrowieniu</0>",
  "374110cc8f70": "Nie przez korporację. Nie przez startup od wellnessu. Przez kogoś, kto przez to przeszedł.",
@@ -238,7 +234,7 @@
  "80ff06a2ebc9": "W twoim kraju ceny mogą być niższe",
  "d6981f74767d": "Subskrybuj",
  "3589346b1ffc": "Kiedy tylko zechcesz to przegadać, Einstein jest tutaj – w dzień i w nocy. Bezpłatny czytnik zostaje na tej stronie. Czat z AI jest w aplikacji: wypróbuj 5 odpowiedzi za darmo, a potem jeden plan. Uczciwe ceny, żadnych przynęt.",
- "808b79bac142": "<0><1>Prywatność</1>:</0> korzystamy z Google Analytics i Cloudflare Web Analytics, żeby widzieć, które strony pomagają ludziom i co poprawić; Google zapisuje analityczne pliki cookie. <2>Niezależność:</2> niezwiązani z żadną wspólnotą. <3>To nie porada medyczna:</3> nie zastępuje profesjonalnej opieki.",
+ "dbf60c3d4b3d": "<0><1>Prywatność</1>:</0> korzystamy z Google Analytics i Cloudflare Web Analytics, żeby widzieć, które strony pomagają ludziom i co poprawić; Google zapisuje analityczne pliki cookie. <2>Niezależność:</2> niezwiązani z żadną wspólnotą.",
  "5cd038b485a8": "<0>Mapa mityngów</0>",
  "78c6668fb3dd": "<0>Mityngi online</0>",
  "87641439bfc8": "<0>Zacznij tutaj: wszystkie lektury</0>",
@@ -279,5 +275,7 @@
  "ede394a7479e": "Recovery Starts to niezależny katalog mityngów <0>AA</0>, <1>NA</1>, <2>Al-Anon</2>, <3>Nar-Anon</3>, <4>ACA</4>, <5>CoDA</5> i innych, stacjonarnych i online. Tworzy go AutoGrow AI Solutions, mała niezależna firma programistyczna, w której człowiek i AI razem budują narzędzia dla niektórych z największych problemów świata. Nie jesteśmy powiązani z żadnym programem, grupą ani organizacją wymienioną tutaj i nie jesteśmy organizacją non-profit. Każdy mityng pochodzi ze strony, która go publikuje, a każdy wpis prowadzi prosto do niej. Zobacz, jak budujemy, na <6>claudeslab.com</6>.",
  "26c01e70a337": "Stopka",
  "01f2b382d64e": "<0>O nas</0><1>Dodaj mityng</1><2>Prywatność</2>",
- "7c09a85da708": "Recovery Starts: mityngi AA, NA, Al-Anon i więcej. Stacjonarnie i online. Niezależny katalog mityngów."
+ "7c09a85da708": "Recovery Starts: mityngi AA, NA, Al-Anon i więcej. Stacjonarnie i online. Niezależny katalog mityngów.",
+ "0331e0ea7e2b": "O Recovery Starts – niezależnym katalogu mityngów",
+ "23fd30388891": "Recovery Starts to niezależny, bezpłatny katalog mityngów i mapa miejsc, stworzone przez Dericka. Każdy mityng prowadzi do strony, która go publikuje. Niezwiązani z żadną wspólnotą."
 }

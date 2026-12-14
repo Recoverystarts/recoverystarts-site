@@ -83,10 +83,6 @@
  "c3ff73cd754f": "Interrogez Einstein sur n’importe quelle Tradition, n’importe quel Concept ou passage du Gros Livre. Quatre modes d’IA fondés strictement sur la doctrine des AA.",
  "92fe72f22a84": "<0>Essayer Recovery Einstein →</0> <1>Visiter aa.org</1>",
  "08b99f41b372": "<0>Chaque jour :</0> Recovery Einstein propose un regard tiré du Gros Livre sur le thème de chaque jour des Réflexions quotidiennes des AA — avec les références de page et une question à méditer. <1>Lire le regard quotidien d’Einstein sur le Gros Livre →</1>",
- "a0f1140eab1c": "À propos de Recovery Starts — conçu dans le rétablissement, pour le rétablissement",
- "20413800579c": "Recovery Starts a été conçu par Derick — un défenseur du rétablissement, abstinent depuis plus de 3 ans, qui s’en est sorti dans la rue, à Red Deer. Pas du bien-être d’entreprise. Du vrai rétablissement.",
- "a751a6e3ea8b": "À propos de Recovery Starts — conçu dans le rétablissement",
- "f3d8adf1ad46": "Conçu par Derick — un défenseur du rétablissement, abstinent depuis plus de 3 ans, qui s’en est sorti dans la rue. Pas du bien-être d’entreprise. Du vrai rétablissement.",
  "6d1c2b26ea10": "<0>À propos</0>",
  "c60ebb016a0e": "Conçu dans le <0>rétablissement</0>",
  "374110cc8f70": "Pas par une entreprise. Pas par une jeune pousse du bien-être. Par quelqu’un qui l’a vécu.",
@@ -250,7 +246,7 @@
  "80ff06a2ebc9": "Les prix peuvent être plus bas dans votre pays",
  "d6981f74767d": "S’abonner",
  "3589346b1ffc": "Dès que vous êtes prêt à en parler, Einstein est là — jour et nuit. Le lecteur gratuit reste sur ce site. Le clavardage IA se trouve dans l’appli : essayez 5 réponses gratuites, puis une seule formule. Des prix honnêtes, sans appât.",
- "808b79bac142": "<0><1>Confidentialité</1> :</0> nous utilisons Google Analytics et Cloudflare Web Analytics pour voir quelles pages aident les gens et ce qu’il faut améliorer ; Google dépose des témoins (cookies) de mesure d’audience. <2>Indépendance :</2> affilié à aucune fraternité. <3>Aucun avis médical :</3> ne remplace pas des soins professionnels.",
+ "dbf60c3d4b3d": "<0><1>Confidentialité</1> :</0> nous utilisons Google Analytics et Cloudflare Web Analytics pour voir quelles pages aident les gens et ce qu’il faut améliorer ; Google dépose des témoins (cookies) de mesure d’audience. <2>Indépendance :</2> affilié à aucune fraternité.",
  "5cd038b485a8": "<0>Carte des réunions</0>",
  "78c6668fb3dd": "<0>Réunions en ligne</0>",
  "87641439bfc8": "<0>Commencez ici : toutes les lectures</0>",
@@ -279,5 +275,7 @@
  "ede394a7479e": "Recovery Starts est un annuaire indépendant des réunions <0>AA</0>, <1>NA</1>, <2>Al-Anon</2>, <3>Nar-Anon</3>, <4>ACA</4>, <5>CoDA</5> et d’autres encore, en personne et en ligne. Il est conçu par AutoGrow AI Solutions, une petite entreprise de logiciels indépendante où un humain et une IA travaillent ensemble sur des outils pour certains des plus grands problèmes du monde. Nous ne sommes affiliés à aucun programme, groupe ou organisme présenté ici, et nous ne sommes pas un organisme à but non lucratif. Chaque réunion provient d’un site web qui la publie, et chaque fiche renvoie directement vers lui. Découvrez comment nous construisons sur <6>claudeslab.com</6>.",
  "26c01e70a337": "Pied de page",
  "01f2b382d64e": "<0>À propos</0><1>Ajouter une réunion</1><2>Confidentialité</2>",
- "7c09a85da708": "Recovery Starts : réunions AA, NA, Al-Anon et plus. En personne et en ligne. Un annuaire de réunions indépendant."
+ "7c09a85da708": "Recovery Starts : réunions AA, NA, Al-Anon et plus. En personne et en ligne. Un annuaire de réunions indépendant.",
+ "0331e0ea7e2b": "À propos de Recovery Starts, un annuaire indépendant de réunions",
+ "23fd30388891": "Recovery Starts est un annuaire de réunions et une carte des lieux, indépendants et gratuits, créés par Derick. Chaque réunion renvoie au site web qui la publie. Sans affiliation à aucune fraternité."
 }

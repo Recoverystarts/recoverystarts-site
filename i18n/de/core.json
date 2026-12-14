@@ -107,10 +107,6 @@
  "c3ff73cd754f": "Fragen Sie Einstein nach jeder Tradition, jedem Konzept und jeder Stelle im Blauen Buch. Vier KI-Modi, streng auf der Grundlage der AA-Lehre.",
  "92fe72f22a84": "<0>Recovery Einstein ausprobieren →</0> <1>Zu aa.org</1>",
  "08b99f41b372": "<0>Jeden Tag neu:</0> Recovery Einstein sieht das Thema der AA-Gedanken zum Tag jeden Tag mit dem Blauen Buch an &mdash; mit Seitenangaben und einer Frage zum Nachdenken. <1>Einsteins tägliche Sicht aus dem Blauen Buch lesen &rarr;</1>",
- "a0f1140eab1c": "Über Recovery Starts – in der Genesung gebaut, für die Genesung",
- "20413800579c": "Recovery Starts hat Derick gebaut – jemand, der sich für Genesung einsetzt, seit über 3 Jahren nüchtern ist und auf den Straßen von Red Deer clean wurde. Kein Wellness-Konzern. Echte Genesung.",
- "a751a6e3ea8b": "Über Recovery Starts – in der Genesung gebaut",
- "f3d8adf1ad46": "Gebaut von Derick – jemand, der sich für Genesung einsetzt, seit über 3 Jahren nüchtern ist und auf der Straße clean wurde. Kein Wellness-Konzern. Echte Genesung.",
  "6d1c2b26ea10": "<0>Über uns</0>",
  "c60ebb016a0e": "In der <0>Genesung</0> gebaut",
  "374110cc8f70": "Nicht von einem Konzern. Nicht von einem Wellness-Start-up. Von jemandem, der es erlebt hat.",
@@ -262,7 +258,7 @@
  "80ff06a2ebc9": "In Ihrem Land sind die Preise vielleicht niedriger",
  "d6981f74767d": "Abonnieren",
  "3589346b1ffc": "Wann immer Sie darüber reden möchten, ist Einstein da – Tag und Nacht. Der kostenlose Leser bleibt auf dieser Website. Der KI-Chat ist in der App: 5 Antworten kostenlos zum Ausprobieren, danach ein einziges Abo. Ehrliche Preise, kein Köder.",
- "808b79bac142": "<0><1>Datenschutz</1>:</0> Wir nutzen Google Analytics und Cloudflare Web Analytics, um zu sehen, welche Seiten Menschen helfen und wo wir besser werden können; Google setzt dafür Analyse-Cookies. <2>Unabhängigkeit:</2> Mit keiner Gemeinschaft verbunden. <3>Keine medizinische Beratung:</3> Kein Ersatz für fachliche Hilfe.",
+ "dbf60c3d4b3d": "<0><1>Datenschutz</1>:</0> Wir nutzen Google Analytics und Cloudflare Web Analytics, um zu sehen, welche Seiten Menschen helfen und wo wir besser werden können; Google setzt dafür Analyse-Cookies. <2>Unabhängigkeit:</2> Mit keiner Gemeinschaft verbunden.",
  "5cd038b485a8": "<0>Meeting-Karte</0>",
  "78c6668fb3dd": "<0>Online-Meetings</0>",
  "87641439bfc8": "<0>Hier beginnen: alle Lesetexte</0>",
@@ -303,5 +299,7 @@
  "ede394a7479e": "Recovery Starts ist ein unabhängiges Verzeichnis von <0>AA</0>-, <1>NA</1>-, <2>Al-Anon</2>-, <3>Nar-Anon</3>-, <4>ACA</4>-, <5>CoDA</5>- und anderen Meetings, vor Ort und online. Gebaut wird es von AutoGrow AI Solutions, einem kleinen, unabhängigen Softwareunternehmen, in dem ein Mensch und KI gemeinsam an Werkzeugen für einige der größten Probleme der Welt arbeiten. Wir sind mit keinem Programm, keiner Gruppe und keiner Organisation verbunden, die hier aufgeführt sind, und wir sind keine gemeinnützige Organisation. Jedes Meeting stammt von einer Website, die es veröffentlicht, und jeder Eintrag verlinkt direkt dorthin zurück. Wie wir bauen, sehen Sie auf <6>claudeslab.com</6>.",
  "26c01e70a337": "Fußzeile",
  "01f2b382d64e": "<0>Über uns</0><1>Meeting melden</1><2>Datenschutz</2>",
- "7c09a85da708": "Recovery Starts: AA-, NA-, Al-Anon-Meetings & mehr. Vor Ort & online. Ein unabhängiges Meeting-Verzeichnis."
+ "7c09a85da708": "Recovery Starts: AA-, NA-, Al-Anon-Meetings & mehr. Vor Ort & online. Ein unabhängiges Meeting-Verzeichnis.",
+ "0331e0ea7e2b": "Über Recovery Starts, ein unabhängiges Meeting-Verzeichnis",
+ "23fd30388891": "Recovery Starts ist ein unabhängiges, kostenloses Meeting-Verzeichnis mit Standortkarte, gebaut von Derick. Jedes Meeting verlinkt auf die Website, die es veröffentlicht. Mit keiner Gemeinschaft verbunden."
 }

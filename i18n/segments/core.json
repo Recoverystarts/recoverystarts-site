@@ -257,6 +257,20 @@
    "about/index.html"
   ]
  },
+ "102d9721f7a7": {
+  "t": "About this map",
+  "kind": "attr",
+  "pages": [
+   "about/index.html"
+  ]
+ },
+ "510e04e88f31": {
+  "t": "<0>About this map.</0> Recovery Starts is an independent meeting directory and locations map, built as software by AutoGrow AI Solutions. It shows meetings that groups publish on their own websites, and every listing links back to its source. We're not part of, endorsed by, or affiliated with any fellowship or program. Meetings are often held in churches, community centres and halls; showing a meeting at a place doesn't make this site part of it. It's simply a map of where meetings happen. A map that shows a church isn't a church.",
+  "kind": "html",
+  "pages": [
+   "about/index.html"
+  ]
+ },
  "7a5ee4290bc9": {
   "t": "The Story",
   "kind": "html",
@@ -1109,6 +1123,13 @@
  },
  "ede394a7479e": {
   "t": "Recovery Starts is an independent directory of <0>AA</0>, <1>NA</1>, <2>Al-Anon</2>, <3>Nar-Anon</3>, <4>ACA</4>, <5>CoDA</5> and other meetings, in person and online. It&rsquo;s built by AutoGrow AI Solutions, a small independent software company where a human and AI work together on tools for some of the world&rsquo;s biggest problems. We&rsquo;re not affiliated with any program, group or organization listed here, and we&rsquo;re not a nonprofit. Every meeting comes from a website that publishes it, and every listing links straight back to it. See how we build at <6>claudeslab.com</6>.",
+  "kind": "html",
+  "pages": [
+   "index.html"
+  ]
+ },
+ "07332830f396": {
+  "t": "An independent meeting map. Not affiliated with any fellowship or program.",
   "kind": "html",
   "pages": [
    "index.html"

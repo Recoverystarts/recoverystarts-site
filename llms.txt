@@ -4,6 +4,8 @@
 > Nar-Anon, ACA, CoDA and more), where every meeting links to the website that lists it. It is independent and not
 > part of any fellowship or program listed here.
 
+About this map. Recovery Starts is an independent meeting directory and locations map, built as software by AutoGrow AI Solutions. It shows meetings that groups publish on their own websites, and every listing links back to its source. We're not part of, endorsed by, or affiliated with any fellowship or program. Meetings are often held in churches, community centres and halls; showing a meeting at a place doesn't make this site part of it. It's simply a map of where meetings happen. A map that shows a church isn't a church.
+
 ## What this site is
 - A free meeting finder: five maps, each with its own programs, its own finder and its own API. The main map holds
   AA, NA, CMA and CA; the Family, Substances, Behaviors and Balance maps hold the rest (the list is under "The

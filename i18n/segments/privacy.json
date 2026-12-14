@@ -111,13 +111,6 @@
    "privacy/index.html"
   ]
  },
- "cfbc9950274b": {
-  "t": "<0>Advertising.</0> CMI Marketing, Inc., d/b/a Raptive (&ldquo;Raptive&rdquo;) is a service provider of this Site for the purposes of placing advertising on the Site, and Raptive will collect and use certain data for advertising purposes. To learn more about Raptive&rsquo;s data usage, click here: <1>https://raptive.com/creator-advertising-privacy-statement/</1>",
-  "kind": "html",
-  "pages": [
-   "privacy/index.html"
-  ]
- },
  "936ccd898017": {
   "t": "<0>Your privacy signals and choices.</0> Our ad code honours the Global Privacy Control (GPC) signal: if your browser sends it, your visit is treated as an opt-out of the sale or sharing of your personal information for advertising. Visitors in the United States will see a &ldquo;Do Not Sell or Share My Personal Information&rdquo; link at the bottom of the page; after you opt out, the same link lets you turn personalised ads back on. Visitors in the UK, the European Economic Area and Switzerland are asked for consent before any personalised ads are shown, and can change that choice at any time with the &ldquo;Update Privacy Preferences&rdquo; link at the bottom of the page.",
   "kind": "html",
@@ -167,8 +160,8 @@
    "privacy/index.html"
   ]
  },
- "e4fba6468c26": {
-  "t": "Last updated: November 12, 2026.",
+ "4e0dd4b95ff6": {
+  "t": "Last updated: December 14, 2026.",
   "kind": "html",
   "pages": [
    "privacy/index.html"

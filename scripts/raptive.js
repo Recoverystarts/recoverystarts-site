@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * raptive.js — Raptive's head tag on every page, and no AdSense left.
+ * raptive.js — no ads on any page (2026-12-14, Derick: Raptive's gambling ads in the meeting lists), and no AdSense left.
+ *   TAG below is Raptive's tag, kept only so a copy left in any page is found and taken out.
  *
  * For every HTML page, in every language:
  *   1. Raptive's head tag (TAG below), inline in <head>, exactly as Raptive sent it (data-cfasync="false" keeps
@@ -27,24 +28,15 @@ const count = (s, sub) => s.split(sub).length - 1;
 function stamp(html, rel) {
   let out = html.replace(ADS_JS, "");
   out = out.replace(HEALTH, "");
-  const add = [];
-  if (!out.includes(TAG)) add.push(TAG);
-  if (add.length) {
-    const ins = (m) => `${m}\n  ${add.join("\n  ")}`;
-    if (/<meta charset[^>]*>/i.test(out)) out = out.replace(/<meta charset[^>]*>/i, ins);
-    else out = out.replace(/<head\b[^>]*>/i, ins);
-  }
+  // no ads: Raptive's tag (any copy, altered or not) comes out with the line it sat on
+  out = out.replace(/\r?\n?[ \t]*<!-- Raptive Head Tag Manual -->[\s\S]*?<!-- End of Raptive Head Tag -->/g, "");
   return out;
 }
 
 // what's wrong with a page, or [] if nothing
 function problems(html, rel) {
   const p = [];
-  const n = count(html, TAG);
-  if (n !== 1) p.push(`Raptive tag ${n} times`);
-  if (count(html, "adthrive") !== n * count(TAG, "adthrive")) p.push("an altered or extra adthrive snippet");
-  const head = html.slice(0, html.search(/<\/head>/i));
-  if (n === 1 && !head.includes(TAG)) p.push("Raptive tag outside <head>");
+  if (/adthrive/.test(html)) p.push("Raptive ad code left (no ads since 2026-12-14)");
   if (/health-directed-treatment/.test(html)) p.push("a health tag left");
   if (/ads\.js|adsbygoogle|pagead|googlesyndication/.test(html)) p.push("AdSense left");
   return p;

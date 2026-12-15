@@ -243,15 +243,15 @@
    "about/index.html"
   ]
  },
- "c60ebb016a0e": {
-  "t": "Built in <0>Recovery</0>",
+ "d80eb351cf7e": {
+  "t": "About Recovery Starts",
   "kind": "html",
   "pages": [
    "about/index.html"
   ]
  },
- "374110cc8f70": {
-  "t": "Not by a corporation. Not by a wellness startup. By someone who lived it.",
+ "11f876ff2fbe": {
+  "t": "Built by Derick McCorriston at AutoGrow AI Solutions.",
   "kind": "html",
   "pages": [
    "about/index.html"
@@ -266,34 +266,6 @@
  },
  "510e04e88f31": {
   "t": "<0>About this map.</0> Recovery Starts is an independent meeting directory and locations map, built as software by AutoGrow AI Solutions. It shows meetings that groups publish on their own websites, and every listing links back to its source. We're not part of, endorsed by, or affiliated with any fellowship or program. Meetings are often held in churches, community centres and halls; showing a meeting at a place doesn't make this site part of it. It's simply a map of where meetings happen. A map that shows a church isn't a church.",
-  "kind": "html",
-  "pages": [
-   "about/index.html"
-  ]
- },
- "7a5ee4290bc9": {
-  "t": "The Story",
-  "kind": "html",
-  "pages": [
-   "about/index.html"
-  ]
- },
- "7d915976a042": {
-  "t": "Recovery Starts was built by Derick — a recovery advocate who got clean on the streets of Red Deer, Alberta — carrying his first 103 days sober with nothing but the clothes on his back and the Big Book in his hands.",
-  "kind": "html",
-  "pages": [
-   "about/index.html"
-  ]
- },
- "e74d40fbed9f": {
-  "t": "Today, Derick has 3+ years of continuous sobriety, stable employment as a pipelayer in Alberta's construction industry, a vehicle, and is legally driving for the first time in his life. He built Recovery Einstein because the tools he wished existed during his early recovery didn't — and the ones that did were paywalled by treatment centers profiting from people's desperation.",
-  "kind": "html",
-  "pages": [
-   "about/index.html"
-  ]
- },
- "a0db5ec392be": {
-  "t": "This project exists because recovery should be free, accessible, and grounded in the actual program — not watered-down therapy-speak designed to sell a $30,000 treatment stay.",
   "kind": "html",
   "pages": [
    "about/index.html"
@@ -322,13 +294,6 @@
  },
  "7fc451afdcf2": {
   "t": "<0>Addict2Influencer</0> is the content arm — daily recovery reflections, AA commentary, and real talk about addiction across YouTube, Instagram, TikTok, X, and Facebook. Including the Facebook Lives exposing corruption in Alberta's addiction and homeless sector.",
-  "kind": "html",
-  "pages": [
-   "about/index.html"
-  ]
- },
- "77d802010a94": {
-  "t": "Years Sober",
   "kind": "html",
   "pages": [
    "about/index.html"
@@ -715,8 +680,8 @@
    "download/index.html"
   ]
  },
- "dcffdbd164c1": {
-  "t": "AI-powered AA Big Book companion with 4 personality modes. Built by someone in recovery.",
+ "6f4c334fe5bf": {
+  "t": "AI-powered AA Big Book companion with 4 personality modes.",
   "kind": "attr",
   "pages": [
    "download/index.html"
@@ -736,8 +701,8 @@
    "download/index.html"
   ]
  },
- "6258758e52c2": {
-  "t": "An AI companion that knows the Big Book cover to cover. Four Einstein personality modes. Built by someone who got sober on the streets — not in a boardroom.",
+ "c013e6658ed2": {
+  "t": "An AI companion that knows the Big Book cover to cover. Four Einstein personality modes.",
   "kind": "html",
   "pages": [
    "download/index.html"

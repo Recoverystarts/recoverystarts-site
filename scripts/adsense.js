@@ -10,11 +10,11 @@
  *      else goes on it: Google's script writes a console warning for an attribute it doesn't know (it did for
  *      Cloudflare's data-cfasync; Rocket Loader is off on this zone). The meeting maps print the same bytes
  *      (meeting-finder server/adsense.mjs).
- *   2. ROOM below, on the same line: room at the foot of the page for the anchor bar, there from the first paint so
- *      nothing moves when the bar arrives. An anchor ad lies over the page (Google: "Overlay ads are placed over a
- *      page's content without affecting its layout"), so this is only so the last lines of the footer can be scrolled
- *      clear of it. It rides with the tag, not in style.css, so a page without the tag has no empty band.
- *   3. a not-found page (404.html, in every language) carries neither.
+ *   2. no room of our own for the anchor bar. When a bar shows, Google's script pads the bottom of <body> itself: the
+ *      bar's height and 25px more, added to whatever padding is already there. A reserve of ours (a
+ *      <style data-ad-room> beside the tag, 100px) stacked with that and stayed as an empty band when there was no ad
+ *      (Derick's phone, 2026-12-14): one left in a page is removed.
+ *   3. a not-found page (404.html, in every language) carries no tag.
  *   4. Raptive's tag and the old `<script src="/ads.js" defer></script>` removed.
  *   5. no health-directed-treatment tag on any page (taken off every page 2026-12-06): one left in a page is removed.
  *
@@ -26,18 +26,17 @@
  *
  * Usage: node scripts/adsense.js           stamp every page
  *        node scripts/adsense.js --check   change nothing; exit 1 if any page is wrong (tag missing, twice or altered;
- *                                          a tag on a not-found page; Raptive, /ads.js or a health tag left)
+ *                                          a tag on a not-found page; our old reserve, Raptive, /ads.js or a health
+ *                                          tag left)
  */
 const fs = require("fs");
 const path = require("path");
 
 const CLIENT = "ca-pub-9748639819382646";
 const TAG = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENT}" data-overlays="bottom" crossorigin="anonymous"></script>`;
-const ROOM = `<style data-ad-room>body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}</style>`;
-const STAMP = TAG + ROOM;
-// any copy of the loader and its room, altered or not, with the line it sits on
+// any copy of the loader (and the room that once rode with it), altered or not, with the line it sits on
 const ANY_TAG = /\r?\n?[ \t]*<script\b[^>]*\bsrc="[^"]*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"]*"[^>]*><\/script>(?:<style data-ad-room>[^<]*<\/style>)?/g;
-const ANY_ROOM = /<style data-ad-room>[^<]*<\/style>/g;
+const ANY_ROOM = /<style data-ad-room>[^<]*<\/style>/g; // our old reserve: no page carries it
 const RAPTIVE = /\r?\n?[ \t]*<!-- Raptive Head Tag Manual -->[\s\S]*?<!-- End of Raptive Head Tag -->/g; // gone 2026-12-14
 const HEALTH = /\r?\n?[ \t]*<meta name="health-directed-treatment" content="true">/g; // no page carries it
 const ADS_JS = /<script src="\/ads\.js"[^>]*><\/script>/g;
@@ -51,9 +50,9 @@ const count = (s, sub) => s.split(sub).length - 1;
 function stamp(html, rel) {
   let out = html.replace(ADS_JS, "").replace(HEALTH, "").replace(RAPTIVE, "");
   if (noAds(rel)) return out.replace(ANY_TAG, "").replace(ANY_ROOM, "");
-  if (count(out, STAMP) === 1 && count(out, "adsbygoogle") === 1 && count(out, "data-ad-room") === 1) return out; // already right
+  if (count(out, TAG) === 1 && count(out, "adsbygoogle") === 1 && !count(out, "data-ad-room")) return out; // already right
   out = out.replace(ANY_TAG, "").replace(ANY_ROOM, "");
-  return out.replace(CHARSET, (m, indent, nl) => `${m}${indent}${STAMP}${nl}`);
+  return out.replace(CHARSET, (m, indent, nl) => `${m}${indent}${TAG}${nl}`);
 }
 
 // what's wrong with a page, or [] if nothing
@@ -63,15 +62,16 @@ function problems(html, rel) {
   if (/health-directed-treatment/.test(html)) p.push("a health tag left");
   if (ADS_JS.test(html)) p.push("the old /ads.js loader left");
   ADS_JS.lastIndex = 0;
-  const n = count(html, STAMP), any = count(html, "adsbygoogle"), room = count(html, "data-ad-room");
-  if (noAds(rel)) { if (any || room) p.push("an ad tag on a not-found page"); return p; }
-  if (n === 0) p.push(any ? "the AdSense tag is altered, or its room is missing" : "the AdSense tag is missing");
-  else if (n > 1 || any > 1 || room > 1) p.push("the AdSense tag is there twice");
+  const n = count(html, TAG), any = count(html, "adsbygoogle");
+  if (count(html, "data-ad-room")) p.push("our old bottom reserve for the anchor bar left");
+  if (noAds(rel)) { if (any) p.push("an ad tag on a not-found page"); return p; }
+  if (n === 0) p.push(any ? "the AdSense tag is altered" : "the AdSense tag is missing");
+  else if (n > 1 || any > 1) p.push("the AdSense tag is there twice");
   else if (html.indexOf(TAG) > html.search(/<\/head>/i)) p.push("the AdSense tag is outside <head>");
   return p;
 }
 
-module.exports = { TAG, ROOM, CLIENT, stamp, problems };
+module.exports = { TAG, CLIENT, stamp, problems };
 
 if (require.main === module) {
   const ROOT = path.join(__dirname, "..");

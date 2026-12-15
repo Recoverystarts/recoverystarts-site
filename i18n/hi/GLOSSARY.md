@@ -15,7 +15,7 @@
 ## Form of address
 - **आप**, with plural agreement: «आप अकेले नहीं हैं», «आप जो पेज ढूँढ़ रहे हैं», «अगर आप संकट में हैं». That's how A.A. Pune addresses its reader [aapune: «आप शराबी हैं या नहीं, यह केवल आप ही तय कर सकते हैं»]. Requests and buttons in the polite -एँ/-ें form: «खोजें», «पढ़ें», «बात करें», «जाएँ» [aapune: «रीसेट करें», «Google Maps पर खोलें»]. Not -इए (fine, but don't mix it in), and never तुम or तू for the reader.
 - **God** is referred to in the honorific plural: «ईश्वर, जैसा हम उन्हें समझते थे», «उनकी इच्छा», «वे शासन नहीं करते» (that last one is the leaders). In a prayer, God is addressed as **आप**: «मुझे वह शांति दीजिए». Hindi has no capitals, so there's no capital-G problem.
-- **Third person, honorific for people:** Derick, Bill W., Dr. Bob take the plural: «डेरिक ने बनाया है… जो 3 साल से ज़्यादा समय से संयम में हैं» [aapune does this for Harry M.: «हैरी एम. भारत के पहले व्यक्ति थे जिन्होंने…»].
+- **Third person, honorific for people:** Derick, Bill W., Dr. Bob take the plural: «डेरिक कहते हैं…» [aapune does this for Harry M.: «हैरी एम. भारत के पहले व्यक्ति थे जिन्होंने…»].
 - **Gender:** prefer forms that don't need it («आप पढ़ सकते हैं» is unavoidable; fine). Where a form must take a gender, use the **masculine generic**, as A.A. Pune does («आप अकेले नहीं हैं»). No slashes («करता/करती») in prose. The prayers are in the first person masculine («मैं प्रार्थना करता हूँ»), as most Hindi prayer cards are; keep it.
 - The registers to avoid: «तुम», «तू», «श्रीमान/श्रीमती» for the reader.
 

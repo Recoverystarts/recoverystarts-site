@@ -5,9 +5,10 @@
  *
  * For every HTML page, in every language:
  *   1. TAG below, once, in <head>, on the line after <meta charset>. It is Google's own tag
- *      (support.google.com/adsense/answer/9274516) with two attributes added: data-overlays="bottom" is Google's
- *      parameter for anchor ads at the bottom of the screen only (support.google.com/adsense/answer/7478225), and
- *      data-cfasync="false" keeps Cloudflare's Rocket Loader off it. The meeting maps print the same bytes
+ *      (support.google.com/adsense/answer/9274516) with one attribute added: data-overlays="bottom" is Google's
+ *      parameter for anchor ads at the bottom of the screen only (support.google.com/adsense/answer/7478225). Nothing
+ *      else goes on it: Google's script writes a console warning for an attribute it doesn't know (it did for
+ *      Cloudflare's data-cfasync; Rocket Loader is off on this zone). The meeting maps print the same bytes
  *      (meeting-finder server/adsense.mjs).
  *   2. ROOM below, on the same line: room at the foot of the page for the anchor bar, there from the first paint so
  *      nothing moves when the bar arrives. An anchor ad lies over the page (Google: "Overlay ads are placed over a
@@ -31,7 +32,7 @@ const fs = require("fs");
 const path = require("path");
 
 const CLIENT = "ca-pub-9748639819382646";
-const TAG = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENT}" data-overlays="bottom" data-cfasync="false" crossorigin="anonymous"></script>`;
+const TAG = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENT}" data-overlays="bottom" crossorigin="anonymous"></script>`;
 const ROOM = `<style data-ad-room>body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}</style>`;
 const STAMP = TAG + ROOM;
 // any copy of the loader and its room, altered or not, with the line it sits on

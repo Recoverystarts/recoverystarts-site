@@ -153,6 +153,48 @@
    "privacy/index.html"
   ]
  },
+ "9c6c9dff180e": {
+  "t": "Deleting your data (website and Meeting Finder app)",
+  "kind": "html",
+  "pages": [
+   "privacy/index.html"
+  ]
+ },
+ "55fce31dea6f": {
+  "t": "Email <0>derick@autogrow.org</0> with the subject &ldquo;Delete my data&rdquo; and, if you used a form, the email address you used.",
+  "kind": "html",
+  "pages": [
+   "privacy/index.html"
+  ]
+ },
+ "447bbbe080c5": {
+  "t": "Within 30 days we delete the feedback and add-a-meeting emails you sent us.",
+  "kind": "html",
+  "pages": [
+   "privacy/index.html"
+  ]
+ },
+ "ef7e23322141": {
+  "t": "We don&rsquo;t keep accounts, locations or anything else about you.",
+  "kind": "html",
+  "pages": [
+   "privacy/index.html"
+  ]
+ },
+ "53805227f1fc": {
+  "t": "Visit counts in Google Analytics are anonymous and expire on Google&rsquo;s schedule.",
+  "kind": "html",
+  "pages": [
+   "privacy/index.html"
+  ]
+ },
+ "75cda2c122c8": {
+  "t": "You can clear ad and analytics cookies in your browser at any time.",
+  "kind": "html",
+  "pages": [
+   "privacy/index.html"
+  ]
+ },
  "8aa57de6dce6": {
   "t": "Changes",
   "kind": "html",
@@ -167,8 +209,8 @@
    "privacy/index.html"
   ]
  },
- "2022214be50a": {
-  "t": "Last updated: December 16, 2026.",
+ "337d294bdd82": {
+  "t": "Last updated: December 17, 2026.",
   "kind": "html",
   "pages": [
    "privacy/index.html"

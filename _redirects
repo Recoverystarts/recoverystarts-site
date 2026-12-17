@@ -36,38 +36,38 @@
 /maps/online/ /#online 301
 /maps/online /#online 301
 
-# The /download/ page was Recovery Einstein's; it is off the site (Derick, 2026-12-17). Old links land on the maps
+# /download/ goes to /app/, the Meeting Finder app's page (Derick, 2026-12-17; it was Recovery Einstein's page before)
 # chooser (/maps/, which is the homepage), in their own language.
-/download/ / 301
-/download / 301
-/es/download/ /es/ 301
-/es/download /es/ 301
-/pt/download/ /pt/ 301
-/pt/download /pt/ 301
-/fr/download/ /fr/ 301
-/fr/download /fr/ 301
-/fa/download/ /fa/ 301
-/fa/download /fa/ 301
-/pl/download/ /pl/ 301
-/pl/download /pl/ 301
-/de/download/ /de/ 301
-/de/download /de/ 301
-/sv/download/ /sv/ 301
-/sv/download /sv/ 301
-/nl/download/ /nl/ 301
-/nl/download /nl/ 301
-/hi/download/ /hi/ 301
-/hi/download /hi/ 301
-/ja/download/ /ja/ 301
-/ja/download /ja/ 301
-/ru/download/ /ru/ 301
-/ru/download /ru/ 301
-/ar/download/ /ar/ 301
-/ar/download /ar/ 301
-/tr/download/ /tr/ 301
-/tr/download /tr/ 301
-/he/download/ /he/ 301
-/he/download /he/ 301
+/download/ /app/ 301
+/download /app/ 301
+/es/download/ /es/app/ 301
+/es/download /es/app/ 301
+/pt/download/ /pt/app/ 301
+/pt/download /pt/app/ 301
+/fr/download/ /fr/app/ 301
+/fr/download /fr/app/ 301
+/fa/download/ /fa/app/ 301
+/fa/download /fa/app/ 301
+/pl/download/ /pl/app/ 301
+/pl/download /pl/app/ 301
+/de/download/ /de/app/ 301
+/de/download /de/app/ 301
+/sv/download/ /sv/app/ 301
+/sv/download /sv/app/ 301
+/nl/download/ /nl/app/ 301
+/nl/download /nl/app/ 301
+/hi/download/ /hi/app/ 301
+/hi/download /hi/app/ 301
+/ja/download/ /ja/app/ 301
+/ja/download /ja/app/ 301
+/ru/download/ /ru/app/ 301
+/ru/download /ru/app/ 301
+/ar/download/ /ar/app/ 301
+/ar/download /ar/app/ 301
+/tr/download/ /tr/app/ 301
+/tr/download /tr/app/ 301
+/he/download/ /he/app/ 301
+/he/download /he/app/ 301
 
 # …and in every language: /<lang>/maps/ → /<lang>/, /<lang>/maps/online/ → /<lang>/#online
 /es/maps/ /es/ 301

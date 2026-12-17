@@ -91,6 +91,7 @@ in their language with the page in their language.
 - About: https://recoverystarts.com/es/about/
 - Update a meeting: https://recoverystarts.com/es/add-meeting/
 - Privacy: https://recoverystarts.com/es/privacy/
+- The Meeting Finder app: https://recoverystarts.com/es/app/
 - Sitemap: https://recoverystarts.com/sitemap-es.xml
 
 ### Português (pt-BR)
@@ -98,6 +99,7 @@ in their language with the page in their language.
 - About: https://recoverystarts.com/pt/about/
 - Update a meeting: https://recoverystarts.com/pt/add-meeting/
 - Privacy: https://recoverystarts.com/pt/privacy/
+- The Meeting Finder app: https://recoverystarts.com/pt/app/
 - Sitemap: https://recoverystarts.com/sitemap-pt.xml
 
 ### Français (fr)
@@ -105,6 +107,7 @@ in their language with the page in their language.
 - About: https://recoverystarts.com/fr/about/
 - Update a meeting: https://recoverystarts.com/fr/add-meeting/
 - Privacy: https://recoverystarts.com/fr/privacy/
+- The Meeting Finder app: https://recoverystarts.com/fr/app/
 - Sitemap: https://recoverystarts.com/sitemap-fr.xml
 
 ### فارسی — Persian (fa)
@@ -112,6 +115,7 @@ in their language with the page in their language.
 - About: https://recoverystarts.com/fa/about/
 - Update a meeting: https://recoverystarts.com/fa/add-meeting/
 - Privacy: https://recoverystarts.com/fa/privacy/
+- The Meeting Finder app: https://recoverystarts.com/fa/app/
 - Sitemap: https://recoverystarts.com/sitemap-fa.xml
 
 ### Polski — Polish (pl)
@@ -119,6 +123,7 @@ in their language with the page in their language.
 - About: https://recoverystarts.com/pl/about/
 - Update a meeting: https://recoverystarts.com/pl/add-meeting/
 - Privacy: https://recoverystarts.com/pl/privacy/
+- The Meeting Finder app: https://recoverystarts.com/pl/app/
 - Sitemap: https://recoverystarts.com/sitemap-pl.xml
 
 ### Deutsch — German (de)
@@ -126,6 +131,7 @@ in their language with the page in their language.
 - About: https://recoverystarts.com/de/about/
 - Update a meeting: https://recoverystarts.com/de/add-meeting/
 - Privacy: https://recoverystarts.com/de/privacy/
+- The Meeting Finder app: https://recoverystarts.com/de/app/
 - Sitemap: https://recoverystarts.com/sitemap-de.xml
 
 ### Svenska — Swedish (sv)
@@ -133,6 +139,7 @@ in their language with the page in their language.
 - About: https://recoverystarts.com/sv/about/
 - Update a meeting: https://recoverystarts.com/sv/add-meeting/
 - Privacy: https://recoverystarts.com/sv/privacy/
+- The Meeting Finder app: https://recoverystarts.com/sv/app/
 - Sitemap: https://recoverystarts.com/sitemap-sv.xml
 
 ### Nederlands — Dutch (nl)
@@ -140,6 +147,7 @@ in their language with the page in their language.
 - About: https://recoverystarts.com/nl/about/
 - Update a meeting: https://recoverystarts.com/nl/add-meeting/
 - Privacy: https://recoverystarts.com/nl/privacy/
+- The Meeting Finder app: https://recoverystarts.com/nl/app/
 - Sitemap: https://recoverystarts.com/sitemap-nl.xml
 
 ### हिन्दी — Hindi (hi)
@@ -147,6 +155,7 @@ in their language with the page in their language.
 - About: https://recoverystarts.com/hi/about/
 - Update a meeting: https://recoverystarts.com/hi/add-meeting/
 - Privacy: https://recoverystarts.com/hi/privacy/
+- The Meeting Finder app: https://recoverystarts.com/hi/app/
 - Sitemap: https://recoverystarts.com/sitemap-hi.xml
 
 ### 日本語 — Japanese (ja)
@@ -154,6 +163,7 @@ in their language with the page in their language.
 - About: https://recoverystarts.com/ja/about/
 - Update a meeting: https://recoverystarts.com/ja/add-meeting/
 - Privacy: https://recoverystarts.com/ja/privacy/
+- The Meeting Finder app: https://recoverystarts.com/ja/app/
 - Sitemap: https://recoverystarts.com/sitemap-ja.xml
 
 ### Русский — Russian (ru)
@@ -161,6 +171,7 @@ in their language with the page in their language.
 - About: https://recoverystarts.com/ru/about/
 - Update a meeting: https://recoverystarts.com/ru/add-meeting/
 - Privacy: https://recoverystarts.com/ru/privacy/
+- The Meeting Finder app: https://recoverystarts.com/ru/app/
 - Sitemap: https://recoverystarts.com/sitemap-ru.xml
 
 ### العربية — Arabic (ar)
@@ -168,6 +179,7 @@ in their language with the page in their language.
 - About: https://recoverystarts.com/ar/about/
 - Update a meeting: https://recoverystarts.com/ar/add-meeting/
 - Privacy: https://recoverystarts.com/ar/privacy/
+- The Meeting Finder app: https://recoverystarts.com/ar/app/
 - Sitemap: https://recoverystarts.com/sitemap-ar.xml
 
 ### Türkçe — Turkish (tr)
@@ -175,6 +187,7 @@ in their language with the page in their language.
 - About: https://recoverystarts.com/tr/about/
 - Update a meeting: https://recoverystarts.com/tr/add-meeting/
 - Privacy: https://recoverystarts.com/tr/privacy/
+- The Meeting Finder app: https://recoverystarts.com/tr/app/
 - Sitemap: https://recoverystarts.com/sitemap-tr.xml
 
 ### עברית — Hebrew (he)
@@ -182,5 +195,6 @@ in their language with the page in their language.
 - About: https://recoverystarts.com/he/about/
 - Update a meeting: https://recoverystarts.com/he/add-meeting/
 - Privacy: https://recoverystarts.com/he/privacy/
+- The Meeting Finder app: https://recoverystarts.com/he/app/
 - Sitemap: https://recoverystarts.com/sitemap-he.xml
 

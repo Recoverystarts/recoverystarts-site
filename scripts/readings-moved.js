@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * readings-moved.js — the reading pages left recoverystarts.com; it is the meeting finder only.
- * _redirects sends every old reading address to https://12stepreflections.com with a 301, and no page here links there.
+ * _redirects sends every old reading address to the maps chooser (/, /<lang>/) with a 301 (maps only, 2026-12-17), and
+ * no page here links to a reading page or to 12stepreflections.com.
  *
  * ROOTS: the reading folders, in English at /<root>/ and in every language at /<lang>/<root>/.
  *

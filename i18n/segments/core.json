@@ -45,12 +45,13 @@
    "privacy/index.html"
   ]
  },
- "fce180364958": {
-  "t": "The Program",
+ "b23a193872fc": {
+  "t": "Meetings",
   "kind": "html",
   "pages": [
    "404.html",
    "about/index.html",
+   "index.html",
    "privacy/index.html"
   ]
  },
@@ -559,13 +560,6 @@
  },
  "bbfa773e5a63": {
   "t": "Close",
-  "kind": "attr",
-  "pages": [
-   "index.html"
-  ]
- },
- "b23a193872fc": {
-  "t": "Meetings",
   "kind": "attr",
   "pages": [
    "index.html"

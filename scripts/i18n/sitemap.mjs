@@ -68,7 +68,7 @@ export function writeSitemaps({ quiet = false } = {}) {
 // llms.txt (the AI crawlers' front door) gets a section naming each language's own doors — only pages that exist on
 // disk — so an assistant answering in French can send a reader to the French page. Rewritten between its heading and
 // the next "## " on every build; a new language appears here by itself.
-const DOORS = [["", "Home"], ["about/", "About"], ["add-meeting/", "Update a meeting"], ["privacy/", "Privacy"]];
+const DOORS = [["", "Home"], ["about/", "About"], ["add-meeting/", "Update a meeting"], ["privacy/", "Privacy"], ["app/", "The Meeting Finder app"]];
 const OURS = {};
 function writeLlms(langs) {
   const f = path.join(ROOT, "llms.txt");

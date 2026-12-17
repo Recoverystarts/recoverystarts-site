@@ -51,6 +51,10 @@ function site() {
   const HEADER_SRC = path.join(I18N_SRC, "..", "header");
   fs.mkdirSync(path.join(root, "scripts", "header"), { recursive: true });
   for (const f of fs.readdirSync(HEADER_SRC)) fs.copyFileSync(path.join(HEADER_SRC, f), path.join(root, "scripts", "header", f));
+  // and the shell it fills in (rs-shell/)
+  const SHELL_SRC = path.join(I18N_SRC, "..", "..", "rs-shell");
+  fs.mkdirSync(path.join(root, "rs-shell"), { recursive: true });
+  for (const f of fs.readdirSync(SHELL_SRC)) fs.copyFileSync(path.join(SHELL_SRC, f), path.join(root, "rs-shell", f));
   write(root, "one/index.html", page("Page one", "The first sentence."));
   write(root, "two/index.html", page("Page two", "The second sentence."));
   write(root, "sitemap-en.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>https://recoverystarts.com/one/</loc>\n  </url>\n  <url>\n    <loc>https://recoverystarts.com/two/</loc>\n  </url>\n</urlset>\n`);

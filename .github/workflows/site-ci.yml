@@ -47,6 +47,8 @@ jobs:
         run: |
           npm ci --prefix scripts/i18n --no-audit --no-fund
           node --test tests/i18n-build-keeps-pages.test.mjs
+      - name: Every page wears the one header (rs-shell; scripts/header/stamp.mjs --check)
+        run: node scripts/header/stamp.mjs --check
       - name: File count, pages per language, internal links, translated → English
         env:
           BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}

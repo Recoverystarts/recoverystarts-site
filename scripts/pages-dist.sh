@@ -10,4 +10,6 @@ tar --exclude=./dist --exclude=./.git --exclude=./.github --exclude=./node_modul
     -cf - . | tar -xf - -C dist
 # The reading pages are at 12stepreflections.com: none ship here, and links to them go there.
 node scripts/readings-moved.js dist
+# The one header (rs-shell/), as data for the map and online pages' servers (meeting-finder reads it)
+node rs-shell/build.cjs dist/rs-shell/shell.json
 echo "pages-dist: $(find dist -type f | wc -l) files in dist/"

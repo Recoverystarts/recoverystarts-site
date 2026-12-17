@@ -2,7 +2,10 @@
 // its own name and marked with its own lang. A click stores the choice in rs_hl (localStorage, cookie fallback), the
 // key the meeting finder's hl.js also reads.
 import { LANGS, tagOf } from "./lib.mjs";
-const SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg>`;
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const SHELL = require("../../rs-shell/shell.cjs");
+const R = require("../../rs-shell/render.cjs");
 // The 🌐's look is the header's (scripts/header: the meeting finder's sitenav.mjs CSS), so it carries no style of its
 // own any more; an old page's block is taken off when it is stamped.
 export const GLOBE_CSS = "";
@@ -11,9 +14,9 @@ export function globeHtml(here, avail) {
   const own = (c) => `lang="${tagOf(c)}"${LANGS[c].dir === "rtl" ? ' dir="rtl"' : ""}`;
   // always in LANGS order (English, Español, Português…), whichever language was built last
   const order = Object.keys(LANGS);
-  const items = Object.entries(avail).filter(([c]) => c !== here).sort(([a], [b]) => order.indexOf(a) - order.indexOf(b)).map(([c, u]) => `<a class="hl" href="${u}" data-hl="${c}" hreflang="${tagOf(c)}" ${own(c)}>${LANGS[c].name}</a>`).join("");
-  // the header's 🌐, as the map pages have it (sitenav.mjs globe): the language's name beside the globe, the list under it
-  return `<details class="rsn-drop rsn-globe"><summary aria-label="Language · Idioma · Langue · Sprache · زبان · Język">${SVG}<span class="rsn-cur" ${own(here)}>${LANGS[here].name}</span></summary><div class="rsn-panel rsn-langs"><span class="rsn-here" ${own(here)}>✓ ${LANGS[here].name}</span>${items}</div>${GO_JS}</details>`;
+  const links = Object.entries(avail).filter(([c]) => c !== here).sort(([a], [b]) => order.indexOf(a) - order.indexOf(b)).map(([c, u]) => R.lang(SHELL, { href: u, code: c, tag: tagOf(c), own: own(c), name: LANGS[c].name })).join("");
+  // the header's 🌐 (rs-shell: the same one the map pages have)
+  return R.globe(SHELL, { own: own(here), name: LANGS[here].name, links, extra: GO_JS });
 }
 // One remembered choice across recoverystarts.com, /meetings and /online: a reader with rs_hl set ("pt" here, "pt-BR"
 // from the meeting finder, matched on the part before the dash) who lands on a page in another language goes to this

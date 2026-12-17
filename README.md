@@ -23,9 +23,11 @@ readings) are at https://12stepreflections.com, repo `Recoverystarts/12steprefle
 ├── about/  add-meeting/  privacy/   # one folder per page, served at /<folder>/
 ├── <lang>/                 # translated pages (built by scripts/i18n/)
 ├── style.css  app.js       # shared styles and site script
+├── rs-shell/               # THE header, 🌐 and "Download the app" spot of every page on recoverystarts.com
+│                           #   (website and maps; served as /rs-shell/shell.json for the map servers)
 ├── functions/              # Pages Functions (/api/*, /bigbook/*)
 ├── scripts/                # page generators, checks, CI
-│   └── header/             # the one header (meeting-finder's sitenav.mjs bar) and the "Download the app" spot
+│   └── header/             # stamps rs-shell on this site's pages
 ├── i18n/                   # translation sources
 ├── data/                   # reading sources the generators read (not served)
 ├── robots.txt  sitemap*.xml

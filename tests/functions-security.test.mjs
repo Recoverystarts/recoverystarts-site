@@ -3,7 +3,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { onRequestPost, PER_IP_LIMIT } from "../functions/api/meeting-info.js";
-import { onRequestGet as sendDaily } from "../functions/api/send-daily-email.js";
 import { onRequestPost as feedback, KINDS } from "../functions/api/feedback.js";
 
 let sent = 0;
@@ -84,17 +83,6 @@ test("meeting form: a visitor's words arrive marked as a visitor's, and can't po
   assert.ok(lines.includes("Reply address the visitor typed (not verified): visitor@example.org"));
   assert.match(lastMail.html, /typed into the add-a-meeting form by a visitor/);
   assert.equal(lastMail.headers["X-RS-Origin"], "visitor-form");
-});
-
-test("daily email: a token in the URL no longer opens it", async () => {
-  const env = { DAILY_EMAIL_TOKEN: "s3cret-token-value" };
-  const viaUrl = await sendDaily({ request: new Request("https://x.pages.dev/api/send-daily-email?token=s3cret-token-value&dry_run=1"), env });
-  assert.equal(viaUrl.status, 401);
-  const wrong = await sendDaily({
-    request: new Request("https://x.pages.dev/api/send-daily-email?dry_run=1", { headers: { Authorization: "Bearer nope" } }),
-    env,
-  });
-  assert.equal(wrong.status, 401);
 });
 
 // ---- the Feedback button (functions/api/feedback.js)

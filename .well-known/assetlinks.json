@@ -7,7 +7,8 @@
       "namespace": "android_app",
       "package_name": "org.autogrow.meetingfinder",
       "sha256_cert_fingerprints": [
-        "80:CE:37:43:73:43:B3:A8:D1:CC:11:34:FA:A4:B3:DD:ED:10:EE:CC:35:21:1D:7B:D1:B1:D2:D0:BA:E6:A7:0E"
+        "80:CE:37:43:73:43:B3:A8:D1:CC:11:34:FA:A4:B3:DD:ED:10:EE:CC:35:21:1D:7B:D1:B1:D2:D0:BA:E6:A7:0E",
+        "3C:F2:61:CC:7E:67:B6:1D:6D:69:6B:82:2C:BF:80:8F:F6:00:C3:C9:69:B3:58:24:0B:E1:C7:D6:A1:54:0F:ED"
       ]
     }
   }

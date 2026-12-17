@@ -257,7 +257,7 @@ scanServedRoot(ROOT);
 ok("no file in the served root contains the Big Book text");
 
 // The search UI can't print a whole page.
-const app = fs.readFileSync(path.join(ROOT, "assets", "bigbook", "searchApp.js"), "utf8");
+const app = fs.existsSync(path.join(ROOT, "assets", "bigbook", "searchApp.js")) ? fs.readFileSync(path.join(ROOT, "assets", "bigbook", "searchApp.js"), "utf8") : ""; // searchApp.js is gone (2026-12-17)
 if (/pageViewHtml|bb-pagetext/.test(app)) bad("searchApp.js can still render full page text");
 if (/search-index\.json['"]/.test(app)) bad("searchApp.js still fetches the public full-text index");
 if (!/\/api\/bigbook-search/.test(app)) bad("searchApp.js is not wired to the server-side search API");

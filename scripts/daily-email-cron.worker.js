@@ -1,3 +1,5 @@
+// RETIRED 2026-12-17 (Derick): the daily email and its RSS feed are stopped. The Worker's cron schedule was removed
+// (it was `0 13 * * *`) and /api/send-daily-email and /api/daily-rss are gone from the site; the Buttondown list is kept.
 // Source of the Cloudflare Worker `daily-email-cron` (cron `0 13 * * *` UTC). Not served by Pages (scripts/ is left
 // out of dist/). Its secret DAILY_EMAIL_TOKEN is on the Worker; the value is in the ops-vault as `daily-email-token`.
 // It names itself in a User-Agent (the zone's WAF blocks empty ones), sends the token in a header, and logs the HTTP status.

@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script id="rs-app-go">/* /app/ is the link to share: a visitor goes straight to the Play listing. Inside the app (or an installed copy) the map
+opens instead, so the app never opens its own Play page; iPhone and iPad (no Google Play) and link-preview crawlers stay on this page. */
+(function(){try{var d=document.documentElement,u=navigator.userAgent||"",M="/meetings/find/";
+if(/^android-app:/.test(document.referrer))sessionStorage.setItem("rs_app","1");
+if(sessionStorage.getItem("rs_app")||matchMedia("(display-mode: standalone)").matches||navigator.standalone===true){location.replace(M);return}
+if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return;
+if(/bot|crawl|spider|facebookexternalhit|Facebot|Twitterbot|Slackbot|LinkedInBot|WhatsApp|TelegramBot|Discordbot|Pinterest|embedly|preview/i.test(u))return;
+d.className+=" rs-going";location.replace("https://play.google.com/store/apps/details?id=org.autogrow.meetingfinder")}catch(e){}})();</script>
   <!-- brand:icons -->
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512">
@@ -16,20 +24,34 @@
   <meta property="og:title" content="Meeting Finder: AA, NA &amp; More">
   <meta property="og:description" content="A free map of meetings near you, in person and online.">
   <meta property="og:url" content="https://recoverystarts.com/app/">
-  <meta property="og:image" content="https://recoverystarts.com/assets/og/og-app.jpg">
-  <meta property="og:image:width" content="1024">
-  <meta property="og:image:height" content="500">
-  <meta property="og:image:alt" content="Meeting Finder: AA, NA, Al-Anon &amp; more. One free map. In person and online.">
+  <meta property="og:image" content="https://recoverystarts.com/assets/app/og-app-1200x630.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Meeting Finder, free on Google Play: AA, NA, Al-Anon &amp; more. One free map. In person and online.">
   <meta property="og:locale" content="en_CA">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Recovery Starts">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Meeting Finder: AA, NA &amp; More">
   <meta name="twitter:description" content="A free map of meetings near you, in person and online.">
-  <meta name="twitter:image" content="https://recoverystarts.com/assets/og/og-app.jpg">
+  <meta name="twitter:image" content="https://recoverystarts.com/assets/app/og-app-1200x630.jpg">
   <meta name="twitter:site" content="@addict2influence">
   <link rel="canonical" href="https://recoverystarts.com/app/">
   <link rel="stylesheet" href="/style.css?v=316f600a1e">
+<style id="rsapp-css">
+.rsapp{max-width:30rem;margin:0 auto;padding:1.5rem 0 3rem;text-align:center}
+.rsapp-icon{display:block;width:96px;height:96px;margin:0 auto 1rem;border-radius:22px;box-shadow:0 10px 30px rgba(91,141,239,.35)}
+.rsapp h1{margin:0 0 .5rem}
+.rsapp-line{margin:0 0 1rem;font-size:1.1rem}
+.rsapp-going{display:none;margin:0 0 1rem;font-weight:600;color:#2DD4BF}
+html.rs-going .rsapp-going{display:block}
+.rsapp-badge .rsdl-badges{display:flex;justify-content:center}
+.rsapp-badge .rsdl-badges img{display:block;height:64px;width:auto}
+.rsapp-badge .rsdl-tm{margin:.5rem 0 0;font-size:12px;color:#9AA5C0}
+.rsapp-map{display:inline-block;margin:1.25rem 0 1.75rem;padding:.75rem 1.5rem;border-radius:999px;font-weight:600;background:rgba(167,139,250,.14);border:1px solid rgba(167,139,250,.6);color:#C4B5FD;text-decoration:none}
+.rsapp-map:hover{filter:brightness(1.18)}
+.rsapp-shot{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;border-radius:24px;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 56px rgba(0,0,0,.5)}
+</style>
   <link rel="alternate" hreflang="en" href="https://recoverystarts.com/app/" data-i18n>
   <link rel="alternate" hreflang="es" href="https://recoverystarts.com/es/app/" data-i18n>
   <link rel="alternate" hreflang="pt-BR" href="https://recoverystarts.com/pt/app/" data-i18n>
@@ -140,18 +162,19 @@ body>.rsn-offer{position:fixed;top:var(--nav-height);left:0;right:0;z-index:999}
 
   <main id="main">
     <div class="container">
-      <div class="page-header">
+      <section class="rsapp">
+        <img class="rsapp-icon" src="/assets/app/icon-192.png" width="192" height="192" alt="">
         <h1 class="notranslate" translate="no">Meeting Finder: AA, NA &amp; More</h1>
-        <p>A free map of meetings near you, in person and online.</p>
-      </div>
+        <p class="rsapp-line">A free map of meetings near you, in person and online.</p>
+        <p class="rsapp-going" role="status">Opening Google Play…</p>
+        <div class="rsapp-badge notranslate" translate="no"><!--rs-app-badge--><div class="rsdl-badges"><a class="rsdl-play" href="https://play.google.com/store/apps/details?id=org.autogrow.meetingfinder" rel="noopener"><img src="https://recoverystarts.com/assets/badges/google-play/en.png" width="646" height="250" alt="Get it on Google Play" loading="lazy"></a></div>
+<p class="rsdl-tm" lang="en">Google Play and the Google Play logo are trademarks of Google LLC.</p><!--/rs-app-badge--></div>
+        <a class="rsapp-map" href="/meetings/find/">Open the map</a>
+        <img class="rsapp-shot" src="/assets/app/now.jpg" width="600" height="1145" loading="lazy" alt="The map on a phone: meetings near you, the next one starting now.">
+      </section>
     </div>
   </main>
 
-<section class="rsdl notranslate" translate="no" id="get-the-app" aria-label="Download the app">
-<h2 class="rsdl-h">Download the app</h2>
-<div class="rsdl-badges"><a class="rsdl-play" href="https://play.google.com/store/apps/details?id=org.autogrow.meetingfinder" rel="noopener"><img src="https://recoverystarts.com/assets/badges/google-play/en.png" width="646" height="250" alt="Get it on Google Play" loading="lazy"></a></div>
-<p class="rsdl-tm" lang="en">Google Play and the Google Play logo are trademarks of Google LLC.</p>
-</section>
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">

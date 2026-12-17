@@ -46,8 +46,21 @@ const RX = /<header class="rsn rsn-site[\s\S]*?<\/header>\r?\n(?:<script>\(funct
 const CSS_RX = /<style id="rsn-css">[\s\S]*?<\/style>\r?\n?/;
 const SPOT_RX = /<section class="rsdl[\s\S]*?<\/section>\r?\n/;
 
+// the /app/ page marks where its own badge goes: the spot's badge and trademark line, in the page's language. That page
+// gets no spot below it, and its map link and in-app redirect go to the map in its language (the header's map link).
+const BADGE_RX = /<!--rs-app-badge-->[\s\S]*?<!--\/rs-app-badge-->/;
+function stampAppPage(html, lang) {
+  const spot = spotHtml(lang);
+  const badge = (spot.match(/<div class="rsdl-badges">[\s\S]*?<\/div>\r?\n?<p class="rsdl-tm"[\s\S]*?<\/p>/) || [""])[0];
+  const map = (headerHtml(lang, "").match(/class="rsn-pill rsn-map[^"]*" href="([^"]*)"/) || [, "/meetings/find/"])[1];
+  return html
+    .replace(BADGE_RX, () => `<!--rs-app-badge-->${badge}<!--/rs-app-badge-->`)
+    .replace(/(<a class="rsapp-map" href=")[^"]*"/, (m, a) => `${a}${map}"`)
+    .replace(/(<script id="rs-app-go">[\s\S]*?M=")[^"]*"/, (m, a) => `${a}${map}"`);
+}
 function stampSpot(html, lang) {
   html = html.replace(SPOT_RX, "");
+  if (BADGE_RX.test(html)) return stampAppPage(html, lang);
   const spot = spotHtml(lang);
   return spot ? html.replace(/[ \t]*<footer\b/, (m) => `${spot}${m}`) : html;
 }

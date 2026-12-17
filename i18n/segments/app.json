@@ -13,8 +13,29 @@
    "app/index.html"
   ]
  },
- "7821e31926af": {
-  "t": "Meeting Finder: AA, NA, Al-Anon &amp; more. One free map. In person and online.",
+ "577bdde5a833": {
+  "t": "Meeting Finder, free on Google Play: AA, NA, Al-Anon &amp; more. One free map. In person and online.",
+  "kind": "attr",
+  "pages": [
+   "app/index.html"
+  ]
+ },
+ "0fc3e2e7f04d": {
+  "t": "Opening Google Play…",
+  "kind": "html",
+  "pages": [
+   "app/index.html"
+  ]
+ },
+ "6bc682cbf6d8": {
+  "t": "Open the map",
+  "kind": "html",
+  "pages": [
+   "app/index.html"
+  ]
+ },
+ "e2f5a84bf06b": {
+  "t": "The map on a phone: meetings near you, the next one starting now.",
   "kind": "attr",
   "pages": [
    "app/index.html"

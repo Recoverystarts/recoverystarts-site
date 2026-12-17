@@ -44,26 +44,4 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://recoverystarts.com/he/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://recoverystarts.com/about/"/>
   </url>
-  <url>
-    <loc>https://recoverystarts.com/de/download/</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recoverystarts.com/download/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recoverystarts.com/es/download/"/>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://recoverystarts.com/pt/download/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://recoverystarts.com/fr/download/"/>
-    <xhtml:link rel="alternate" hreflang="fa" href="https://recoverystarts.com/fa/download/"/>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://recoverystarts.com/pl/download/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://recoverystarts.com/de/download/"/>
-    <xhtml:link rel="alternate" hreflang="sv" href="https://recoverystarts.com/sv/download/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://recoverystarts.com/nl/download/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://recoverystarts.com/hi/download/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://recoverystarts.com/ja/download/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://recoverystarts.com/ru/download/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://recoverystarts.com/ar/download/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://recoverystarts.com/tr/download/"/>
-    <xhtml:link rel="alternate" hreflang="he" href="https://recoverystarts.com/he/download/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recoverystarts.com/download/"/>
-  </url>
 </urlset>

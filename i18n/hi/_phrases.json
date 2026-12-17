@@ -1,14 +1,8 @@
 {
- "_note": "Words written by the site's own scripts in the browser (play-badge.js and the top bar’s Big Book app button), swapped by /rs-t.js on /hi/ pages. Our English → Hindi. Steps, chapter titles and Tradition 3's clause from i18n/hi/GLOSSARY.md, all [ours]: no A.A. Hindi of them is online.",
+ "_note": "Words written by the site's own scripts in the browser, swapped by /rs-t.js on /hi/ pages. Our English → Hindi. Steps, chapter titles and Tradition 3's clause from i18n/hi/GLOSSARY.md, all [ours]: no A.A. Hindi of them is online.",
  "p": {
   "Close": "बंद करें",
-  "Big Book app": "बिग बुक ऐप",
-  "Open web app": "वेब ऐप खोलें",
-  "Free · also on Google Play": "निःशुल्क · Google Play पर भी",
-  "Install": "इंस्टॉल करें",
-  "In-app purchases · Free": "ऐप में ख़रीदारी · निःशुल्क",
-  "Get AA Big Book Search + AI Guide on Google Play": "Google Play पर AA Big Book Search + AI Guide पाएँ",
-  "Open AA Big Book Search + AI Guide, the free web app": "AA Big Book Search + AI Guide खोलें, निःशुल्क वेब ऐप"
+  "Install": "इंस्टॉल करें"
  },
  "r": [],
  "skip": ""

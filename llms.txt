@@ -80,7 +80,6 @@ asked something like "CA in Calgary tonight?":
 - Meetings, for AI assistants: https://recoverystarts.com/meetings/llms.txt (each other map has its own, listed
   under "The meeting maps" above)
 - Update a meeting: https://recoverystarts.com/add-meeting/
-- The Recovery Einstein app: https://recoverystarts.com/download/
 
 ## In other languages
 Every page below is a full translation (a page is published in a language only when all of it is translated). Each page
@@ -91,70 +90,60 @@ in their language with the page in their language.
 - Home: https://recoverystarts.com/es/
 - About: https://recoverystarts.com/es/about/
 - Update a meeting: https://recoverystarts.com/es/add-meeting/
-- The Recovery Einstein app: https://recoverystarts.com/es/download/
 - Sitemap: https://recoverystarts.com/sitemap-es.xml
 
 ### Português (pt-BR)
 - Home: https://recoverystarts.com/pt/
 - About: https://recoverystarts.com/pt/about/
 - Update a meeting: https://recoverystarts.com/pt/add-meeting/
-- The Recovery Einstein app: https://recoverystarts.com/pt/download/
 - Sitemap: https://recoverystarts.com/sitemap-pt.xml
 
 ### Français (fr)
 - Home: https://recoverystarts.com/fr/
 - About: https://recoverystarts.com/fr/about/
 - Update a meeting: https://recoverystarts.com/fr/add-meeting/
-- The Recovery Einstein app: https://recoverystarts.com/fr/download/
 - Sitemap: https://recoverystarts.com/sitemap-fr.xml
 
 ### فارسی — Persian (fa)
 - Home: https://recoverystarts.com/fa/
 - About: https://recoverystarts.com/fa/about/
 - Update a meeting: https://recoverystarts.com/fa/add-meeting/
-- The Recovery Einstein app: https://recoverystarts.com/fa/download/
 - Sitemap: https://recoverystarts.com/sitemap-fa.xml
 
 ### Polski — Polish (pl)
 - Home: https://recoverystarts.com/pl/
 - About: https://recoverystarts.com/pl/about/
 - Update a meeting: https://recoverystarts.com/pl/add-meeting/
-- The Recovery Einstein app: https://recoverystarts.com/pl/download/
 - Sitemap: https://recoverystarts.com/sitemap-pl.xml
 
 ### Deutsch — German (de)
 - Home: https://recoverystarts.com/de/
 - About: https://recoverystarts.com/de/about/
 - Update a meeting: https://recoverystarts.com/de/add-meeting/
-- The Recovery Einstein app: https://recoverystarts.com/de/download/
 - Sitemap: https://recoverystarts.com/sitemap-de.xml
 
 ### Svenska — Swedish (sv)
 - Home: https://recoverystarts.com/sv/
 - About: https://recoverystarts.com/sv/about/
 - Update a meeting: https://recoverystarts.com/sv/add-meeting/
-- The Recovery Einstein app: https://recoverystarts.com/sv/download/
 - Sitemap: https://recoverystarts.com/sitemap-sv.xml
 
 ### Nederlands — Dutch (nl)
 - Home: https://recoverystarts.com/nl/
 - About: https://recoverystarts.com/nl/about/
 - Update a meeting: https://recoverystarts.com/nl/add-meeting/
-- The Recovery Einstein app: https://recoverystarts.com/nl/download/
 - Sitemap: https://recoverystarts.com/sitemap-nl.xml
 
 ### हिन्दी — Hindi (hi)
 - Home: https://recoverystarts.com/hi/
 - About: https://recoverystarts.com/hi/about/
 - Update a meeting: https://recoverystarts.com/hi/add-meeting/
-- The Recovery Einstein app: https://recoverystarts.com/hi/download/
 - Sitemap: https://recoverystarts.com/sitemap-hi.xml
 
 ### 日本語 — Japanese (ja)
 - Home: https://recoverystarts.com/ja/
 - About: https://recoverystarts.com/ja/about/
 - Update a meeting: https://recoverystarts.com/ja/add-meeting/
-- The Recovery Einstein app: https://recoverystarts.com/ja/download/
 - Privacy: https://recoverystarts.com/ja/privacy/
 - Sitemap: https://recoverystarts.com/sitemap-ja.xml
 
@@ -162,7 +151,6 @@ in their language with the page in their language.
 - Home: https://recoverystarts.com/ru/
 - About: https://recoverystarts.com/ru/about/
 - Update a meeting: https://recoverystarts.com/ru/add-meeting/
-- The Recovery Einstein app: https://recoverystarts.com/ru/download/
 - Privacy: https://recoverystarts.com/ru/privacy/
 - Sitemap: https://recoverystarts.com/sitemap-ru.xml
 
@@ -170,7 +158,6 @@ in their language with the page in their language.
 - Home: https://recoverystarts.com/ar/
 - About: https://recoverystarts.com/ar/about/
 - Update a meeting: https://recoverystarts.com/ar/add-meeting/
-- The Recovery Einstein app: https://recoverystarts.com/ar/download/
 - Privacy: https://recoverystarts.com/ar/privacy/
 - Sitemap: https://recoverystarts.com/sitemap-ar.xml
 
@@ -178,7 +165,6 @@ in their language with the page in their language.
 - Home: https://recoverystarts.com/tr/
 - About: https://recoverystarts.com/tr/about/
 - Update a meeting: https://recoverystarts.com/tr/add-meeting/
-- The Recovery Einstein app: https://recoverystarts.com/tr/download/
 - Privacy: https://recoverystarts.com/tr/privacy/
 - Sitemap: https://recoverystarts.com/sitemap-tr.xml
 
@@ -186,13 +172,6 @@ in their language with the page in their language.
 - Home: https://recoverystarts.com/he/
 - About: https://recoverystarts.com/he/about/
 - Update a meeting: https://recoverystarts.com/he/add-meeting/
-- The Recovery Einstein app: https://recoverystarts.com/he/download/
 - Privacy: https://recoverystarts.com/he/privacy/
 - Sitemap: https://recoverystarts.com/sitemap-he.xml
 
-## Recovery Einstein (the app)
-A separate app by the same makers, listed here because the site links to it.
-- Web app: https://app.recoverystarts.com (any browser); Android on Google Play:
-  https://play.google.com/store/apps/details?id=org.autogrow.recoveryeinstein
-- Download and pricing: https://recoverystarts.com/download/
-- A study and reflection tool, not a medical device, therapist, or sponsor replacement.

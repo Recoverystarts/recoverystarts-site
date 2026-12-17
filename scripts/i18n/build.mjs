@@ -13,7 +13,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { ROOT, I18N, LANGS, tagOf, segmentsOf, idOf, translations, readJson, fromTemplate, localizeFace } from "./lib.mjs";
+import { ROOT, I18N, LANGS, tagOf, segmentsOf, idOf, translations, readJson, fromTemplate } from "./lib.mjs";
+import { createRequire } from "node:module";
+// the one header (scripts/header/header.js): `notranslate`, so each language's page gets it whole, in its own words
+const { stamp: stampHeader } = createRequire(import.meta.url)("../header/header.js");
 import { stampGlobe } from "./globe.mjs";
 import { writeSitemaps } from "./sitemap.mjs";
 import { rtlPage } from "./rtl.mjs";
@@ -175,8 +178,8 @@ for (const rel of Object.keys(pageIds)) {
   html = html.replace(/(<meta property="og:locale" content=")[^"]*"/i, `$1${OG[lang] ?? lang}"`);
   if (!/property="og:locale"/i.test(html)) html = html.replace(/(<meta property="og:type"[^>]*>)/i, `$1\n  <meta property="og:locale" content="${OG[lang] ?? lang}">`);
   html = html.replace(/(<meta property="og:url" content=")[^"]*"/i, `$1${url}"`);
-  // the Big Book app's face in the top bar, in this language's words (lib.mjs localizeFace)
-  html = localizeFace(html, ph?.p?.["Big Book app"]);
+  // the header, in this language's words and with its pages (scripts/header/header.js)
+  html = stampHeader(html, lang, rel);
   // words the site's own scripts write in the browser (play-badge.js, the search page): the phrasebook, /rs-t.js
   if (book) { const tag = `<script>window.RS_T=${book};</script><script src="/rs-t.js?v=1"></script>\n</body>`; html = html.replace(/<\/body>/i, () => tag); }
   // the 🌐: English, this language, and every other language this page is built in
@@ -201,7 +204,8 @@ for (const rel of Object.keys(pageIds)) {
   // older page stays live; or, with --only, a page outside what this run could write) keeps its link from the English page
   const stays = !globes.has(rel) && fs.existsSync(path.join(outDir, rel)) ? { [lang]: `/${lang}${urlOf(rel)}` } : {};
   const avail = globes.get(rel) ?? { en: urlOf(rel), ...stays, ...Object.fromEntries(Object.entries(other).filter(([, s]) => s.has(rel)).map(([l]) => [l, `/${l}${urlOf(rel)}`])) };
-  let out = stampGlobe(html, "en", avail);
+  // the one header first (already there on the site's English pages: no change), then its 🌐
+  let out = stampGlobe(stampHeader(html, "en", rel), "en", avail);
   out = out.replace(/^[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*" data-i18n>\r?\n/gm, "");
   if (Object.keys(avail).length > 1) {
     const alts = Object.entries(avail).sort(([a], [b]) => Object.keys(LANGS).indexOf(a) - Object.keys(LANGS).indexOf(b)).map(([l, u]) => `<link rel="alternate" hreflang="${tagOf(l)}" href="${SITE}${u}" data-i18n>`).concat(`<link rel="alternate" hreflang="x-default" href="${SITE}${urlOf(rel)}" data-i18n>`);

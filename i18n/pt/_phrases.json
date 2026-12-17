@@ -1,14 +1,8 @@
 {
- "_note": "Words written by the site's own scripts in the browser (play-badge.js and the top bar’s Big Book app button), swapped by /rs-t.js on /pt/ pages. Our English → Brazilian Portuguese (você). Same keys as i18n/es/_phrases.json.",
+ "_note": "Words written by the site's own scripts in the browser, swapped by /rs-t.js on /pt/ pages. Our English → Brazilian Portuguese (você). Same keys as i18n/es/_phrases.json.",
  "p": {
   "Close": "Fechar",
-  "Big Book app": "App do Livro Azul",
-  "Open web app": "Abrir o app web",
-  "Free · also on Google Play": "Gratuito · também no Google Play",
-  "Install": "Instalar",
-  "In-app purchases · Free": "Compras no app · Gratuito",
-  "Get AA Big Book Search + AI Guide on Google Play": "Baixe o AA Big Book Search + AI Guide no Google Play",
-  "Open AA Big Book Search + AI Guide, the free web app": "Abra o AA Big Book Search + AI Guide, o app web gratuito"
+  "Install": "Instalar"
  },
  "r": [],
  "skip": ""

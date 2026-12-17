@@ -1,14 +1,8 @@
 {
- "_note": "Words written by the site's own scripts in the browser (play-badge.js and the top bar’s Big Book app button), swapped by /rs-t.js on /tr/ pages. Our English → Turkish. The Steps are A.A.'s 2022 Turkish Big Book («Adsız Alkolikler», pp. 79–80; i18n/tr/GLOSSARY.md, by script); the chapter and appendix titles are its table of contents; the rest is ours (glossary). The Big Book search reads English only, so the no-results line asks for English words.",
+ "_note": "Words written by the site's own scripts in the browser, swapped by /rs-t.js on /tr/ pages. Our English → Turkish. The Steps are A.A.'s 2022 Turkish Big Book («Adsız Alkolikler», pp. 79–80; i18n/tr/GLOSSARY.md, by script); the chapter and appendix titles are its table of contents; the rest is ours (glossary). The Big Book search reads English only, so the no-results line asks for English words.",
  "p": {
   "Close": "Kapat",
-  "Big Book app": "Büyük Kitap uygulaması",
-  "Open web app": "Web uygulamasını aç",
-  "Free · also on Google Play": "Ücretsiz · Google Play’de de var",
-  "Install": "Yükle",
-  "In-app purchases · Free": "Uygulama içi satın alma · Ücretsiz",
-  "Get AA Big Book Search + AI Guide on Google Play": "AA Big Book Search + AI Guide’ı Google Play’den indirin",
-  "Open AA Big Book Search + AI Guide, the free web app": "Ücretsiz web uygulaması AA Big Book Search + AI Guide’ı açın"
+  "Install": "Yükle"
  },
  "r": [],
  "skip": ""

@@ -1,14 +1,8 @@
 {
- "_note": "Words written by the site's own scripts in the browser (play-badge.js and the top bar’s Big Book app button), swapped by /rs-t.js on /es/ pages. Our English → Spanish. Shared with meeting-finder server/i18n/es.mjs phrases.",
+ "_note": "Words written by the site's own scripts in the browser, swapped by /rs-t.js on /es/ pages. Our English → Spanish. Shared with meeting-finder server/i18n/es.mjs phrases.",
  "p": {
   "Close": "Cerrar",
-  "Big Book app": "App del Libro Grande",
-  "Open web app": "Abrir la app web",
-  "Free · also on Google Play": "Gratis · también en Google Play",
-  "Install": "Instalar",
-  "In-app purchases · Free": "Compras dentro de la app · Gratis",
-  "Get AA Big Book Search + AI Guide on Google Play": "Consigue AA Big Book Search + AI Guide en Google Play",
-  "Open AA Big Book Search + AI Guide, the free web app": "Abre AA Big Book Search + AI Guide, la app web gratis"
+  "Install": "Instalar"
  },
  "r": [],
  "skip": ""

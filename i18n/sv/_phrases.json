@@ -1,14 +1,8 @@
 {
- "_note": "Words written by the site's own scripts in the browser (play-badge.js and the top bar’s Big Book app button), swapped by /rs-t.js on /sv/ pages. Our English → Swedish. Steps, Tradition 3 and «Hur det fungerar» in A.A. Sverige's own wording (i18n/sv/GLOSSARY.md); other chapter titles [ours].",
+ "_note": "Words written by the site's own scripts in the browser, swapped by /rs-t.js on /sv/ pages. Our English → Swedish. Steps, Tradition 3 and «Hur det fungerar» in A.A. Sverige's own wording (i18n/sv/GLOSSARY.md); other chapter titles [ours].",
  "p": {
   "Close": "Stäng",
-  "Big Book app": "App för Stora Boken",
-  "Open web app": "Öppna webbappen",
-  "Free · also on Google Play": "Gratis · finns också på Google Play",
-  "Install": "Installera",
-  "In-app purchases · Free": "Köp i appen · Gratis",
-  "Get AA Big Book Search + AI Guide on Google Play": "Hämta AA Big Book Search + AI Guide på Google Play",
-  "Open AA Big Book Search + AI Guide, the free web app": "Öppna AA Big Book Search + AI Guide, den kostnadsfria webbappen"
+  "Install": "Installera"
  },
  "r": [],
  "skip": ""

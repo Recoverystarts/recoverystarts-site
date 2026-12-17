@@ -1,14 +1,8 @@
 {
- "_note": "Words written by the site's own scripts in the browser (play-badge.js and the top bar’s Big Book app button), swapped by /rs-t.js on /fa/ pages. Our English → Persian. Arrows here are already Persian's (←): the build doesn't touch what scripts write. The donate.js words are left out: the donate button is gone (site#51).",
+ "_note": "Words written by the site's own scripts in the browser, swapped by /rs-t.js on /fa/ pages. Our English → Persian. Arrows here are already Persian's (←): the build doesn't touch what scripts write. The donate.js words are left out: the donate button is gone (site#51).",
  "p": {
   "Close": "بستن",
-  "Big Book app": "اپلیکیشن کتاب بزرگ",
-  "Open web app": "باز کردن اپلیکیشن وب",
-  "Free · also on Google Play": "رایگان · در Google Play هم هست",
-  "Install": "نصب",
-  "In-app purchases · Free": "خرید درون‌برنامه‌ای · رایگان",
-  "Get AA Big Book Search + AI Guide on Google Play": "AA Big Book Search + AI Guide را از Google Play بگیرید",
-  "Open AA Big Book Search + AI Guide, the free web app": "AA Big Book Search + AI Guide، اپلیکیشن وب رایگان، را باز کنید"
+  "Install": "نصب"
  },
  "r": [],
  "skip": ""

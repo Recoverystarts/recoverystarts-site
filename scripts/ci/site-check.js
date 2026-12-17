@@ -63,7 +63,7 @@ if (run("langs")) {
   const dropped = Object.fromEntries(LANGS.map((l) => [l, []]));
   if (base) {
     // the base's served files: everything pages-dist.sh copies (the same excludes)
-    const skip = /^(\.github|functions|i18n|scripts|tests|grok-handoff|node_modules|dist)\//;
+    const skip = /^(\.github|functions|data|i18n|scripts|tests|grok-handoff|node_modules|dist)\//;
     // and without the reading pages, which are served by 12stepreflections.com (scripts/readings-moved.js), so a base
     // that still has them is compared on the pages this site keeps
     // and without pages whose address _redirects now sends elsewhere (a page taken off on purpose, e.g. /meetings/ and

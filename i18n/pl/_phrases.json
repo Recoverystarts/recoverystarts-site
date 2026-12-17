@@ -1,14 +1,8 @@
 {
- "_note": "Words written by the site's own scripts in the browser (play-badge.js and the top bar’s Big Book app button), swapped by /rs-t.js on /pl/ pages. Our English → Polish. Steps in Polish A.A.'s own wording (i18n/pl/GLOSSARY.md).",
+ "_note": "Words written by the site's own scripts in the browser, swapped by /rs-t.js on /pl/ pages. Our English → Polish. Steps in Polish A.A.'s own wording (i18n/pl/GLOSSARY.md).",
  "p": {
   "Close": "Zamknij",
-  "Big Book app": "Aplikacja Wielkiej Księgi",
-  "Open web app": "Otwórz aplikację webową",
-  "Free · also on Google Play": "Bezpłatnie · również w Google Play",
-  "Install": "Zainstaluj",
-  "In-app purchases · Free": "Zakupy w aplikacji · Bezpłatnie",
-  "Get AA Big Book Search + AI Guide on Google Play": "Pobierz AA Big Book Search + AI Guide z Google Play",
-  "Open AA Big Book Search + AI Guide, the free web app": "Otwórz AA Big Book Search + AI Guide, bezpłatną aplikację webową"
+  "Install": "Zainstaluj"
  },
  "r": [],
  "skip": ""

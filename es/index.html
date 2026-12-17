@@ -137,35 +137,79 @@ html.pk-lock{overflow:hidden}
   <link rel="alternate" hreflang="tr" href="https://recoverystarts.com/tr/">
   <link rel="alternate" hreflang="he" href="https://recoverystarts.com/he/">
   <link rel="alternate" hreflang="x-default" href="https://recoverystarts.com/">
-<style id="rs-globe-css">
-.rs-globe{position:relative;order:9;margin-left:12px;flex:none;font-family:var(--font-ui,system-ui)}
-.rs-globe summary{list-style:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#F2F4FF;cursor:pointer}
-.rs-globe summary::-webkit-details-marker{display:none}
-.rs-globe summary:hover{border-color:#2DD4BF;color:#2DD4BF}
-.rs-globe .rs-langs{position:absolute;right:0;top:calc(100% + 10px);min-width:180px;background:#0E111C;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px;box-shadow:0 24px 56px rgba(0,0,0,.55);display:flex;flex-direction:column;z-index:1000}
-.rs-globe .rs-langs a,.rs-globe .rs-here{padding:8px 10px;border-radius:8px;color:#D0D7EE;font-size:15px;text-decoration:none}
-.rs-globe .rs-langs a:hover{background:rgba(45,212,191,.10);color:#2DD4BF}
-.rs-globe .rs-here{color:#2DD4BF;font-weight:600}
-@media (max-width:1020px){.rs-globe{order:1;margin-left:auto;margin-right:8px}.nav-toggle{order:2}}
-/* the phone menu at any width where the menu's words don't fit (a longer language, a big font): the few lines in
-   GLOBE_JS measure the bar and set .rs-tight — the same rules as style.css's max-width:1020px block */
-/* on a wide screen the menu's own width is capped (--max-width): the globe sits in the margin outside it (.rs-out), and
-   the menu may use more of the screen than that cap when a longer language needs it (up to 130px short of each edge) */
-.nav.rs-out .nav-inner{max-width:max(var(--max-width), calc(100vw - 260px))}
-.nav.rs-out .rs-globe{position:absolute;right:16px;top:50%;transform:translateY(-50%);margin:0}
-/* a translated menu's words are longer than English's: on a desktop the bar may use the screen up to 70px from each
-   edge, with a slightly tighter gap and 0.84rem words, so the full bar fits from 1366px wide */
-@media (min-width:1021px){html:not([lang="en"]) .nav.rs-out .nav-inner{max-width:max(var(--max-width), calc(100vw - 260px), min(calc(100vw - 140px), 1300px))}html:not([lang="en"]) .nav-links{gap:clamp(0.45rem,0.8vw,0.9rem)}html:not([lang="en"]) .nav-links a{font-size:0.84rem}}
-.rs-tight .nav-toggle{display:block;order:2}.rs-tight .rs-globe{order:1;margin-left:auto;margin-right:8px}
-.rs-tight .nav-links{display:none;position:absolute;top:var(--nav-height);left:0;right:0;background:rgba(4,6,13,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);flex-direction:column;align-items:stretch;padding:1.5rem;gap:1.1rem;border-bottom:1px solid var(--rule);max-height:calc(100vh - var(--nav-height));overflow-y:auto}
-.rs-tight .nav-links.open{display:flex}.rs-tight .nav-links .has-sub{display:block}.rs-tight .nav-links .has-sub>a{display:inline-block}
-.rs-tight .sub-menu{display:none;position:static;margin:10px 0 0 4px;padding:2px 0 2px 14px;border-left:1px solid var(--rule)}.rs-tight .has-sub.open>.sub-menu{display:block}
-.rs-tight .sub-menu a{display:block;padding:7px 0;color:var(--ink-soft)}.rs-tight .nav-cta{text-align:center}
-/* the offer: one closable line under the menu, in the reader's own language, when their browser's language has
-   this page and they haven't chosen yet — the same bar and words as the meeting finder's (sitenav.mjs .rsn-offer) */
-.rs-offer{position:fixed;top:var(--nav-height);left:0;right:0;z-index:998;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:#0E3B36;color:#E6FFFA;padding:8px 16px;font:14px/1.4 var(--font-ui,system-ui)}
-.rs-offer a{color:#5EEAD4;font-weight:600;text-decoration:underline}
-.rs-offer button{background:none;border:0;color:inherit;font-size:22px;line-height:1;min-width:36px;min-height:36px;cursor:pointer}
+<style id="rsn-css">
+:root{--rsn-h:60px}
+.rsn{position:sticky;top:0;z-index:900;background:rgba(4,6,13,.94);border-bottom:1px solid rgba(255,255,255,.08);font-family:Outfit,system-ui,sans-serif;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.rsn a{text-decoration:none}
+.rsn-in{max-width:1400px;margin:0 auto;padding:0 16px;min-height:60px;display:flex;align-items:center;gap:14px}
+.rsn-brand{display:inline-flex;align-items:center;gap:9px;color:#F2F4FF;font-weight:600;font-size:16px;white-space:nowrap}
+.rsn-brand::before{content:"";width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,#2DD4BF 0%,#5B8DEF 50%,#8B6CF0 100%);box-shadow:0 0 16px rgba(45,212,191,.4)}
+.rsn-brand:hover{color:#2DD4BF}
+.rsn-desk{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.rsn-grp{display:flex;align-items:center;gap:12px}
+.rsn-sep{border-left:1px solid rgba(255,255,255,.13);padding-left:12px}
+.rsn-pill{white-space:nowrap;padding:5px 13px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid rgba(45,212,191,.55);background:rgba(45,212,191,.12);color:#2DD4BF}
+.rsn-map{background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.55);color:#C4B5FD}
+.rsn-online{background:rgba(59,130,246,.16);border-color:rgba(59,130,246,.55);color:#BFDBFE}
+.rsn-pill:hover,.rsn-on{filter:brightness(1.18)}
+.rsn-on{box-shadow:0 0 16px rgba(167,139,250,.35)}
+.rsn-drop summary{color:#D0D7EE;font-size:14px;white-space:nowrap;cursor:pointer}
+.rsn-drop summary:hover{color:#2DD4BF}
+.rsn-give{color:#2DD4BF;font-size:13px;font-weight:600;white-space:nowrap}
+.rsn-give:hover{color:#5EEAD4}
+.rsn-link{color:#D0D7EE;font-size:13px;font-weight:600;white-space:nowrap}
+.rsn-link:hover{color:#2DD4BF}
+/* inside the Android app (or an installed copy) there is no app to get */
+@media (display-mode: standalone){.rsn-getapp{display:none!important}}
+html.rs-app .rsn-getapp{display:none!important}
+.rsn-lang a{color:#9AA5C0;font-size:13px;margin-left:8px}
+.rsn-drop{position:relative}
+.rsn-drop summary{list-style:none}
+.rsn-drop summary::-webkit-details-marker{display:none}
+.rsn-drop summary::after{content:"▾";font-size:10px;margin-left:5px;color:#9AA5C0}
+.rsn-panel{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);min-width:230px;background:#0E111C;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px;box-shadow:0 24px 56px rgba(0,0,0,.55);display:flex;flex-direction:column}
+.rsn-panel a{padding:8px 10px;border-radius:8px;color:#D0D7EE;font-size:14px}
+.rsn-panel a:hover{background:rgba(45,212,191,.10);color:#2DD4BF}
+.rsn-phone{display:none;margin-left:auto}
+.rsn-phone summary{list-style:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;color:#F2F4FF;font-size:22px;cursor:pointer}
+.rsn-phone summary::-webkit-details-marker{display:none}
+.rsn-sheet{position:absolute;left:0;right:0;top:100%;z-index:901;background:#04060D;border-bottom:1px solid rgba(255,255,255,.1);padding:14px 18px 20px;max-height:calc(100vh - 60px);overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.rsn-pills{display:flex;gap:8px;flex-wrap:wrap}
+.rsn-pills .rsn-pill{flex:1 1 140px;text-align:center;padding:10px 12px;font-size:14px}
+.rsn-pgroup{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.08);padding-top:10px}
+.rsn-pgroup a{padding:9px 0;color:#D0D7EE;font-size:16px}
+.rsn-pgroup a.rsn-give{color:#2DD4BF}
+.rsn-pgroup a.rsn-pill{align-self:flex-start;margin-top:6px;padding:8px 16px;font-size:14px}
+.rsn-pgroup.rsn-lang{flex-direction:row;gap:14px}
+.rsn-pgroup.rsn-lang a{margin:0}
+.rsn-globe summary{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#F2F4FF;font-size:13px}
+.rsn-globe summary::after{content:none}
+.rsn-globe .rsn-panel{left:auto;right:0;transform:none;min-width:180px}
+.rsn-here{padding:8px 10px;color:#2DD4BF;font-size:14px;font-weight:600}
+.rsn-langs a{font-size:15px}
+.rsn-langs a:lang(hi),.rsn-langs a:lang(ru),.rsn-langs a:lang(he){font-family:system-ui,sans-serif}
+.rsn-offer{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:#0E3B36;color:#E6FFFA;padding:8px 16px;font:14px/1.4 Outfit,system-ui,sans-serif}
+.rsn-offer a{color:#5EEAD4;font-weight:600;text-decoration:underline}
+.rsn-offer button{background:none;border:0;color:inherit;font-size:22px;line-height:1;min-width:36px;min-height:36px;cursor:pointer}
+/* any width where the bar's words don't fit (a longer language, a big font): rsn-snug hides the globe's word and tightens
+   the gaps; if they still don't fit, rsn-tight takes the phone layout. Set by the few lines in siteNav that measure it. */
+.rsn-snug .rsn-cur{display:none}.rsn-snug .rsn-desk,.rsn-snug .rsn-grp{gap:10px}.rsn-snug .rsn-sep{padding-left:10px}
+.rsn-tight .rsn-desk{display:none}.rsn-tight .rsn-phone{display:block}.rsn-tight .rsn-globe{margin-left:auto}.rsn-tight .rsn-globe+.rsn-phone{margin-left:0}
+@media (max-width:1180px){.rsn-desk{display:none}.rsn-phone{display:block}.rsn-globe{margin-left:auto}.rsn-globe+.rsn-phone{margin-left:0}}
+@media (max-width:420px){.rsn-cur{display:none}}
+@media (max-width:360px){.rsn-in{gap:8px;padding:0 10px}.rsn-brand{font-size:15px}}
+
+:root{--nav-height:61px}
+.rsn-site{position:fixed;left:0;right:0;top:0;z-index:1000}
+body>.rsn-offer{position:fixed;top:var(--nav-height);left:0;right:0;z-index:999}
+
+.rsdl{max-width:760px;margin:56px auto 40px;padding:0 16px;text-align:center;font-family:Outfit,system-ui,sans-serif}
+.rsdl-h{font-size:22px;font-weight:600;color:#F2F4FF;margin:0 0 14px}
+.rsdl-badges{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.rsdl-badges img{display:block;height:64px;width:auto}
+.rsdl-tm{margin:12px 0 0;font-size:12px;color:#9AA5C0}
+@media (display-mode: standalone){.rsdl{display:none!important}}
+html.rs-app .rsdl{display:none!important}
 </style>
 </head>
 <body>
@@ -177,16 +221,20 @@ html.pk-lock{overflow:hidden}
     <canvas id="particles" class="world-particles"></canvas>
   </div>
 
-  <nav class="nav"><div class="nav-inner">
-    <a href="/es/" class="nav-brand">Recovery Starts</a>
-    <button class="nav-toggle" aria-label="Abrir o cerrar el menú" aria-expanded="false" aria-controls="nav-menu" onclick="document.querySelector('.nav-links').classList.toggle('open');this.setAttribute('aria-expanded',document.querySelector('.nav-links').classList.contains('open'))">☰</button>
-    <ul class="nav-links" id="nav-menu">
-      <li><a href="/es/" class="nav-cta nav-cta-map">Mapa de reuniones</a></li>
-      <li><a href="/es/#online" class="nav-cta nav-cta-online">Reuniones en línea</a></li>
-      <li class="nav-group-start nav-util"><a href="/es/add-meeting/" class="nav-add-meeting">Agregar reunión</a></li>
-    </ul>
-    <details class="rs-globe"><summary aria-label="Language · Idioma · Langue · Sprache · زبان · Język"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg></summary><div class="rs-langs"><span class="rs-here" lang="es">✓ Español</span><a href="/" data-hl="en" hreflang="en" lang="en">English</a><a href="/pt/" data-hl="pt" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/fr/" data-hl="fr" hreflang="fr" lang="fr">Français</a><a href="/fa/" data-hl="fa" hreflang="fa" lang="fa" dir="rtl">فارسی</a><a href="/pl/" data-hl="pl" hreflang="pl" lang="pl">Polski</a><a href="/de/" data-hl="de" hreflang="de" lang="de">Deutsch</a><a href="/sv/" data-hl="sv" hreflang="sv" lang="sv">Svenska</a><a href="/nl/" data-hl="nl" hreflang="nl" lang="nl">Nederlands</a><a href="/hi/" data-hl="hi" hreflang="hi" lang="hi">हिन्दी</a><a href="/ja/" data-hl="ja" hreflang="ja" lang="ja">日本語</a><a href="/ru/" data-hl="ru" hreflang="ru" lang="ru">Русский</a><a href="/ar/" data-hl="ar" hreflang="ar" lang="ar" dir="rtl">العربية</a><a href="/tr/" data-hl="tr" hreflang="tr" lang="tr">Türkçe</a><a href="/he/" data-hl="he" hreflang="he" lang="he" dir="rtl">עברית</a></div><script>/*rs-go*/(function(){try{var c=null;try{c=localStorage.getItem('rs_hl')}catch(e){}if(!c){var m=document.cookie.match(/(?:^|; )rs_hl=([^;]*)/);if(m)c=decodeURIComponent(m[1])}if(!c)return;c=String(c).toLowerCase().split('-')[0];var h=(document.documentElement.lang||'en').toLowerCase().split('-')[0];if(c===h)return;var d=document.currentScript&&document.currentScript.parentNode,a=d&&d.querySelector('a[data-hl="'+c+'"]');if(a&&a.getAttribute('href'))location.replace(a.getAttribute('href')+location.hash)}catch(e){}})();</script></details>
-  </div></nav>
+<header class="rsn rsn-site notranslate" translate="no"><div class="rsn-in">
+<a class="rsn-brand" href="/es/" aria-label="Inicio" title="Inicio">Recovery Starts</a>
+<nav class="rsn-desk" aria-label="Principal">
+<div class="rsn-grp"><a class="rsn-pill rsn-map" href="/meetings/find/?hl=es">Mapa de reuniones</a><a class="rsn-pill rsn-online" href="/online/?hl=es">Reuniones en línea</a></div>
+<div class="rsn-grp rsn-sep"><a class="rsn-link" href="/es/about/">Quiénes somos</a><a class="rsn-give" href="/es/add-meeting/">Agregar reunión</a></div>
+</nav>
+<details class="rsn-drop rsn-globe"><summary aria-label="Language · Idioma · Langue · Sprache · زبان · Język"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg><span class="rsn-cur" lang="es">Español</span></summary><div class="rsn-panel rsn-langs"><span class="rsn-here" lang="es">✓ Español</span><a class="hl" href="/" data-hl="en" hreflang="en" lang="en">English</a><a class="hl" href="/pt/" data-hl="pt" hreflang="pt-BR" lang="pt-BR">Português</a><a class="hl" href="/fr/" data-hl="fr" hreflang="fr" lang="fr">Français</a><a class="hl" href="/fa/" data-hl="fa" hreflang="fa" lang="fa" dir="rtl">فارسی</a><a class="hl" href="/pl/" data-hl="pl" hreflang="pl" lang="pl">Polski</a><a class="hl" href="/de/" data-hl="de" hreflang="de" lang="de">Deutsch</a><a class="hl" href="/sv/" data-hl="sv" hreflang="sv" lang="sv">Svenska</a><a class="hl" href="/nl/" data-hl="nl" hreflang="nl" lang="nl">Nederlands</a><a class="hl" href="/hi/" data-hl="hi" hreflang="hi" lang="hi">हिन्दी</a><a class="hl" href="/ja/" data-hl="ja" hreflang="ja" lang="ja">日本語</a><a class="hl" href="/ru/" data-hl="ru" hreflang="ru" lang="ru">Русский</a><a class="hl" href="/ar/" data-hl="ar" hreflang="ar" lang="ar" dir="rtl">العربية</a><a class="hl" href="/tr/" data-hl="tr" hreflang="tr" lang="tr">Türkçe</a><a class="hl" href="/he/" data-hl="he" hreflang="he" lang="he" dir="rtl">עברית</a></div><script>/*rs-go*/(function(){try{var c=null;try{c=localStorage.getItem('rs_hl')}catch(e){}if(!c){var m=document.cookie.match(/(?:^|; )rs_hl=([^;]*)/);if(m)c=decodeURIComponent(m[1])}if(!c)return;c=String(c).toLowerCase().split('-')[0];var h=(document.documentElement.lang||'en').toLowerCase().split('-')[0];if(c===h)return;var d=document.currentScript&&document.currentScript.parentNode,a=d&&d.querySelector('a[data-hl="'+c+'"]');if(a&&a.getAttribute('href'))location.replace(a.getAttribute('href')+location.hash)}catch(e){}})();</script></details>
+<details class="rsn-phone"><summary aria-label="Menú"><span aria-hidden="true">☰</span></summary>
+<div class="rsn-sheet"><div class="rsn-pills"><a class="rsn-pill rsn-map" href="/meetings/find/?hl=es">Mapa de reuniones</a><a class="rsn-pill rsn-online" href="/online/?hl=es">Reuniones en línea</a></div><div class="rsn-pgroup"><a class="rsn-link" href="/es/about/">Quiénes somos</a><a class="rsn-give" href="/es/add-meeting/">Agregar reunión</a></div><div class="rsn-pgroup rsn-maps"><a class="rsn-other" href="/meetings/find/?hl=es">Mapa principal</a><a class="rsn-other" href="/family/find/?hl=es">Familiares y amigos</a><a class="rsn-other" href="/substances/find/?hl=es">Sustancias</a><a class="rsn-other" href="/behaviors/find/?hl=es">Conductas</a><a class="rsn-other" href="/balance/find/?hl=es">Equilibrio</a></div></div>
+</details>
+</div></header>
+<script>(function(){try{if(/^android-app:/.test(document.referrer))sessionStorage.setItem('rs_app','1');if(sessionStorage.getItem('rs_app')||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)document.documentElement.classList.add('rs-app')}catch(e){}var h=document.querySelector('header.rsn'),i=h&&h.querySelector('.rsn-in');function over(){return i.scrollWidth>i.clientWidth+1}function fit(){if(!i)return;h.classList.remove('rsn-tight','rsn-snug');if(over())h.classList.add('rsn-snug');if(over())h.classList.add('rsn-tight')}fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();</script>
+<script>(function(){var d=document.querySelectorAll('.rsn-drop');document.addEventListener('click',function(e){d.forEach(function(x){if(!x.contains(e.target))x.removeAttribute('open')})});document.addEventListener('keydown',function(e){if(e.key==='Escape')d.forEach(function(x){x.removeAttribute('open')})})})();</script>
+
 
   <a href="#maps" class="pk-fab" id="pk-fab" aria-controls="pick" aria-expanded="false"><span class="pk-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="pk-dot" aria-hidden="true"></span><span class="pk-lab">Elige tu mapa</span></a>
 
@@ -229,7 +277,7 @@ html.pk-lock{overflow:hidden}
         </div>
         <div class="mapcard" style="--c:#EC4899">
           <a class="mc-top" href="/balance/find/?hl=es" data-in="/balance/find/?hl=es" data-on="/balance/online/?hl=es"><span class="mc-dot"></span><span class="mc-name">Equilibrio</span><span class="mc-go" aria-hidden="true">→</span></a>
-          <div class="mc-pills"><a href="/balance/find/?hl=es#p=da" data-in="/balance/find/?hl=es#p=da" data-on="/balance/online/da/?hl=es" translate="no">DA</a><a href="/balance/find/?hl=es#p=ua" data-in="/balance/find/?hl=es#p=ua" data-on="/balance/online/ua/?hl=es" translate="no">UA</a><a href="/balance/find/?hl=es#p=spa" data-in="/balance/find/?hl=es#p=spa" data-on="/balance/online/spa/?hl=es" translate="no">SpA</a><a href="/balance/find/?hl=es#p=wa" data-in="/balance/find/?hl=es#p=wa" data-on="/balance/online/wa/?hl=es" translate="no">WA</a><a href="/balance/find/?hl=es#p=itaa" data-in="/balance/find/?hl=es#p=itaa" data-on="/balance/online/itaa/?hl=es" translate="no">ITAA</a><a href="/balance/find/?hl=es#p=cla" data-in="/balance/find/?hl=es#p=cla" data-on="/balance/online/cla/?hl=es" translate="no">CLA</a></div>
+          <div class="mc-pills"><a href="/balance/find/?hl=es#p=da" data-in="/balance/find/?hl=es#p=da" data-on="/balance/online/da/?hl=es" translate="no">DA</a><a href="/balance/find/?hl=es#p=ua" data-in="/balance/find/?hl=es#p=ua" data-on="/balance/online/ua/?hl=es" translate="no">UA</a><a href="/balance/find/?hl=es#p=spa" data-in="/balance/find/?hl=es#p=spa" data-on="/balance/online/spa/?hl=es" translate="no">SpA</a><a href="/balance/find/?hl=es#p=wa" data-in="/balance/find/?hl=es#p=wa" data-on="/balance/online/wa/?hl=es" translate="no">WA</a><a href="/balance/find/?hl=es#p=itaa" data-in="/balance/find/?hl=es#p=itaa" data-on="/balance/online/itaa/?hl=es" translate="no">ITAA</a><a href="/balance/find/?hl=es#p=cla" data-in="/balance/find/?hl=es#p=cla" data-on="/balance/online/cla/?hl=es" translate="no">CLA</a><a href="/balance/find/?hl=es#p=ea" data-in="/balance/find/?hl=es#p=ea" data-on="/balance/online/ea/?hl=es" translate="no">EA</a></div>
         </div>
       </div>
     </section>
@@ -280,15 +328,15 @@ if(hero&&src){addEventListener('scroll',soon,{passive:true});addEventListener('r
 x.addEventListener('click',close);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)close()});
 })();</script>
-  <script src="/app.js?v=316f600a1e"></script>
+  <script src="/app.js?v=d5abc5fd39"></script>
   <script src="/cosmos.js?v=316f600a1e"></script>
-<script>window.RS_T={"p":{"Close":"Cerrar","Big Book app":"App del Libro Grande","Open web app":"Abrir la app web","Free · also on Google Play":"Gratis · también en Google Play","Install":"Instalar","In-app purchases · Free":"Compras dentro de la app · Gratis","Get AA Big Book Search + AI Guide on Google Play":"Consigue AA Big Book Search + AI Guide en Google Play","Open AA Big Book Search + AI Guide, the free web app":"Abre AA Big Book Search + AI Guide, la app web gratis"},"r":[],"skip":""};</script><script src="/rs-t.js?v=1"></script>
+<script>window.RS_T={"p":{"Close":"Cerrar","Install":"Instalar"},"r":[],"skip":""};</script><script src="/rs-t.js?v=1"></script>
 
-<script>/*rs-globe*/(function(){var n=document.querySelector('nav.nav'),i=n&&n.querySelector('.nav-inner');function over(){return i.scrollWidth>i.clientWidth+1}function fit(){if(!i)return;n.classList.remove('rs-tight','rs-out');n.classList.add('rs-out');if(!over()&&innerWidth-i.getBoundingClientRect().right>=60&&innerWidth>1020)return;n.classList.remove('rs-out');if(!over())return;if(over())n.classList.add('rs-tight')}fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.rs-globe a[data-hl],.rs-offer a[data-hl]');if(!a)return;var v=a.getAttribute('data-hl');try{localStorage.setItem('rs_hl',v)}catch(x){}try{document.cookie='rs_hl='+encodeURIComponent(v)+'; path=/; max-age=31536000; SameSite=Lax'}catch(x){}},true);
+<script>/*rs-globe*/document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.rsn-globe a[data-hl],.rsn-offer a[data-hl]');if(!a)return;var v=a.getAttribute('data-hl');try{localStorage.setItem('rs_hl',v)}catch(x){}try{document.cookie='rs_hl='+encodeURIComponent(v)+'; path=/; max-age=31536000; SameSite=Lax'}catch(x){}},true);
 (function(){try{if(localStorage.getItem('rs_lang_offer')||localStorage.getItem('rs_hl'))return}catch(e){return}if(/(?:^|; )rs_hl=/.test(document.cookie))return;
 var cur=(document.documentElement.lang||'en').toLowerCase().split('-')[0],want=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(function(x){return String(x).toLowerCase().split('-')[0]});
-if(!want[0]||want[0]===cur)return;var T={"en":["This page is also in English.","View in English"],"es":["Esta página también está en español.","Ver en español"],"pt":["Esta página também está em português.","Ver em português"],"fr":["Cette page existe aussi en français.","Voir en français"],"fa":["این صفحه به فارسی هم هست.","خواندن به فارسی"],"pl":["Ta strona jest też po polsku.","Czytaj po polsku"],"de":["Diese Seite gibt es auch auf Deutsch.","Auf Deutsch lesen"],"sv":["Den här sidan finns också på svenska.","Läs på svenska"],"nl":["Deze pagina is er ook in het Nederlands.","Lees in het Nederlands"],"hi":["यह पेज हिंदी में भी है।","हिंदी में पढ़ें"],"ja":["このページは日本語でもお読みいただけます。","日本語で読む"],"ru":["Эта страница есть и на русском.","Читать на русском"],"ar":["هذه الصفحة متاحة بالعربية أيضًا.","اقرأ بالعربية"],"tr":["Bu sayfa Türkçe olarak da var.","Türkçe oku"],"he":["הדף הזה קיים גם בעברית.","לקריאה בעברית"]},pick=null;document.querySelectorAll('.rs-globe a[data-hl]').forEach(function(a){var c=(a.getAttribute('data-hl')||'').split('-')[0];if(!pick&&T[c]&&want.indexOf(c)>-1)pick=a});if(!pick)return;
-var c=pick.getAttribute('data-hl').split('-')[0],bar=document.createElement('div');bar.className='rs-offer';bar.lang=pick.getAttribute('lang')||c;bar.dir=pick.getAttribute('dir')||'ltr';
+if(!want[0]||want[0]===cur)return;var T={"en":["This page is also in English.","View in English"],"es":["Esta página también está en español.","Ver en español"],"pt":["Esta página também está em português.","Ver em português"],"fr":["Cette page existe aussi en français.","Voir en français"],"fa":["این صفحه به فارسی هم هست.","خواندن به فارسی"],"pl":["Ta strona jest też po polsku.","Czytaj po polsku"],"de":["Diese Seite gibt es auch auf Deutsch.","Auf Deutsch lesen"],"sv":["Den här sidan finns också på svenska.","Läs på svenska"],"nl":["Deze pagina is er ook in het Nederlands.","Lees in het Nederlands"],"hi":["यह पेज हिंदी में भी है।","हिंदी में पढ़ें"],"ja":["このページは日本語でもお読みいただけます。","日本語で読む"],"ru":["Эта страница есть и на русском.","Читать на русском"],"ar":["هذه الصفحة متاحة بالعربية أيضًا.","اقرأ بالعربية"],"tr":["Bu sayfa Türkçe olarak da var.","Türkçe oku"],"he":["הדף הזה קיים גם בעברית.","לקריאה בעברית"]},pick=null;document.querySelectorAll('.rsn-globe a[data-hl]').forEach(function(a){var c=(a.getAttribute('data-hl')||'').split('-')[0];if(!pick&&T[c]&&want.indexOf(c)>-1)pick=a});if(!pick)return;
+var c=pick.getAttribute('data-hl').split('-')[0],bar=document.createElement('div');bar.className='rsn-offer';bar.lang=pick.getAttribute('lang')||c;bar.dir=pick.getAttribute('dir')||'ltr';
 var s=document.createElement('span');s.textContent=T[c][0];var a=document.createElement('a');a.href=pick.getAttribute('href');a.textContent=T[c][1];a.setAttribute('data-hl',pick.getAttribute('data-hl'));
 var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','×');x.textContent='×';function seen(){try{localStorage.setItem('rs_lang_offer','1')}catch(e){}}
 a.addEventListener('click',seen);x.addEventListener('click',function(){seen();bar.remove()});bar.appendChild(s);bar.appendChild(a);bar.appendChild(x);document.body.appendChild(bar)})();</script></body>

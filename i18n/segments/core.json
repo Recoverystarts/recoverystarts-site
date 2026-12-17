@@ -6,79 +6,6 @@
    "404.html"
   ]
  },
- "2621f1b71db3": {
-  "t": "Recovery Starts",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "about/index.html",
-   "add-meeting/index.html",
-   "download/index.html",
-   "index.html"
-  ]
- },
- "52092247b825": {
-  "t": "Toggle menu",
-  "kind": "attr",
-  "pages": [
-   "404.html",
-   "about/index.html",
-   "add-meeting/index.html",
-   "download/index.html",
-   "index.html"
-  ]
- },
- "c892b78d3057": {
-  "t": "<0>Meetings Map</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "about/index.html",
-   "add-meeting/index.html",
-   "download/index.html",
-   "index.html"
-  ]
- },
- "b0277b3e649d": {
-  "t": "<0>Online Meetings</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "about/index.html",
-   "download/index.html",
-   "privacy/index.html"
-  ]
- },
- "c6f2dac078c2": {
-  "t": "<0>About</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "download/index.html",
-   "privacy/index.html"
-  ]
- },
- "120f56c3b14c": {
-  "t": "<0>Add a Meeting</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "about/index.html",
-   "add-meeting/index.html",
-   "download/index.html",
-   "index.html"
-  ]
- },
- "fd30942be07c": {
-  "t": "<0>Get the App</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "about/index.html",
-   "download/index.html",
-   "privacy/index.html"
-  ]
- },
  "c5e46d394aa6": {
   "t": "This page isn't here",
   "kind": "html",
@@ -93,11 +20,20 @@
    "404.html"
   ]
  },
- "f09e56e75a28": {
-  "t": "<0>Home</0> <1>Find Meetings</1> <2>Talk to Recovery Einstein</2>",
+ "1c663107471e": {
+  "t": "<0>Home</0> <1>Find Meetings</1>",
   "kind": "html",
   "pages": [
    "404.html"
+  ]
+ },
+ "2621f1b71db3": {
+  "t": "Recovery Starts",
+  "kind": "html",
+  "pages": [
+   "404.html",
+   "about/index.html",
+   "privacy/index.html"
   ]
  },
  "d863ffb1b517": {
@@ -106,7 +42,6 @@
   "pages": [
    "404.html",
    "about/index.html",
-   "download/index.html",
    "privacy/index.html"
   ]
  },
@@ -116,7 +51,6 @@
   "pages": [
    "404.html",
    "about/index.html",
-   "download/index.html",
    "privacy/index.html"
   ]
  },
@@ -126,7 +60,6 @@
   "pages": [
    "404.html",
    "about/index.html",
-   "download/index.html",
    "privacy/index.html"
   ]
  },
@@ -136,27 +69,6 @@
   "pages": [
    "404.html",
    "about/index.html",
-   "download/index.html",
-   "privacy/index.html"
-  ]
- },
- "12bf0fef5fd9": {
-  "t": "<0>Recovery Einstein</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "about/index.html",
-   "download/index.html",
-   "privacy/index.html"
-  ]
- },
- "f27dae06a26b": {
-  "t": "<0>Get the App</0>",
-  "kind": "html",
-  "pages": [
-   "404.html",
-   "about/index.html",
-   "download/index.html",
    "privacy/index.html"
   ]
  },
@@ -166,7 +78,6 @@
   "pages": [
    "404.html",
    "about/index.html",
-   "download/index.html",
    "privacy/index.html"
   ]
  },
@@ -176,7 +87,6 @@
   "pages": [
    "404.html",
    "about/index.html",
-   "download/index.html",
    "privacy/index.html"
   ]
  },
@@ -186,7 +96,6 @@
   "pages": [
    "404.html",
    "about/index.html",
-   "download/index.html",
    "privacy/index.html"
   ]
  },
@@ -196,7 +105,6 @@
   "pages": [
    "404.html",
    "about/index.html",
-   "download/index.html",
    "privacy/index.html"
   ]
  },
@@ -220,7 +128,6 @@
   "pages": [
    "about/index.html",
    "add-meeting/index.html",
-   "download/index.html",
    "index.html",
    "privacy/index.html"
   ]
@@ -231,16 +138,8 @@
   "pages": [
    "about/index.html",
    "add-meeting/index.html",
-   "download/index.html",
    "index.html",
    "privacy/index.html"
-  ]
- },
- "6d1c2b26ea10": {
-  "t": "<0>About</0>",
-  "kind": "html",
-  "pages": [
-   "about/index.html"
   ]
  },
  "d80eb351cf7e": {
@@ -278,13 +177,6 @@
    "about/index.html"
   ]
  },
- "9380579c1abe": {
-  "t": "Recovery Einstein is an AI companion grounded in the complete Big Book, page references and all. It doesn't replace sponsors, meetings, or fellowship — it supplements them. When you're at 2 AM staring at the ceiling, when you need a passage but can't remember which chapter, when you want to understand a concept deeper — Einstein is there.",
-  "kind": "html",
-  "pages": [
-   "about/index.html"
-  ]
- },
  "c67bad3003ff": {
   "t": "The meeting finder lists meetings of 27 fellowships, in person and online, and every meeting links to the website that lists it. Every single one is free. Every single one is anonymous. We don't gatekeep recovery behind a paywall or a waiting list.",
   "kind": "html",
@@ -294,13 +186,6 @@
  },
  "7fc451afdcf2": {
   "t": "<0>Addict2Influencer</0> is the content arm — daily recovery reflections, AA commentary, and real talk about addiction across YouTube, Instagram, TikTok, X, and Facebook. Including the Facebook Lives exposing corruption in Alberta's addiction and homeless sector.",
-  "kind": "html",
-  "pages": [
-   "about/index.html"
-  ]
- },
- "98143169a00f": {
-  "t": "Big Book Pages in Einstein",
   "kind": "html",
   "pages": [
    "about/index.html"
@@ -339,14 +224,6 @@
   "kind": "attr",
   "pages": [
    "add-meeting/index.html"
-  ]
- },
- "5c29e78b1bfe": {
-  "t": "<0>Online Meetings</0>",
-  "kind": "html",
-  "pages": [
-   "add-meeting/index.html",
-   "index.html"
   ]
  },
  "429ffb492ccd": {
@@ -657,279 +534,6 @@
   "pages": [
    "add-meeting/index.html",
    "index.html"
-  ]
- },
- "1e1164afcbd0": {
-  "t": "Download Recovery Einstein — AI Big Book Companion App",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "0e3c25fba760": {
-  "t": "Download Recovery Einstein — an AI-powered AA Big Book companion with 4 Einstein modes, full text search, and daily reflections. Try 5 answers free, then one plan with voice from US$4.99 a month.",
-  "kind": "attr",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "9032806b082d": {
-  "t": "Download Recovery Einstein — AI Big Book Companion",
-  "kind": "attr",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "6f4c334fe5bf": {
-  "t": "AI-powered AA Big Book companion with 4 personality modes.",
-  "kind": "attr",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "fced51791764": {
-  "t": "✦ Works in any browser",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "d472b5bab8c7": {
-  "t": "Meet <0>Recovery Einstein</0>",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "c013e6658ed2": {
-  "t": "An AI companion that knows the Big Book cover to cover. Four Einstein personality modes.",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "d398d878bab1": {
-  "t": "<0>Open Web App →</0>",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "0f6ee916a3bd": {
-  "t": "Works in any browser. On Android, get it on <0>Google Play</0>.",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "51c7e3e7c64d": {
-  "t": "Choose Your Path",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "aed9420d0f95": {
-  "t": "Start free. Upgrade when you're ready. No pressure, no tricks.",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "75f527181b57": {
-  "t": "Free",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "0f175b4e6eeb": {
-  "t": "Full Big Book reader — the complete text",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "22526edc4e47": {
-  "t": "Search across the entire text",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "7c619c486275": {
-  "t": "Daily reflections",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "f524da5f543b": {
-  "t": "5 Einstein answers to try it, once per account (no voice)",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "ec8c2d85d7b9": {
-  "t": "Start Reading",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "9f9b55bfc767": {
-  "t": "Einstein",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "566c3c98834c": {
-  "t": "US$4.99 <0>/month</0>",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "ff2646e99479": {
-  "t": "Or US$49.99 a year",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "b6017dd40013": {
-  "t": "Everything in Free",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "af8a8a431334": {
-  "t": "All 4 Einstein modes",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "d32a7861c50b": {
-  "t": "Voice conversations",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "4647c8130f79": {
-  "t": "A usage bar shows how much of the month you've used",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "3e3819d3a87d": {
-  "t": "Used it all before it resets? A refill is US$6.49",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "80ff06a2ebc9": {
-  "t": "Prices may be lower in your country",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "d6981f74767d": {
-  "t": "Subscribe",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "6c875e786d4e": {
-  "t": "Four Einstein Modes",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "deb417dc569d": {
-  "t": "Each mode is purpose-built for a different stage of your recovery journey.",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "52ef4e57d32b": {
-  "t": "Big Book Mode",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "8e3b867cfdda": {
-  "t": "Your study companion. Ask questions about the Big Book text, get chapter references, understand passages in context. Grounded in the actual text — no paraphrasing.",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "b6cb11e60be1": {
-  "t": "Step 12 Mode",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "6067ce6178f6": {
-  "t": "War-room partner for Twelfth Step work — carrying the message to someone who still suffers. No hedging, no therapy-speak. Uses the Chapter 7–11 toolkit, and always points back to the rooms.",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "ce6b47b0630f": {
-  "t": "Sponsor Teacher",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "70c7169ae6fd": {
-  "t": "Like sitting down with someone who's worked all 12 steps. Patient guidance through the process, not a lecture — a conversation with accountability.",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "8af1ef0bc905": {
-  "t": "AA Historian",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "2921e2a3e057": {
-  "t": "The full history — Bill W., Dr. Bob, Akron, the Oxford Group, the Big Book's writing, and AA's evolution. Context that makes the program come alive.",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "4b6d6a30150a": {
-  "t": "Important",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
-  ]
- },
- "357bfde9be2f": {
-  "t": "Recovery Einstein is a study and reflection tool — not a medical device, therapist, or sponsor replacement. It does not provide medical advice or crisis intervention. This app is not affiliated with AA (Alcoholics Anonymous) World Services.",
-  "kind": "html",
-  "pages": [
-   "download/index.html"
   ]
  },
  "3fff17374725": {

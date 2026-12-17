@@ -1,14 +1,8 @@
 {
- "_note": "Words written by the site's own scripts in the browser (play-badge.js and the top bar’s Big Book app button), swapped by /rs-t.js on /ru/ pages. Our English → Russian. The Steps are A.A. Russia's (aarussia.ru /12shagov; i18n/ru/GLOSSARY.md, by script); Tradition 3's long-form clause, the chapter and appendix titles and the rest are ours (glossary). The Big Book search reads English only, so the no-results line asks for English words.",
+ "_note": "Words written by the site's own scripts in the browser, swapped by /rs-t.js on /ru/ pages. Our English → Russian. The Steps are A.A. Russia's (aarussia.ru /12shagov; i18n/ru/GLOSSARY.md, by script); Tradition 3's long-form clause, the chapter and appendix titles and the rest are ours (glossary). The Big Book search reads English only, so the no-results line asks for English words.",
  "p": {
   "Close": "Закрыть",
-  "Big Book app": "Приложение Большой книги",
-  "Open web app": "Открыть веб-приложение",
-  "Free · also on Google Play": "Бесплатно · есть и в Google Play",
-  "Install": "Установить",
-  "In-app purchases · Free": "Покупки в приложении · Бесплатно",
-  "Get AA Big Book Search + AI Guide on Google Play": "Скачать AA Big Book Search + AI Guide в Google Play",
-  "Open AA Big Book Search + AI Guide, the free web app": "Открыть AA Big Book Search + AI Guide, бесплатное веб-приложение"
+  "Install": "Установить"
  },
  "r": [],
  "skip": ""

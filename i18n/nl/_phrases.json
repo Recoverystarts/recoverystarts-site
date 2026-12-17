@@ -1,14 +1,8 @@
 {
- "_note": "Words written by the site's own scripts in the browser (play-badge.js and the top bar’s Big Book app button), swapped by /rs-t.js on /nl/ pages. Our English → Dutch. Steps in AA Nederland's wording, «Hoe het werkt» AA Vlaanderen's (i18n/nl/GLOSSARY.md); the rest [ours].",
+ "_note": "Words written by the site's own scripts in the browser, swapped by /rs-t.js on /nl/ pages. Our English → Dutch. Steps in AA Nederland's wording, «Hoe het werkt» AA Vlaanderen's (i18n/nl/GLOSSARY.md); the rest [ours].",
  "p": {
   "Close": "Sluiten",
-  "Big Book app": "App voor het Grote Boek",
-  "Open web app": "Webapp openen",
-  "Free · also on Google Play": "Gratis · ook op Google Play",
-  "Install": "Installeren",
-  "In-app purchases · Free": "In-app-aankopen · Gratis",
-  "Get AA Big Book Search + AI Guide on Google Play": "Download AA Big Book Search + AI Guide op Google Play",
-  "Open AA Big Book Search + AI Guide, the free web app": "Open AA Big Book Search + AI Guide, de gratis webapp"
+  "Install": "Installeren"
  },
  "r": [],
  "skip": ""

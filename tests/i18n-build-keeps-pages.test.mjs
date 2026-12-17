@@ -30,11 +30,10 @@ const page = (title, ...paras) => `<!doctype html>
 <body>
   <nav class="nav"><div class="nav-inner">
     <ul class="nav-links">
-      <li><a href="/one/">One</a></li>
-      <li><a href="/two/">Two</a></li>
     </ul>
   </div></nav>
   <main>
+    <ul class="pages"><li><a href="/one/">One</a></li><li><a href="/two/">Two</a></li></ul>
     <h1>${title}</h1>
 ${paras.map((p) => `    <p>${p}</p>`).join("\n")}
   </main>
@@ -48,6 +47,10 @@ function site() {
   fs.mkdirSync(path.join(root, "scripts", "i18n"), { recursive: true });
   for (const f of fs.readdirSync(I18N_SRC)) if (f !== "node_modules" && fs.statSync(path.join(I18N_SRC, f)).isFile()) fs.copyFileSync(path.join(I18N_SRC, f), path.join(root, "scripts", "i18n", f));
   fs.symlinkSync(path.join(I18N_SRC, "node_modules"), path.join(root, "scripts", "i18n", "node_modules"), "junction");
+  // the one header (scripts/header), which the build stamps on each page it writes
+  const HEADER_SRC = path.join(I18N_SRC, "..", "header");
+  fs.mkdirSync(path.join(root, "scripts", "header"), { recursive: true });
+  for (const f of fs.readdirSync(HEADER_SRC)) fs.copyFileSync(path.join(HEADER_SRC, f), path.join(root, "scripts", "header", f));
   write(root, "one/index.html", page("Page one", "The first sentence."));
   write(root, "two/index.html", page("Page two", "The second sentence."));
   write(root, "sitemap-en.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>https://recoverystarts.com/one/</loc>\n  </url>\n  <url>\n    <loc>https://recoverystarts.com/two/</loc>\n  </url>\n</urlset>\n`);
@@ -102,7 +105,7 @@ test("build: a page whose English moved ahead is kept as it was, and stays linke
     // the English page keeps its hreflang and menu link to the kept page; the sitemap keeps it
     const enTwo = read(root, "two/index.html");
     assert.match(enTwo, /hreflang="es" href="https:\/\/recoverystarts\.com\/es\/two\/"/);
-    assert.match(enTwo, /<a href="\/es\/two\/" data-hl="es"/);
+    assert.match(enTwo, /<a class="hl" href="\/es\/two\/" data-hl="es"/);
     assert.match(read(root, "sitemap-es.xml"), /<loc>https:\/\/recoverystarts\.com\/es\/two\/<\/loc>/);
   } finally { done(root); }
 });

@@ -1,14 +1,8 @@
 {
- "_note": "Words written by the site's own scripts in the browser (play-badge.js and the top bar’s Big Book app button), swapped by /rs-t.js on /he/ pages. Our English → Hebrew (wave helang1, Super, 2026-11-09). The Steps are A.A. Israel's pamphlets' wording (i18n/he/GLOSSARY.md, copied by script); the chapter and appendix titles and the rest are ours (the Hebrew Big Book's chapter titles aren't online). Tradition 3's long-form clause is our translation of the English, said so in the line. The Big Book search reads English only, so the no-results line asks for English words.",
+ "_note": "Words written by the site's own scripts in the browser, swapped by /rs-t.js on /he/ pages. Our English → Hebrew (wave helang1, Super, 2026-11-09). The Steps are A.A. Israel's pamphlets' wording (i18n/he/GLOSSARY.md, copied by script); the chapter and appendix titles and the rest are ours (the Hebrew Big Book's chapter titles aren't online). Tradition 3's long-form clause is our translation of the English, said so in the line. The Big Book search reads English only, so the no-results line asks for English words.",
  "p": {
   "Close": "סגירה",
-  "Big Book app": "אפליקציית הספר הגדול",
-  "Open web app": "לפתיחת אפליקציית הרשת",
-  "Free · also on Google Play": "חינם · גם ב-Google Play",
-  "Install": "להתקנה",
-  "In-app purchases · Free": "רכישות בתוך האפליקציה · חינם",
-  "Get AA Big Book Search + AI Guide on Google Play": "להורדת AA Big Book Search + AI Guide מ-Google Play",
-  "Open AA Big Book Search + AI Guide, the free web app": "לפתיחת AA Big Book Search + AI Guide, אפליקציית הרשת החינמית"
+  "Install": "להתקנה"
  },
  "r": [],
  "skip": ""

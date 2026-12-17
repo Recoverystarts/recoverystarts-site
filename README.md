@@ -20,13 +20,14 @@ readings) are at https://12stepreflections.com, repo `Recoverystarts/12steprefle
 ```
 /
 ├── index.html              # Home
-├── about/  add-meeting/  download/  privacy/   # one folder per page, served at /<folder>/
+├── about/  add-meeting/  privacy/   # one folder per page, served at /<folder>/
 ├── <lang>/                 # translated pages (built by scripts/i18n/)
 ├── style.css  app.js       # shared styles and site script
 ├── functions/              # Pages Functions (/api/*, /bigbook/*)
 ├── scripts/                # page generators, checks, CI
+│   └── header/             # the one header (meeting-finder's sitenav.mjs bar) and the "Download the app" spot
 ├── i18n/                   # translation sources
-├── data/                   # reading sources the generators read
+├── data/                   # reading sources the generators read (not served)
 ├── robots.txt  sitemap*.xml
 └── assets/
 ```
@@ -34,5 +35,5 @@ readings) are at https://12stepreflections.com, repo `Recoverystarts/12steprefle
 Clean URLs: Cloudflare Pages serves `about/index.html` at `/about/`. There is
 no `_redirects` SPA catch-all, so an unknown URL returns a normal 404.
 
-`app.recoverystarts.com` is a separate `CNAME → Railway` (the Recovery Einstein
-chat app), not part of this repo or this Pages project.
+`app.recoverystarts.com` is a separate `CNAME → Railway`, not part of this repo or this
+Pages project; no page here links to it.

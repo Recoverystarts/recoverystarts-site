@@ -1,14 +1,8 @@
 {
- "_note": "Words written by the site's own scripts in the browser (play-badge.js and the top bar’s Big Book app button), swapped by /rs-t.js on /de/ pages. Our English → German. Steps, chapter titles and Tradition 3 in German-speaking A.A.'s own wording (Blaues Buch; i18n/de/GLOSSARY.md).",
+ "_note": "Words written by the site's own scripts in the browser, swapped by /rs-t.js on /de/ pages. Our English → German. Steps, chapter titles and Tradition 3 in German-speaking A.A.'s own wording (Blaues Buch; i18n/de/GLOSSARY.md).",
  "p": {
   "Close": "Schließen",
-  "Big Book app": "App zum Blauen Buch",
-  "Open web app": "Web-App öffnen",
-  "Free · also on Google Play": "Kostenlos · auch bei Google Play",
-  "Install": "Installieren",
-  "In-app purchases · Free": "In-App-Käufe · Kostenlos",
-  "Get AA Big Book Search + AI Guide on Google Play": "AA Big Book Search + AI Guide bei Google Play holen",
-  "Open AA Big Book Search + AI Guide, the free web app": "AA Big Book Search + AI Guide öffnen, die kostenlose Web-App"
+  "Install": "Installieren"
  },
  "r": [],
  "skip": ""

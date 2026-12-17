@@ -124,15 +124,6 @@
 })();
 
 
-// ===== THE BIG BOOK APP IN THE TOP BAR =====
-// The face in the bar (fix-nav.js .rs-bb) links to the web app; Android goes to the Play listing with the install
-// referrer (same UTM).
-(function () {
-  if (!/Android/i.test(navigator.userAgent || '')) return;
-  document.querySelectorAll('.rs-bb[data-play]').forEach(function (a) { a.href = a.getAttribute('data-play'); });
-})();
-
-
 // ===== GA4 =====
 // Measurement ID G-QEHZLMSH7P. Mounted from app.js so every static page carries it; the meeting finder carries the same
 // tag from its server template.

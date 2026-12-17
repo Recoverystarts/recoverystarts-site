@@ -1,14 +1,8 @@
 {
- "_note": "Words written by the site's own scripts in the browser (play-badge.js and the top bar’s Big Book app button), swapped by /rs-t.js on /ja/ pages. Our English → Japanese. The Steps and Tradition 3's clause are A.A. Japan's (i18n/ja/GLOSSARY.md, by script); chapter titles are A.A. Japan's (/bb-soundcloud/), with 「再版にあたって」 for A.A. Japan's printed 「再販にあたって」 (the Super's ruling, GLOSSARY chapter table), the Personal Stories parts and the title/copyright pages [ours].",
+ "_note": "Words written by the site's own scripts in the browser, swapped by /rs-t.js on /ja/ pages. Our English → Japanese. The Steps and Tradition 3's clause are A.A. Japan's (i18n/ja/GLOSSARY.md, by script); chapter titles are A.A. Japan's (/bb-soundcloud/), with 「再版にあたって」 for A.A. Japan's printed 「再販にあたって」 (the Super's ruling, GLOSSARY chapter table), the Personal Stories parts and the title/copyright pages [ours].",
  "p": {
   "Close": "閉じる",
-  "Big Book app": "ビッグブックのアプリ",
-  "Open web app": "ウェブアプリを開く",
-  "Free · also on Google Play": "無料・Google Playにもあります",
-  "Install": "インストール",
-  "In-app purchases · Free": "アプリ内課金あり・無料",
-  "Get AA Big Book Search + AI Guide on Google Play": "Google PlayでAA Big Book Search + AI Guideを入手",
-  "Open AA Big Book Search + AI Guide, the free web app": "無料のウェブアプリ、AA Big Book Search + AI Guideを開く"
+  "Install": "インストール"
  },
  "r": [],
  "skip": ""

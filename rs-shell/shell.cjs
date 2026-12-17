@@ -12,9 +12,9 @@
  * maps, and the switches. Nothing here runs on a server.
  */
 module.exports = {
-  // Meeting Finder on Google Play: empty until the app is live there. Set, the header shows Get the App and every
-  // website page gets the "Download the app" spot (never inside the Android app or an installed copy).
-  play: "",
+  // Meeting Finder on Google Play (live since 2026-12-17): the header shows Get the App and every website page gets the
+  // "Download the app" spot (never inside the Android app or an installed copy). Empty takes both away.
+  play: "https://play.google.com/store/apps/details?id=org.autogrow.meetingfinder",
   // the App Store listing, once there is one: its badge joins the spot (Apple's artwork in /assets/badges/app-store/)
   appStore: "",
 

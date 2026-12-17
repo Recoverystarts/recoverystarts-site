@@ -41,9 +41,10 @@ const spotHtml = (lang) => R.spot(SHELL, CODE[lang] || "en");
 
 // the old bar, or an earlier stamp of this one (with the scripts after it)
 const OLD_RX = /[ \t]*<nav class="nav">[\s\S]*?<\/nav>/;
-const RX = /<header class="rsn rsn-site[\s\S]*?<\/header>\n(?:<script>\(function\(\)\{[\s\S]*?<\/script>\n?){0,2}/;
-const CSS_RX = /<style id="rsn-css">[\s\S]*?<\/style>\n?/;
-const SPOT_RX = /<section class="rsdl[\s\S]*?<\/section>\n/;
+// (\r?\n: a Windows checkout has CRLF line ends)
+const RX = /<header class="rsn rsn-site[\s\S]*?<\/header>\r?\n(?:<script>\(function\(\)\{[\s\S]*?<\/script>\r?\n?){0,2}/;
+const CSS_RX = /<style id="rsn-css">[\s\S]*?<\/style>\r?\n?/;
+const SPOT_RX = /<section class="rsdl[\s\S]*?<\/section>\r?\n/;
 
 function stampSpot(html, lang) {
   html = html.replace(SPOT_RX, "");

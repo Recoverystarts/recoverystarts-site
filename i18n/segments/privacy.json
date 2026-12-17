@@ -27,8 +27,15 @@
    "privacy/index.html"
   ]
  },
- "e08346cb3fda": {
-  "t": "<0>Who we are.</0> recoverystarts.com is run by Recovery Starts, a project of <1>AutoGrow AI Solutions</1>, Calgary, Alberta, Canada. You can reach us at <2>derick@autogrow.org</2>.",
+ "4e5fa39142b8": {
+  "t": "<0>Who we are.</0> recoverystarts.com is a map and directory of publicly listed meetings, run by Recovery Starts, a project of <1>AutoGrow AI Solutions</1>, Calgary, Alberta, Canada. You can reach us at <2>derick@autogrow.org</2>.",
+  "kind": "html",
+  "pages": [
+   "privacy/index.html"
+  ]
+ },
+ "52fefd714413": {
+  "t": "<0>What this page covers.</0> This site and its Android app, Meeting Finder (org.autogrow.meetingfinder), which opens the same meeting map. Everything on this page applies to both.",
   "kind": "html",
   "pages": [
    "privacy/index.html"
@@ -83,15 +90,22 @@
    "privacy/index.html"
   ]
  },
- "b83dfa7e031c": {
-  "t": "<0>The &ldquo;add a meeting&rdquo; form.</0> What you type is emailed to us so a person can add the meeting. Your email address is optional and only used to reply to you. Nothing from the form is published automatically.",
+ "6b7972d139d9": {
+  "t": "<0>&ldquo;My location&rdquo;.</0> If you tap My location, your phone or browser first asks whether to share your position. If you allow it, your position is sent to our server only to look up the meetings near you, and we don&rsquo;t keep it with anything about you. Your device also remembers it so the map can open near you next time; clearing the site&rsquo;s data removes it.",
   "kind": "html",
   "pages": [
    "privacy/index.html"
   ]
  },
- "299cf7a91b92": {
-  "t": "<0>Recovery Einstein.</0> The chat app at app.recoverystarts.com and the Android app have their own <1>privacy policy</1>.",
+ "a6d0dcba2a7c": {
+  "t": "<0>The Feedback form.</0> If you send feedback, we get your message, the email address you leave so we can write back, the page you were on and, if you picked one, the meeting it&rsquo;s about. It&rsquo;s emailed to us. We don&rsquo;t share your email or add it to any list. Your device remembers the email so you don&rsquo;t have to type it again.",
+  "kind": "html",
+  "pages": [
+   "privacy/index.html"
+  ]
+ },
+ "b83dfa7e031c": {
+  "t": "<0>The &ldquo;add a meeting&rdquo; form.</0> What you type is emailed to us so a person can add the meeting. Your email address is optional and only used to reply to you. Nothing from the form is published automatically.",
   "kind": "html",
   "pages": [
    "privacy/index.html"
@@ -104,8 +118,8 @@
    "privacy/index.html"
   ]
  },
- "9f5db589a60e": {
-  "t": "Ads keep this site free. Google and its advertising partners may use cookies to show ads based on your visits to this site and other sites. You can turn off personalised ads at <0>adssettings.google.com</0>, and learn about other companies&rsquo; ad cookies at <1>aboutads.info</1>. An ad never changes which meetings you see.",
+ "fc34d8e004b5": {
+  "t": "Ads keep this site free. The ads come from Google AdSense: Google and its advertising partners may use cookies to show ads based on your visits to this site and other sites. You can turn off personalised ads at <0>adssettings.google.com</0>, and learn about other companies&rsquo; ad cookies at <1>aboutads.info</1>. An ad never changes which meetings you see.",
   "kind": "html",
   "pages": [
    "privacy/index.html"
@@ -153,8 +167,8 @@
    "privacy/index.html"
   ]
  },
- "4e0dd4b95ff6": {
-  "t": "Last updated: December 14, 2026.",
+ "2022214be50a": {
+  "t": "Last updated: December 16, 2026.",
   "kind": "html",
   "pages": [
    "privacy/index.html"

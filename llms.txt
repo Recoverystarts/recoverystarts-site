@@ -90,54 +90,63 @@ in their language with the page in their language.
 - Home: https://recoverystarts.com/es/
 - About: https://recoverystarts.com/es/about/
 - Update a meeting: https://recoverystarts.com/es/add-meeting/
+- Privacy: https://recoverystarts.com/es/privacy/
 - Sitemap: https://recoverystarts.com/sitemap-es.xml
 
 ### Português (pt-BR)
 - Home: https://recoverystarts.com/pt/
 - About: https://recoverystarts.com/pt/about/
 - Update a meeting: https://recoverystarts.com/pt/add-meeting/
+- Privacy: https://recoverystarts.com/pt/privacy/
 - Sitemap: https://recoverystarts.com/sitemap-pt.xml
 
 ### Français (fr)
 - Home: https://recoverystarts.com/fr/
 - About: https://recoverystarts.com/fr/about/
 - Update a meeting: https://recoverystarts.com/fr/add-meeting/
+- Privacy: https://recoverystarts.com/fr/privacy/
 - Sitemap: https://recoverystarts.com/sitemap-fr.xml
 
 ### فارسی — Persian (fa)
 - Home: https://recoverystarts.com/fa/
 - About: https://recoverystarts.com/fa/about/
 - Update a meeting: https://recoverystarts.com/fa/add-meeting/
+- Privacy: https://recoverystarts.com/fa/privacy/
 - Sitemap: https://recoverystarts.com/sitemap-fa.xml
 
 ### Polski — Polish (pl)
 - Home: https://recoverystarts.com/pl/
 - About: https://recoverystarts.com/pl/about/
 - Update a meeting: https://recoverystarts.com/pl/add-meeting/
+- Privacy: https://recoverystarts.com/pl/privacy/
 - Sitemap: https://recoverystarts.com/sitemap-pl.xml
 
 ### Deutsch — German (de)
 - Home: https://recoverystarts.com/de/
 - About: https://recoverystarts.com/de/about/
 - Update a meeting: https://recoverystarts.com/de/add-meeting/
+- Privacy: https://recoverystarts.com/de/privacy/
 - Sitemap: https://recoverystarts.com/sitemap-de.xml
 
 ### Svenska — Swedish (sv)
 - Home: https://recoverystarts.com/sv/
 - About: https://recoverystarts.com/sv/about/
 - Update a meeting: https://recoverystarts.com/sv/add-meeting/
+- Privacy: https://recoverystarts.com/sv/privacy/
 - Sitemap: https://recoverystarts.com/sitemap-sv.xml
 
 ### Nederlands — Dutch (nl)
 - Home: https://recoverystarts.com/nl/
 - About: https://recoverystarts.com/nl/about/
 - Update a meeting: https://recoverystarts.com/nl/add-meeting/
+- Privacy: https://recoverystarts.com/nl/privacy/
 - Sitemap: https://recoverystarts.com/sitemap-nl.xml
 
 ### हिन्दी — Hindi (hi)
 - Home: https://recoverystarts.com/hi/
 - About: https://recoverystarts.com/hi/about/
 - Update a meeting: https://recoverystarts.com/hi/add-meeting/
+- Privacy: https://recoverystarts.com/hi/privacy/
 - Sitemap: https://recoverystarts.com/sitemap-hi.xml
 
 ### 日本語 — Japanese (ja)

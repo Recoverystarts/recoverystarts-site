@@ -237,6 +237,14 @@
    "add-meeting/index.html"
   ]
  },
+ "0e69ed2fe6c8": {
+  "t": "Starry night sky over islands with lights",
+  "kind": "attr",
+  "pages": [
+   "add-meeting/index.html",
+   "index.html"
+  ]
+ },
  "429ffb492ccd": {
   "t": "Update a meeting",
   "kind": "html",

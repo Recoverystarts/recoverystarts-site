@@ -12,4 +12,6 @@ tar --exclude=./dist --exclude=./.git --exclude=./.github --exclude=./node_modul
 node scripts/readings-moved.js dist
 # The one header (rs-shell/), as data for the map and online pages' servers (meeting-finder reads it)
 node rs-shell/build.cjs dist/rs-shell/shell.json
+# and its fill-in, for meeting-finder's check that its copy (server/rs-render.cjs) is this one
+cp rs-shell/render.cjs dist/rs-shell/render.cjs
 echo "pages-dist: $(find dist -type f | wc -l) files in dist/"

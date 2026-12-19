@@ -49,6 +49,8 @@ jobs:
           node --test tests/i18n-build-keeps-pages.test.mjs
       - name: Every page wears the one header (rs-shell; scripts/header/stamp.mjs --check)
         run: node scripts/header/stamp.mjs --check
+      - name: The one header (rs-shell) - the name, the Play badge, hidden in the app (tests/header-shell.test.mjs)
+        run: node --test tests/header-shell.test.mjs
       - name: File count, pages per language, internal links, translated → English
         env:
           BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}

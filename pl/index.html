@@ -142,8 +142,8 @@ html.pk-lock{overflow:hidden}
 .rsn{position:sticky;top:0;z-index:900;background:rgba(4,6,13,.94);border-bottom:1px solid rgba(255,255,255,.08);font-family:Outfit,system-ui,sans-serif;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .rsn a{text-decoration:none}
 .rsn-in{max-width:1400px;margin:0 auto;padding:0 16px;min-height:60px;display:flex;align-items:center;gap:14px}
-.rsn-brand{display:inline-flex;align-items:center;gap:9px;color:#F2F4FF;font-weight:600;font-size:16px;white-space:nowrap}
-.rsn-brand::before{content:"";width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,#2DD4BF 0%,#5B8DEF 50%,#8B6CF0 100%);box-shadow:0 0 16px rgba(45,212,191,.4)}
+/* just the name, then the store badges (Derick, 2026-12-18: no logo tile, a smaller name) */
+.rsn-brand{display:inline-flex;align-items:center;color:#F2F4FF;font-weight:600;font-size:14px;white-space:nowrap}
 .rsn-brand:hover{color:#2DD4BF}
 .rsn-desk{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:12px}
 .rsn-grp{display:flex;align-items:center;gap:12px}
@@ -162,6 +162,16 @@ html.pk-lock{overflow:hidden}
 /* inside the Android app (or an installed copy) there is no app to get */
 @media (display-mode: standalone){.rsn-getapp{display:none!important}}
 html.rs-app .rsn-getapp{display:none!important}
+/* the store badges beside the name (templates.store): Google's own "Get it on Google Play" artwork, and the App Store's
+   beside it once appStore is set. On the website only, never inside the app: html.rs-twa (the head script below, and the map
+   pages' own gate), html.rs-app and an installed copy hide them. On a wide screen they take the place of Get the App. */
+.rsn-stores{display:inline-flex;align-items:center;gap:6px;flex:none}
+.rsn-store{display:block;line-height:0;border-radius:6px}
+.rsn-store img{display:block;height:40px;width:auto}
+.rsn-store:focus-visible{outline:2px solid #2DD4BF;outline-offset:2px}
+.rsn-desk .rsn-getapp{display:none}
+html.rs-twa .rsn-stores,html.rs-app .rsn-stores{display:none!important}
+@media (display-mode: standalone){.rsn-stores{display:none!important}}
 .rsn-lang a{color:#9AA5C0;font-size:13px;margin-left:8px}
 .rsn-drop{position:relative}
 .rsn-drop summary{list-style:none}
@@ -197,7 +207,10 @@ html.rs-app .rsn-getapp{display:none!important}
 .rsn-tight .rsn-desk{display:none}.rsn-tight .rsn-phone{display:block}.rsn-tight .rsn-globe{margin-left:auto}.rsn-tight .rsn-globe+.rsn-phone{margin-left:0}
 @media (max-width:1180px){.rsn-desk{display:none}.rsn-phone{display:block}.rsn-globe{margin-left:auto}.rsn-globe+.rsn-phone{margin-left:0}}
 @media (max-width:420px){.rsn-cur{display:none}}
-@media (max-width:360px){.rsn-in{gap:8px;padding:0 10px}.rsn-brand{font-size:15px}}
+/* phones: the name and the badge share the room; a 360px phone keeps the menu inside the bar, and under 360px both stay */
+@media (max-width:600px){.rsn-in{gap:8px;padding:0 10px}.rsn-brand{font-size:12.5px}.rsn-store img{height:32px}}
+@media (max-width:380px){.rsn-in{gap:6px}.rsn-brand{font-size:11px}.rsn-store img{height:30px}}
+@media (max-width:359px){.rsn-in{gap:4px;padding:0 8px}.rsn-brand{font-size:10px}.rsn-store img{height:26px}}
 
 .rsdl{max-width:760px;margin:56px auto 40px;padding:0 16px;text-align:center;font-family:Outfit,system-ui,sans-serif}
 .rsdl-h{font-size:22px;font-weight:600;color:#F2F4FF;margin:0 0 14px}
@@ -211,6 +224,7 @@ html.rs-app .rsdl{display:none!important}
 .rsn-site{position:fixed;left:0;right:0;top:0;z-index:1000}
 body>.rsn-offer{position:fixed;top:var(--nav-height);left:0;right:0;z-index:999}
 </style>
+<script id="rsn-twa">(function(){try{var s=sessionStorage;if(document.referrer.indexOf('android-app://org.autogrow.meetingfinder')===0||/[?&]src=twa(?:&|$)/.test(location.search))s.setItem('rs_twa','1');if(s.getItem('rs_twa'))document.documentElement.classList.add('rs-twa')}catch(e){}})();</script>
 </head>
 <body>
   <a href="#main" class="skip-link">Przejdź do treści</a>
@@ -222,7 +236,7 @@ body>.rsn-offer{position:fixed;top:var(--nav-height);left:0;right:0;z-index:999}
   </div>
 
 <header class="rsn rsn-site notranslate" translate="no"><div class="rsn-in">
-<a class="rsn-brand" href="/pl/" aria-label="Strona główna" title="Strona główna">Recovery Starts</a>
+<a class="rsn-brand" href="/pl/" aria-label="Strona główna" title="Strona główna">Recovery Starts</a><span class="rsn-stores"><a class="rsn-store rsn-play" href="https://play.google.com/store/apps/details?id=org.autogrow.meetingfinder" rel="noopener"><img src="https://recoverystarts.com/assets/badges/google-play/pl.png" width="646" height="250" alt="Aplikacja: Google Play"></a></span>
 <nav class="rsn-desk" aria-label="Menu główne">
 <div class="rsn-grp"><a class="rsn-pill rsn-map" href="/meetings/find/?hl=pl">Mapa mityngów</a><a class="rsn-pill rsn-online" href="/online/?hl=pl">Mityngi online</a></div>
 <div class="rsn-grp rsn-sep"><a class="rsn-link" href="/pl/about/">O nas</a><a class="rsn-give" href="/pl/add-meeting/">Dodaj mityng</a><a class="rsn-give rsn-getapp" href="https://play.google.com/store/apps/details?id=org.autogrow.meetingfinder" rel="noopener">Aplikacja</a></div>

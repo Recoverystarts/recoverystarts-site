@@ -23,8 +23,8 @@ module.exports = {
 .rsn{position:sticky;top:0;z-index:900;background:rgba(4,6,13,.94);border-bottom:1px solid rgba(255,255,255,.08);font-family:Outfit,system-ui,sans-serif;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .rsn a{text-decoration:none}
 .rsn-in{max-width:1400px;margin:0 auto;padding:0 16px;min-height:60px;display:flex;align-items:center;gap:14px}
-.rsn-brand{display:inline-flex;align-items:center;gap:9px;color:#F2F4FF;font-weight:600;font-size:16px;white-space:nowrap}
-.rsn-brand::before{content:"";width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,#2DD4BF 0%,#5B8DEF 50%,#8B6CF0 100%);box-shadow:0 0 16px rgba(45,212,191,.4)}
+/* just the name, then the store badges (Derick, 2026-12-18: no logo tile, a smaller name) */
+.rsn-brand{display:inline-flex;align-items:center;color:#F2F4FF;font-weight:600;font-size:14px;white-space:nowrap}
 .rsn-brand:hover{color:#2DD4BF}
 .rsn-desk{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:12px}
 .rsn-grp{display:flex;align-items:center;gap:12px}
@@ -43,6 +43,16 @@ module.exports = {
 /* inside the Android app (or an installed copy) there is no app to get */
 @media (display-mode: standalone){.rsn-getapp{display:none!important}}
 html.rs-app .rsn-getapp{display:none!important}
+/* the store badges beside the name (templates.store): Google's own "Get it on Google Play" artwork, and the App Store's
+   beside it once appStore is set. On the website only, never inside the app: html.rs-twa (the head script below, and the map
+   pages' own gate), html.rs-app and an installed copy hide them. On a wide screen they take the place of Get the App. */
+.rsn-stores{display:inline-flex;align-items:center;gap:6px;flex:none}
+.rsn-store{display:block;line-height:0;border-radius:6px}
+.rsn-store img{display:block;height:40px;width:auto}
+.rsn-store:focus-visible{outline:2px solid #2DD4BF;outline-offset:2px}
+.rsn-desk .rsn-getapp{display:none}
+html.rs-twa .rsn-stores,html.rs-app .rsn-stores{display:none!important}
+@media (display-mode: standalone){.rsn-stores{display:none!important}}
 .rsn-lang a{color:#9AA5C0;font-size:13px;margin-left:8px}
 .rsn-drop{position:relative}
 .rsn-drop summary{list-style:none}
@@ -78,7 +88,10 @@ html.rs-app .rsn-getapp{display:none!important}
 .rsn-tight .rsn-desk{display:none}.rsn-tight .rsn-phone{display:block}.rsn-tight .rsn-globe{margin-left:auto}.rsn-tight .rsn-globe+.rsn-phone{margin-left:0}
 @media (max-width:1180px){.rsn-desk{display:none}.rsn-phone{display:block}.rsn-globe{margin-left:auto}.rsn-globe+.rsn-phone{margin-left:0}}
 @media (max-width:420px){.rsn-cur{display:none}}
-@media (max-width:360px){.rsn-in{gap:8px;padding:0 10px}.rsn-brand{font-size:15px}}
+/* phones: the name and the badge share the room; a 360px phone keeps the menu inside the bar, and under 360px both stay */
+@media (max-width:600px){.rsn-in{gap:8px;padding:0 10px}.rsn-brand{font-size:12.5px}.rsn-store img{height:32px}}
+@media (max-width:380px){.rsn-in{gap:6px}.rsn-brand{font-size:11px}.rsn-store img{height:30px}}
+@media (max-width:359px){.rsn-in{gap:4px;padding:0 8px}.rsn-brand{font-size:10px}.rsn-store img{height:26px}}
 
 .rsdl{max-width:760px;margin:56px auto 40px;padding:0 16px;text-align:center;font-family:Outfit,system-ui,sans-serif}
 .rsdl-h{font-size:22px;font-weight:600;color:#F2F4FF;margin:0 0 14px}
@@ -89,13 +102,18 @@ html.rs-app .rsn-getapp{display:none!important}
 html.rs-app .rsdl{display:none!important}
 `,
 
+  // in <head>, before anything paints: the Android app's mark (html.rs-twa), from its start address (?src=twa), its own
+  // android-app:// referrer, or the tab's sessionStorage rs_twa, which the map pages keep (meeting-finder server/adsense.mjs
+  // APP_GATE marks their pages the same way). The store badges hide by it.
+  head: `<script id="rsn-twa">(function(){try{var s=sessionStorage;if(document.referrer.indexOf('android-app://org.autogrow.meetingfinder')===0||/[?&]src=twa(?:&|$)/.test(location.search))s.setItem('rs_twa','1');if(s.getItem('rs_twa'))document.documentElement.classList.add('rs-twa')}catch(e){}})();</script>`,
+
   // after </header>: measure the bar (rsn-snug / rsn-tight), mark a visit from inside the app (rs-app), close an open 🌐
   scripts: `<script>(function(){try{if(/^android-app:/.test(document.referrer))sessionStorage.setItem('rs_app','1');if(sessionStorage.getItem('rs_app')||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)document.documentElement.classList.add('rs-app')}catch(e){}var h=document.querySelector('header.rsn'),i=h&&h.querySelector('.rsn-in');function over(){return i.scrollWidth>i.clientWidth+1}function fit(){if(!i)return;h.classList.remove('rsn-tight','rsn-snug');if(over())h.classList.add('rsn-snug');if(over())h.classList.add('rsn-tight')}fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();</script>
 <script>(function(){var d=document.querySelectorAll('.rsn-drop');document.addEventListener('click',function(e){d.forEach(function(x){if(!x.contains(e.target))x.removeAttribute('open')})});document.addEventListener('keydown',function(e){if(e.key==='Escape')d.forEach(function(x){x.removeAttribute('open')})})})();</script>`,
 
   templates: {
     header: `<header class="rsn{{class}}"{{attrs}}><div class="rsn-in">
-<a class="rsn-brand" href="{{home}}" aria-label="{{w_home}}" title="{{w_home}}">Recovery Starts</a>
+<a class="rsn-brand" href="{{home}}" aria-label="{{w_home}}" title="{{w_home}}">Recovery Starts</a>{{stores}}
 <nav class="rsn-desk" aria-label="{{w_main}}">
 <div class="rsn-grp">{{map}}{{online}}</div>
 <div class="rsn-grp rsn-sep">{{about}}{{add}}{{app}}</div>
@@ -119,6 +137,8 @@ html.rs-app .rsdl{display:none!important}
 </section>
 `,
     play: `<a class="rsdl-play" href="{{href}}" rel="noopener"><img src="https://recoverystarts.com/assets/badges/google-play/{{site}}.png" width="646" height="250" alt="{{alt}}" loading="lazy"></a>`,
+    // a store badge in the bar (render.cjs stores): kind play / ios, folder google-play / app-store, ext png / svg
+    store: `<a class="rsn-store rsn-{{kind}}" href="{{href}}" rel="noopener"><img src="https://recoverystarts.com/assets/badges/{{folder}}/{{site}}.{{ext}}"{{size}} alt="{{alt}}"></a>`,
     appStore: `<a class="rsdl-ios" href="{{href}}" rel="noopener"><img src="https://recoverystarts.com/assets/badges/app-store/{{site}}.svg" alt="{{alt}}" loading="lazy"></a>`,
   },
   trademarks: { play: "Google Play and the Google Play logo are trademarks of Google LLC.", appStore: "App Store is a service mark of Apple Inc." },

@@ -21,8 +21,18 @@ function header(shell, o) {
     map: a("map", o.links.map, w.map, o.on === "map"), online: a("online", o.links.online, w.online, o.on === "online"),
     about: a("about", o.links.about, w.about), add: a("add", o.links.add, w.add),
     app: shell.play ? a("app", shell.play, w.app) : "",
-    globe: o.globe ? o.globe + "\n" : "", maps,
+    globe: o.globe ? o.globe + "\n" : "", maps, stores: stores(shell, o.code),
   });
+}
+// the store badges beside the name (templates.store): Google Play's while play is set, the App Store's beside it once
+// appStore is; the artwork in the page's language, the alt text as the "Download the app" spot words it
+function stores(shell, code) {
+  const T = shell.templates;
+  if (!shell.play || !T.store) return "";
+  const w = words(shell, code), site = w.site || "en", en = !code || code === "en";
+  let out = fill(T.store, { kind: "play", href: attr(shell.play), folder: "google-play", site, ext: "png", size: ' width="646" height="250"', alt: attr(en ? "Get it on Google Play" : `${w.app}: Google Play`) });
+  if (shell.appStore) out += fill(T.store, { kind: "ios", href: attr(shell.appStore), folder: "app-store", site, ext: "svg", size: "", alt: attr(en ? "Download on the App Store" : `${w.app}: App Store`) });
+  return `<span class="rsn-stores">${out}</span>`;
 }
 // the 🌐: own (the lang / dir attributes of the page's language), name (its own name), links (lang() of each other
 // language), extra (HTML after the list, inside the 🌐)
@@ -38,4 +48,4 @@ function spot(shell, code) {
   if (shell.appStore) { badges.push(fill(T.appStore, { href: attr(shell.appStore), site, alt: attr(code === "en" ? "Download on the App Store" : `${w.app}: App Store`) })); tm.push(shell.trademarks.appStore); }
   return fill(T.spot, { w_spot: attr(w.spot), badges: badges.join(""), trademarks: text(tm.join(" ")) });
 }
-module.exports = { fill, header, globe, lang, spot, words };
+module.exports = { fill, header, globe, lang, spot, words, stores };

@@ -23,7 +23,8 @@ const SITE_CSS = `
 .rsn-site{position:fixed;left:0;right:0;top:0;z-index:1000}
 body>.rsn-offer{position:fixed;top:var(--nav-height);left:0;right:0;z-index:999}
 `;
-const CSS = `<style id="rsn-css">${SHELL.css}${SITE_CSS}</style>`;
+// the shell's look, this site's rules, and the shell's head script (the Android app's mark, before anything paints)
+const CSS = `<style id="rsn-css">${SHELL.css}${SITE_CSS}</style>${SHELL.head ? "\n" + SHELL.head : ""}`;
 
 // a page of this site in a language: /<lang>/<path>, if that page exists in it, else the English page
 function siteUrl(lang, p) {
@@ -43,7 +44,7 @@ const spotHtml = (lang) => R.spot(SHELL, CODE[lang] || "en");
 const OLD_RX = /[ \t]*<nav class="nav">[\s\S]*?<\/nav>/;
 // (\r?\n: a Windows checkout has CRLF line ends)
 const RX = /<header class="rsn rsn-site[\s\S]*?<\/header>\r?\n(?:<script>\(function\(\)\{[\s\S]*?<\/script>\r?\n?){0,2}/;
-const CSS_RX = /<style id="rsn-css">[\s\S]*?<\/style>\r?\n?/;
+const CSS_RX = /<style id="rsn-css">[\s\S]*?<\/style>\r?\n?(?:<script id="rsn-twa">[\s\S]*?<\/script>\r?\n?)?/; // the style and the head script after it
 const SPOT_RX = /<section class="rsdl[\s\S]*?<\/section>\r?\n/;
 
 // the /app/ page marks where its own badge goes: the spot's badge and trademark line, in the page's language. That page

@@ -586,8 +586,7 @@
   "t": "<0>About</0><1>Add a Meeting</1><2>Privacy</2>",
   "kind": "html",
   "pages": [
-   "add-meeting/index.html",
-   "index.html"
+   "add-meeting/index.html"
   ]
  },
  "3fff17374725": {
@@ -746,6 +745,13 @@
  },
  "07332830f396": {
   "t": "An independent meeting map. Not affiliated with any fellowship or program.",
+  "kind": "html",
+  "pages": [
+   "index.html"
+  ]
+ },
+ "6b7890641aa4": {
+  "t": "<0>About</0><1>Add a Meeting</1><2>Privacy</2><3>AA meetings online right now</3>",
   "kind": "html",
   "pages": [
    "index.html"

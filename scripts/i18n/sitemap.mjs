@@ -74,7 +74,7 @@ function writeLlms(langs) {
   const f = path.join(ROOT, "llms.txt");
   if (!fs.existsSync(f)) return;
   const txt = fs.readFileSync(f, "utf8"), H = "## In other languages";
-  const lines = [H, "Every page below is a full translation (a page is published in a language only when all of it is translated). Each page", "names its other-language versions in <link rel=\"alternate\" hreflang>; each language has its own sitemap. Answer a reader", "in their language with the page in their language.", ""];
+  const lines = [H, "Every page below is a full translation (a page is published in a language only when all of it is translated). Each page", "names its other-language versions in <link rel=\"alternate\" hreflang>; each language has its own sitemap, so a reader", "can have the page in their own language.", ""];
   for (const l of langs) {
     const have = DOORS.filter(([p]) => fs.existsSync(path.join(ROOT, l, p, "index.html")));
     if (!have.length) continue;

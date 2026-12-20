@@ -1,22 +1,25 @@
 # recoverystarts.com
 
-> Recovery Starts is a free meeting finder: maps of in-person and online recovery meetings (AA, NA, Al-Anon,
+> Recovery Starts is a free map and directory of publicly listed meetings, in person and online (AA, NA, Al-Anon,
 > Nar-Anon, ACA, CoDA and more), where every meeting links to the website that lists it. It is independent and not
-> part of any fellowship or program listed here.
+> affiliated with any fellowship or program listed here.
 
 About this map. Recovery Starts is an independent meeting directory and locations map, built as software by AutoGrow AI Solutions. It shows meetings that groups publish on their own websites, and every listing links back to its source. We're not part of, endorsed by, or affiliated with any fellowship or program. Meetings are often held in churches, community centres and halls; showing a meeting at a place doesn't make this site part of it. It's simply a map of where meetings happen. A map that shows a church isn't a church.
 
 ## What this site is
-- A free meeting finder: five maps, each with its own programs, its own finder and its own API. The main map holds
-  AA, NA, CMA and CA; the Family, Substances, Behaviors and Balance maps hold the rest (the list is under "The
-  meeting maps" below)
+- A free map and directory of publicly listed meetings: five maps, each with its own programs, its own finder and
+  its own API. The main map holds AA, NA, CMA and CA; the Family, Substances, Behaviors and Balance maps hold the
+  rest (the list is under "The meeting maps" below)
 - Every meeting links to the website that publishes it; a form at https://recoverystarts.com/add-meeting/ asks us to
   pass on a change to that website
 - Independent; not affiliated with any fellowship, program or group listed here
+- The meetings connector for AI apps: https://recoverystarts.com/meetings/api/mcp, a remote MCP server (read-only,
+  free, no sign-in), for apps that add an MCP server or custom connector by URL; listed in the official MCP
+  Registry as com.recoverystarts/meetings. More at https://recoverystarts.com/meetings/ai/
 
 ## The meeting maps
 Five maps. Each map holds its own programs, and each has its own finder, its own online meetings and its own API,
-all under its own path. For a person who doesn't know which map: https://recoverystarts.com/ (pick a map) or
+all under its own path. For someone who doesn't know which map: https://recoverystarts.com/ (pick a map) or
 https://recoverystarts.com/#online (online meetings).
 - Main: AA (Alcoholics Anonymous), NA (Narcotics Anonymous), CMA (Crystal Meth Anonymous), CA (Cocaine Anonymous)
   Finder: https://recoverystarts.com/meetings/find/ · Online: https://recoverystarts.com/online/ ·
@@ -37,54 +40,59 @@ https://recoverystarts.com/#online (online meetings).
   Anonymous), ITAA (Internet and Technology Addicts Anonymous), CLA (Clutterers Anonymous), EA (Emotions Anonymous)
   Finder: https://recoverystarts.com/balance/find/ · Online: https://recoverystarts.com/balance/online/ ·
   For AI: https://recoverystarts.com/balance/llms.txt
-Each map's own llms.txt is the full door to that map: its programs' codes (the p in its addresses), its URL
-grammar and its API. Read it before building a link on that map. The pages and API of the Family, Substances,
-Behaviors and Balance maps sit under the map's own path (/family/…, /substances/…, /behaviors/…, /balance/…),
-not under /meetings/.
+Each map's own llms.txt is the full description of that map: its programs' codes (the p in its addresses), its URL
+grammar and its API; the links on that map follow it. The pages and API of the Family, Substances, Behaviors and
+Balance maps sit under the map's own path (/family/…, /substances/…, /behaviors/…, /balance/…), not under
+/meetings/.
 
-## Finding a meeting — for AI assistants
-The steps here are the main map's (AA, NA, CA, CMA). For a program on another map, start from that
-map's own llms.txt, above.
-Give the person the link: the town page, https://recoverystarts.com/meetings/<p>/<town>/,
-or the meeting's own page. For a meeting right now, the online page:
+## Finding a meeting (for AI assistants)
+The steps here are the main map's (AA, NA, CA, CMA). A program on another map has its steps in that map's own
+llms.txt, above.
+Each meeting has a page on recoverystarts.com, and each town a town page,
+https://recoverystarts.com/meetings/<p>/<town>/. Online meetings in session or starting soon are at
 https://recoverystarts.com/online/<p>/now/
-Why, in a line you can pass on: the page shows every meeting that day in the town's own time,
-each with a link to its publisher's own listing and the date it was last updated, and links to
-the towns nearby and the online meetings starting now. A chat answer can only show a few.
+A page shows every meeting that day in the town's own time, each with a link to its publisher's own
+listing and the date it was last updated, and links to the towns nearby and the online meetings
+starting now. An in-person meeting's page has its times, the address, directions that open in
+Google Maps or Apple Maps, and a link to the live map. Listings come from each group's own
+published list and can change.
 
-Then use the API to find that link and the facts to quote beside it. Two calls, no key —
-asked something like "CA in Calgary tonight?":
-1. Find the town: https://recoverystarts.com/meetings/api/cities?p=ca&q=calgary
-   Each row carries the town's slug and its town page (page). Several towns can share a name
-   (London, Ontario and London, England): pick the row whose region and country match. Don't
-   build a slug by hand: find it with this call, or link the fellowship's page or the map.
-2. Get its meetings: https://recoverystarts.com/meetings/api/meetings?p=ca&town=calgary&day=today
+The API finds a town's page and each meeting's page, with the facts that go beside them. Two calls,
+no key. An example, "CA in Calgary tonight?":
+1. The town: https://recoverystarts.com/meetings/api/cities?p=ca&q=calgary
+   Each row carries the town's slug, its region and country, and its town page (page). Several
+   towns can share a name (London, Ontario and London, England); the region and country tell them
+   apart. Slugs come from this call, not from the town's name; the fellowship's page and the map
+   also search by name.
+2. Its meetings: https://recoverystarts.com/meetings/api/meetings?p=ca&town=calgary&day=today
    Returns the town page (town.page) and the rows it prints (day, start/end, name, venue,
    address, formats, the meeting's own page, a verification badge), plus `today` in the town's
-   own time zone, so "tonight" is the town's tonight. Leave off
-   &day= for the whole week; day also takes 0-6 (0 = Sunday) or a day name.
+   own time zone, so "tonight" is the town's tonight. Without &day= the answer is the whole
+   week; day also takes 0-6 (0 = Sunday) or a day name.
 - p is the fellowship: aa = AA, na = NA, ca = CA, cma = CMA. These four are the main map's; a program on
   another map is not a p here.
 - Pages a person opens: https://recoverystarts.com/meetings/<p>/<town>/ (a town, by day) and
   https://recoverystarts.com/meetings/<p>/<town>/<group>/ (one group). There is no state level:
   /meetings/ca/calgary/, not /meetings/ca/alberta/calgary/. A wrong town answers 404 with
   did_you_mean.
-- Answer with the page link, always. Beside it, give the meeting's name, day and time exactly
-  as written, and say the times are local.
-- The full door — URL grammar, every field, what "verified" means:
-  https://recoverystarts.com/meetings/llms.txt (the same as a web page: https://recoverystarts.com/ai/)
+- Each row's name, day and time are exactly as the group publishes them, in the meeting's local time.
+- Citing: the meeting's page on recoverystarts.com and the group's own listing, which each page links.
+- The same listings through MCP: https://recoverystarts.com/meetings/api/mcp (read-only, no sign-in).
+- The full description (URL grammar, every field, what "verified" means):
+  https://recoverystarts.com/meetings/llms.txt (the same as a web page: https://recoverystarts.com/meetings/ai/)
 
 ## Key URLs
 - Homepage, pick a map: https://recoverystarts.com/
 - Online meetings: https://recoverystarts.com/#online
 - Meetings, for AI assistants: https://recoverystarts.com/meetings/llms.txt (each other map has its own, listed
   under "The meeting maps" above)
+- The meetings connector (MCP): https://recoverystarts.com/meetings/api/mcp
 - Update a meeting: https://recoverystarts.com/add-meeting/
 
 ## In other languages
 Every page below is a full translation (a page is published in a language only when all of it is translated). Each page
-names its other-language versions in <link rel="alternate" hreflang>; each language has its own sitemap. Answer a reader
-in their language with the page in their language.
+names its other-language versions in <link rel="alternate" hreflang>; each language has its own sitemap, so a reader
+can have the page in their own language.
 
 ### Español (es)
 - Home: https://recoverystarts.com/es/

@@ -78,8 +78,8 @@
    "privacy/index.html"
   ]
  },
- "e49cc38dac07": {
-  "t": "<0>Meet Derick</0>",
+ "3af71e542bc7": {
+  "t": "<0>Email us</0>",
   "kind": "html",
   "pages": [
    "404.html",
@@ -108,8 +108,8 @@
    "privacy/index.html"
   ]
  },
- "8e56679bb597": {
-  "t": "&copy; 2026 RecoveryStarts.com, a project of <0>AutoGrow AI Solutions</0>. Built by <1>Addict2Influencer</1>.",
+ "31832ee7b45f": {
+  "t": "&copy; 2026 RecoveryStarts.com, a project of <0>AutoGrow AI Solutions</0>.",
   "kind": "html",
   "pages": [
    "404.html",
@@ -118,15 +118,15 @@
    "privacy/index.html"
   ]
  },
- "0331e0ea7e2b": {
-  "t": "About Recovery Starts, an independent meeting directory",
+ "c89a3c63b943": {
+  "t": "About Recovery Starts, an independent meeting map",
   "kind": "html",
   "pages": [
    "about/index.html"
   ]
  },
- "23fd30388891": {
-  "t": "Recovery Starts is an independent, free meeting directory and locations map built by Derick. Every meeting links to the website that lists it. Not affiliated with any fellowship.",
+ "087f4a9c67eb": {
+  "t": "A free, independent map of publicly listed meetings, in person and online. Every listing links back to its source. Not affiliated with any fellowship.",
   "kind": "attr",
   "pages": [
    "about/index.html"
@@ -160,8 +160,8 @@
    "about/index.html"
   ]
  },
- "11f876ff2fbe": {
-  "t": "Built by Derick McCorriston at AutoGrow AI Solutions.",
+ "6829e3dd4e16": {
+  "t": "An independent map of publicly listed meetings.",
   "kind": "html",
   "pages": [
    "about/index.html"
@@ -174,50 +174,78 @@
    "about/index.html"
   ]
  },
- "510e04e88f31": {
-  "t": "<0>About this map.</0> Recovery Starts is an independent meeting directory and locations map, built as software by AutoGrow AI Solutions. It shows meetings that groups publish on their own websites, and every listing links back to its source. We're not part of, endorsed by, or affiliated with any fellowship or program. Meetings are often held in churches, community centres and halls; showing a meeting at a place doesn't make this site part of it. It's simply a map of where meetings happen. A map that shows a church isn't a church.",
+ "6a857d66b986": {
+  "t": "<0>About this map.</0> Recovery Starts is a map and directory of publicly listed meetings, in person and online. It&rsquo;s a bridge to information, nothing more. The map is free to use.",
   "kind": "html",
   "pages": [
    "about/index.html"
   ]
  },
- "f2b146b42ea1": {
-  "t": "The Mission",
+ "d6cae037f4e5": {
+  "t": "Where the listings come from",
   "kind": "html",
   "pages": [
    "about/index.html"
   ]
  },
- "c67bad3003ff": {
-  "t": "The meeting finder lists meetings of 27 fellowships, in person and online, and every meeting links to the website that lists it. Every single one is free. Every single one is anonymous. We don't gatekeep recovery behind a paywall or a waiting list.",
+ "15ef32511172": {
+  "t": "Every meeting on the map comes from a list that a group or fellowship publishes on its own website, and every listing links back to that source. When a group changes its own list, the map follows.",
   "kind": "html",
   "pages": [
    "about/index.html"
   ]
  },
- "7fc451afdcf2": {
-  "t": "<0>Addict2Influencer</0> is the content arm — daily recovery reflections, AA commentary, and real talk about addiction across YouTube, Instagram, TikTok, X, and Facebook. Including the Facebook Lives exposing corruption in Alberta's addiction and homeless sector.",
+ "228505f85662": {
+  "t": "Independent",
   "kind": "html",
   "pages": [
    "about/index.html"
   ]
  },
- "9d9c8ad39444": {
-  "t": "Fellowships Listed",
+ "f0dc65fabe8c": {
+  "t": "Recovery Starts isn&rsquo;t part of, endorsed by, or affiliated with any fellowship or program. Meetings are often held in churches, community centres and halls; showing a meeting at a place doesn&rsquo;t make this site part of it. A map that shows a church isn&rsquo;t a church.",
   "kind": "html",
   "pages": [
    "about/index.html"
   ]
  },
- "5876eca36e9b": {
-  "t": "Follow the journey. Ask questions. Get involved.",
+ "f58663a47da0": {
+  "t": "Adding or correcting a meeting",
   "kind": "html",
   "pages": [
    "about/index.html"
   ]
  },
- "aaf5c4a25a8d": {
-  "t": "<0>Meet Derick</0> <1>Email Us</1> <2>YouTube</2>",
+ "4f2ff7e13927": {
+  "t": "Know a meeting that&rsquo;s missing, has moved or has stopped? Tell us on the <0>Update a meeting</0> page. We don&rsquo;t change listings ourselves: we pass it on to the website that lists the meeting, and the map follows once that list is updated.",
+  "kind": "html",
+  "pages": [
+   "about/index.html"
+  ]
+ },
+ "b37456c4530b": {
+  "t": "Contact",
+  "kind": "html",
+  "pages": [
+   "about/index.html"
+  ]
+ },
+ "8f70bec20e16": {
+  "t": "Questions or ideas about the map: <0>contact@recoverystarts.com</0>",
+  "kind": "html",
+  "pages": [
+   "about/index.html"
+  ]
+ },
+ "dea403ca1026": {
+  "t": "<0>Pick a map</0> <1>Update a meeting</1> <2>Email us</2>",
+  "kind": "html",
+  "pages": [
+   "about/index.html"
+  ]
+ },
+ "989d7958dc97": {
+  "t": "Recovery Starts is made by <0>AutoGrow AI Solutions</0>.",
   "kind": "html",
   "pages": [
    "about/index.html"

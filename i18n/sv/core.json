@@ -187,7 +187,6 @@
  "1b7995858fe8": "Om AA",
  "0b70417fcad6": "Raka svar när du inte vet var du ska börja.",
  "5d3be01d42f4": "Gå in →",
- "b23a193872fc": "Möten",
  "3fd2c0ad4691": "Riktiga möten i nio gemenskaper. Det svåraste är att gå in genom dörren.",
  "ab027ad27a96": "Hitta ett möte →",
  "8084ae3617d6": "12 Steg",
@@ -311,5 +310,8 @@
  "dea403ca1026": "<0>Välj en karta</0> <1>Uppdatera ett möte</1> <2>Mejla oss</2>",
  "989d7958dc97": "Recovery Starts görs av <0>AutoGrow AI Solutions</0>.",
  "3af71e542bc7": "<0>Mejla oss</0>",
- "31832ee7b45f": "© 2026 RecoveryStarts.com, ett projekt av <0>AutoGrow AI Solutions</0>."
+ "31832ee7b45f": "© 2026 RecoveryStarts.com, ett projekt av <0>AutoGrow AI Solutions</0>.",
+ "492c3fd72e2c": "<0><1>Integritet</1>:</0> Vi använder Google Analytics och Cloudflare Web Analytics för att se vilka sidor som hjälper människor och vad vi kan förbättra; Google sätter analyskakor. <2>Oberoende:</2> Inte knutet till någon gemenskap. <3>Användarvillkor</3>",
+ "8a5af9e6a3dd": "<0>Om oss</0><1>Lägg till ett möte</1><2>Integritet</2><3>Användarvillkor</3>",
+ "52b82a823482": "<0>Om oss</0><1>Lägg till ett möte</1><2>Integritet</2><3>Användarvillkor</3><4>AA-möten online just nu</4>"
 }

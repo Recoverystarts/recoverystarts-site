@@ -187,7 +187,6 @@
  "1b7995858fe8": "AA-Info",
  "0b70417fcad6": "Klare Antworten, wenn Sie nicht wissen, wo Sie anfangen sollen.",
  "5d3be01d42f4": "Hinein →",
- "b23a193872fc": "Meetings",
  "3fd2c0ad4691": "Echte Meetings in neun Gemeinschaften. Hineingehen ist das Schwerste.",
  "ab027ad27a96": "Ein Meeting finden →",
  "8084ae3617d6": "Zwölf Schritte",
@@ -311,5 +310,8 @@
  "dea403ca1026": "<0>Karte wählen</0> <1>Ein Meeting aktualisieren</1> <2>E-Mail an uns</2>",
  "989d7958dc97": "Recovery Starts wird von <0>AutoGrow AI Solutions</0> entwickelt.",
  "3af71e542bc7": "<0>E-Mail an uns</0>",
- "31832ee7b45f": "&copy; 2026 RecoveryStarts.com, ein Projekt von <0>AutoGrow AI Solutions</0>."
+ "31832ee7b45f": "&copy; 2026 RecoveryStarts.com, ein Projekt von <0>AutoGrow AI Solutions</0>.",
+ "492c3fd72e2c": "<0><1>Datenschutz</1>:</0> Wir nutzen Google Analytics und Cloudflare Web Analytics, um zu sehen, welche Seiten Menschen helfen und wo wir besser werden können; Google setzt dafür Analyse-Cookies. <2>Unabhängigkeit:</2> Mit keiner Gemeinschaft verbunden. <3>Nutzungsbedingungen</3>",
+ "8a5af9e6a3dd": "<0>Über uns</0><1>Meeting melden</1><2>Datenschutz</2><3>Nutzungsbedingungen</3>",
+ "52b82a823482": "<0>Über uns</0><1>Meeting melden</1><2>Datenschutz</2><3>Nutzungsbedingungen</3><4>AA-Meetings online, die gerade laufen</4>"
 }

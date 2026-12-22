@@ -89,7 +89,7 @@
 .home-what h2{font-size:var(--step-3);margin-bottom:.9rem;text-shadow:0 2px 20px rgba(0,0,0,.6)}
 .home-what p{color:var(--ink-soft);line-height:1.7;font-size:1.05rem;text-shadow:0 1px 14px rgba(0,0,0,.6)}
 .home-what a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
-/* the footer: four links (the last is the main map's /online/aa/now/) */
+/* the footer: the site's links (the last is the main map's /online/aa/now/), then the main online lists */
 .home-foot{position:relative;z-index:1;background:var(--sky,#0E111C);border-top:1px solid rgba(255,255,255,.08);padding:1.6rem 1.25rem;font-family:var(--font-ui)}
 .home-foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 2rem}
 .home-foot a{color:var(--ink-soft);display:inline-flex;align-items:center;min-height:44px}
@@ -312,6 +312,7 @@ body>.rsn-offer{position:fixed;top:var(--nav-height);left:0;right:0;z-index:999}
   <footer class="home-foot">
     <p class="home-note">Niezależna mapa mityngów. Niezwiązana z żadną wspólnotą ani programem.</p>
     <nav aria-label="Stopka"><a href="/pl/about/">O nas</a><a href="/pl/add-meeting/">Dodaj mityng</a><a href="/pl/privacy/">Prywatność</a><a href="/pl/terms/">Warunki korzystania</a><a href="/online/pl/aa/now/">Mityngi AA online, które trwają teraz</a></nav>
+    <nav aria-label="Mityngi online"><a href="/online/aa/?hl=pl">Mityngi AA online</a><a href="/online/na/?hl=pl">Mityngi NA online</a><a href="/family/online/al-anon/?hl=pl">Mityngi Al-Anon online</a></nav>
   </footer>
   <script>/*pick-your-map*/(function(){
 var fab=document.getElementById('pk-fab'),ov=document.getElementById('pick'),x=document.getElementById('pk-x'),box=document.getElementById('pick-maps'),src=document.getElementById('maps');

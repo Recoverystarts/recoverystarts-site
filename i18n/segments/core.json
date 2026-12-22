@@ -34,7 +34,8 @@
    "404.html",
    "about/index.html",
    "app/index.html",
-   "privacy/index.html"
+   "privacy/index.html",
+   "terms/index.html"
   ]
  },
  "d863ffb1b517": {
@@ -44,7 +45,8 @@
    "404.html",
    "about/index.html",
    "app/index.html",
-   "privacy/index.html"
+   "privacy/index.html",
+   "terms/index.html"
   ]
  },
  "b23a193872fc": {
@@ -65,7 +67,8 @@
    "404.html",
    "about/index.html",
    "app/index.html",
-   "privacy/index.html"
+   "privacy/index.html",
+   "terms/index.html"
   ]
  },
  "b65463cb6a42": {
@@ -75,7 +78,8 @@
    "404.html",
    "about/index.html",
    "app/index.html",
-   "privacy/index.html"
+   "privacy/index.html",
+   "terms/index.html"
   ]
  },
  "3af71e542bc7": {
@@ -85,7 +89,8 @@
    "404.html",
    "about/index.html",
    "app/index.html",
-   "privacy/index.html"
+   "privacy/index.html",
+   "terms/index.html"
   ]
  },
  "5aa5a8e8957a": {
@@ -95,17 +100,19 @@
    "404.html",
    "about/index.html",
    "app/index.html",
-   "privacy/index.html"
+   "privacy/index.html",
+   "terms/index.html"
   ]
  },
- "dbf60c3d4b3d": {
-  "t": "<0><1>Privacy</1>:</0> We use Google Analytics and Cloudflare Web Analytics to see which pages help people and where to improve; Google sets analytics cookies. <2>Independence:</2> Not affiliated with any fellowship.",
+ "492c3fd72e2c": {
+  "t": "<0><1>Privacy</1>:</0> We use Google Analytics and Cloudflare Web Analytics to see which pages help people and where to improve; Google sets analytics cookies. <2>Independence:</2> Not affiliated with any fellowship. <3>Terms of Use</3>",
   "kind": "html",
   "pages": [
    "404.html",
    "about/index.html",
    "app/index.html",
-   "privacy/index.html"
+   "privacy/index.html",
+   "terms/index.html"
   ]
  },
  "31832ee7b45f": {
@@ -115,7 +122,8 @@
    "404.html",
    "about/index.html",
    "app/index.html",
-   "privacy/index.html"
+   "privacy/index.html",
+   "terms/index.html"
   ]
  },
  "c89a3c63b943": {
@@ -139,7 +147,8 @@
    "about/index.html",
    "add-meeting/index.html",
    "index.html",
-   "privacy/index.html"
+   "privacy/index.html",
+   "terms/index.html"
   ]
  },
  "0a4470d64e9d": {
@@ -185,7 +194,8 @@
   "t": "Where the listings come from",
   "kind": "html",
   "pages": [
-   "about/index.html"
+   "about/index.html",
+   "terms/index.html"
   ]
  },
  "15ef32511172": {
@@ -227,7 +237,8 @@
   "t": "Contact",
   "kind": "html",
   "pages": [
-   "about/index.html"
+   "about/index.html",
+   "terms/index.html"
   ]
  },
  "8f70bec20e16": {
@@ -582,8 +593,8 @@
    "index.html"
   ]
  },
- "01f2b382d64e": {
-  "t": "<0>About</0><1>Add a Meeting</1><2>Privacy</2>",
+ "8a5af9e6a3dd": {
+  "t": "<0>About</0><1>Add a Meeting</1><2>Privacy</2><3>Terms of Use</3>",
   "kind": "html",
   "pages": [
    "add-meeting/index.html"
@@ -750,8 +761,8 @@
    "index.html"
   ]
  },
- "6b7890641aa4": {
-  "t": "<0>About</0><1>Add a Meeting</1><2>Privacy</2><3>AA meetings online right now</3>",
+ "52b82a823482": {
+  "t": "<0>About</0><1>Add a Meeting</1><2>Privacy</2><3>Terms of Use</3><4>AA meetings online right now</4>",
   "kind": "html",
   "pages": [
    "index.html"

@@ -164,7 +164,6 @@
  "1b7995858fe8": "Infos AA",
  "0b70417fcad6": "Des réponses simples quand vous ne savez pas par où commencer.",
  "5d3be01d42f4": "Entrer →",
- "b23a193872fc": "Réunions",
  "3fd2c0ad4691": "De vraies salles, dans neuf fraternités. Entrer est le plus difficile.",
  "ab027ad27a96": "Trouver une salle →",
  "8084ae3617d6": "Douze Étapes",
@@ -287,5 +286,8 @@
  "dea403ca1026": "<0>Choisir une carte</0> <1>Mettre à jour une réunion</1> <2>Nous écrire</2>",
  "989d7958dc97": "Recovery Starts est conçu par <0>AutoGrow AI Solutions</0>.",
  "3af71e542bc7": "<0>Nous écrire</0>",
- "31832ee7b45f": "© 2026 RecoveryStarts.com, un projet d'<0>AutoGrow AI Solutions</0>."
+ "31832ee7b45f": "© 2026 RecoveryStarts.com, un projet d'<0>AutoGrow AI Solutions</0>.",
+ "492c3fd72e2c": "<0><1>Confidentialité</1> :</0> nous utilisons Google Analytics et Cloudflare Web Analytics pour voir quelles pages aident les gens et ce qu’il faut améliorer ; Google dépose des témoins (cookies) de mesure d’audience. <2>Indépendance :</2> affilié à aucune fraternité. <3>Conditions d’utilisation</3>",
+ "8a5af9e6a3dd": "<0>À propos</0><1>Ajouter une réunion</1><2>Confidentialité</2><3>Conditions d’utilisation</3>",
+ "52b82a823482": "<0>À propos</0><1>Ajouter une réunion</1><2>Confidentialité</2><3>Conditions d’utilisation</3><4>Réunions AA en ligne en ce moment</4>"
 }

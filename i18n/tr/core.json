@@ -199,7 +199,6 @@
  "1b7995858fe8": "A.A. Bilgisi",
  "0b70417fcad6": "Nereden başlayacağınızdan emin değilken sade cevaplar.",
  "5d3be01d42f4": "Gir →",
- "b23a193872fc": "Toplantılar",
  "3fd2c0ad4691": "Dokuz topluluğun gerçek toplantıları. İçeri girmek işin en zor kısmı.",
  "ab027ad27a96": "Bir toplantı bul →",
  "8084ae3617d6": "12 Basamak",
@@ -312,5 +311,8 @@
  "dea403ca1026": "<0>Bir harita seçin</0> <1>Bir toplantıyı güncelle</1> <2>Bize yazın</2>",
  "989d7958dc97": "Recovery Starts, <0>AutoGrow AI Solutions</0> tarafından yapılır.",
  "3af71e542bc7": "<0>Bize yazın</0>",
- "31832ee7b45f": "&copy; 2026 RecoveryStarts.com, <0>AutoGrow AI Solutions</0>’ın bir projesidir."
+ "31832ee7b45f": "&copy; 2026 RecoveryStarts.com, <0>AutoGrow AI Solutions</0>’ın bir projesidir.",
+ "492c3fd72e2c": "<0><1>Gizlilik</1>:</0> Hangi sayfaların insanlara yardımcı olduğunu ve neyi iyileştirebileceğimizi görmek için Google Analytics ve Cloudflare Web Analytics kullanıyoruz; Google analiz çerezleri yerleştirir. <2>Bağımsızlık:</2> Hiçbir toplulukla bağlantılı değiliz. <3>Kullanım Koşulları</3>",
+ "8a5af9e6a3dd": "<0>Hakkımızda</0><1>Toplantı ekle</1><2>Gizlilik</2><3>Kullanım Koşulları</3>",
+ "52b82a823482": "<0>Hakkımızda</0><1>Toplantı ekle</1><2>Gizlilik</2><3>Kullanım Koşulları</3><4>Şu an süren çevrim içi AA toplantıları</4>"
 }

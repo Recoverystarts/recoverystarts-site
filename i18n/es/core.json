@@ -157,7 +157,6 @@
  "1b7995858fe8": "Sobre A.A.",
  "0b70417fcad6": "Respuestas sencillas cuando no sabes por dónde empezar.",
  "5d3be01d42f4": "Entrar →",
- "b23a193872fc": "Reuniones",
  "3fd2c0ad4691": "Salas reales en nueve comunidades. Entrar es lo más difícil.",
  "ab027ad27a96": "Encuentra una sala →",
  "8084ae3617d6": "Los 12 Pasos",
@@ -287,5 +286,8 @@
  "dea403ca1026": "<0>Elige un mapa</0> <1>Actualizar una reunión</1> <2>Escríbenos</2>",
  "989d7958dc97": "Recovery Starts es un proyecto de <0>AutoGrow AI Solutions</0>.",
  "3af71e542bc7": "<0>Escríbenos</0>",
- "31832ee7b45f": "&copy; 2026 RecoveryStarts.com, un proyecto de <0>AutoGrow AI Solutions</0>."
+ "31832ee7b45f": "&copy; 2026 RecoveryStarts.com, un proyecto de <0>AutoGrow AI Solutions</0>.",
+ "492c3fd72e2c": "<0><1>Privacidad</1>:</0> Usamos Google Analytics y Cloudflare Web Analytics para ver qué páginas ayudan a la gente y dónde mejorar; la de Google pone cookies de analítica. <2>Independencia:</2> Sin vínculo con ninguna comunidad. <3>Condiciones de uso</3>",
+ "8a5af9e6a3dd": "<0>Quiénes somos</0><1>Agregar reunión</1><2>Privacidad</2><3>Condiciones de uso</3>",
+ "52b82a823482": "<0>Quiénes somos</0><1>Agregar reunión</1><2>Privacidad</2><3>Condiciones de uso</3><4>Reuniones de AA en línea ahora mismo</4>"
 }

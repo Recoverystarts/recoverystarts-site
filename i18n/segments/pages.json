@@ -11,7 +11,7 @@
   "b65463cb6a42",
   "3af71e542bc7",
   "5aa5a8e8957a",
-  "dbf60c3d4b3d",
+  "492c3fd72e2c",
   "31832ee7b45f"
  ],
  "about/index.html": [
@@ -40,7 +40,7 @@
   "b65463cb6a42",
   "3af71e542bc7",
   "5aa5a8e8957a",
-  "dbf60c3d4b3d",
+  "492c3fd72e2c",
   "31832ee7b45f"
  ],
  "add-meeting/index.html": [
@@ -93,7 +93,7 @@
   "a48ffd972b5a",
   "a8782d25ef5d",
   "26c01e70a337",
-  "01f2b382d64e"
+  "8a5af9e6a3dd"
  ],
  "index.html": [
   "3fff17374725",
@@ -124,7 +124,7 @@
   "ede394a7479e",
   "07332830f396",
   "26c01e70a337",
-  "6b7890641aa4"
+  "52b82a823482"
  ],
  "app/index.html": [
   "907a296aa562",
@@ -141,7 +141,7 @@
   "b65463cb6a42",
   "3af71e542bc7",
   "5aa5a8e8957a",
-  "dbf60c3d4b3d",
+  "492c3fd72e2c",
   "31832ee7b45f"
  ],
  "privacy/index.html": [
@@ -185,7 +185,54 @@
   "b65463cb6a42",
   "3af71e542bc7",
   "5aa5a8e8957a",
-  "dbf60c3d4b3d",
+  "492c3fd72e2c",
+  "31832ee7b45f"
+ ],
+ "terms/index.html": [
+  "c864fd2dbcda",
+  "102934a8d813",
+  "7c09a85da708",
+  "0a4470d64e9d",
+  "97738411d629",
+  "9a8f64a85fa9",
+  "38000c895f50",
+  "7ab27bc4b8c7",
+  "22e294f95d74",
+  "494fd5d0108c",
+  "cd413e2bd4fe",
+  "a6a3d5418e23",
+  "dd1ae742d4a4",
+  "30640cefe54f",
+  "1de1511b0a32",
+  "92220b1f1b40",
+  "d6cae037f4e5",
+  "4941e2f75cc4",
+  "ed1c9c196f17",
+  "262887304748",
+  "9dee526420f4",
+  "bf541a99404a",
+  "fcadf799b646",
+  "13bad3d96fce",
+  "d0cf6d9d1f8b",
+  "f474152e7289",
+  "51c5a4e57be9",
+  "b1a6f886289a",
+  "151e540bfbb7",
+  "3c6234aa78a7",
+  "0242aa660ec2",
+  "4676ad8df95e",
+  "d03be534467b",
+  "b37456c4530b",
+  "d983299bf8b7",
+  "8befc59eac9c",
+  "2621f1b71db3",
+  "d863ffb1b517",
+  "b23a193872fc",
+  "192aa178cc05",
+  "b65463cb6a42",
+  "3af71e542bc7",
+  "5aa5a8e8957a",
+  "492c3fd72e2c",
   "31832ee7b45f"
  ]
 }

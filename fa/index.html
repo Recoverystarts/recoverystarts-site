@@ -217,9 +217,9 @@ html.rs-twa .rsn-stores,html.rs-app .rsn-stores{display:none!important}
 .rsn-offer{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:#0E3B36;color:#E6FFFA;padding:8px 16px;font:14px/1.4 Outfit,system-ui,sans-serif}
 .rsn-offer a{color:#5EEAD4;font-weight:600;text-decoration:underline}
 /* the way back after the phone's own language was opened: a small pill under the bar, gone by itself after a while */
-.rsn-offer.rsn-back{position:fixed;z-index:899;top:calc(var(--rsn-h) + 10px);right:50%;left:auto;bottom:auto;margin:0;transform:translateX(50%);animation:none;width:max-content;max-width:calc(100vw - 24px);gap:2px;flex-wrap:nowrap;padding:2px 18px 2px 4px;border:1px solid #2DD4BF;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-.rsn-back a{padding:10px 0}
-.rsn-offer button{background:none;border:0;color:inherit;font-size:22px;line-height:1;min-width:36px;min-height:36px;cursor:pointer}
+.rsn-back{display:flex;align-items:center;background:#0E3B36;color:#E6FFFA;font:14px/1.4 Outfit,system-ui,sans-serif;position:fixed;z-index:899;top:calc(var(--rsn-h) + 10px);right:50%;left:auto;bottom:auto;margin:0;transform:translateX(50%);animation:none;width:max-content;max-width:calc(100vw - 24px);gap:2px;flex-wrap:nowrap;padding:2px 18px 2px 4px;border:1px solid #2DD4BF;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.rsn-back a{padding:10px 0;color:#5EEAD4;font-weight:600;text-decoration:underline}
+.rsn-offer button,.rsn-back button{background:none;border:0;color:inherit;font-size:22px;line-height:1;min-width:36px;min-height:36px;cursor:pointer}
 /* any width where the bar's words don't fit (a longer language, a big font): rsn-snug hides the globe's word and tightens
    the gaps; if they still don't fit, rsn-tight takes the phone layout. Set by the few lines in siteNav that measure it. */
 .rsn-snug .rsn-cur{display:none}.rsn-snug .rsn-desk,.rsn-snug .rsn-grp{gap:10px}.rsn-snug .rsn-sep{padding-right:10px}
@@ -279,7 +279,7 @@ p.addEventListener('click',function(e){if(e.target!==p)return;var r=p.getBoundin
 <script>/*rsn-auto*/(function(){try{var S=sessionStorage,L=localStorage,g=document.querySelector('.rsn-globe'),h=document.querySelector('header.rsn');if(!g)return;
 var cur=(document.documentElement.lang||'en').toLowerCase().split('-')[0],find=function(c){var o=null;g.querySelectorAll('a[data-hl]').forEach(function(a){if(!o&&(a.getAttribute('data-hl')||'').toLowerCase().split('-')[0]===c)o=a});return o};
 if(S.getItem('rs_auto')==='1'&&cur!=='en'){S.setItem('rs_auto','2');var e=find('en');if(!e)return;var o=document.querySelector('.rsn-offer');if(o)o.remove();
-var bar=document.createElement('div');bar.className='rsn-offer rsn-back';bar.lang='en';bar.dir='ltr';var a=document.createElement('a');a.href=e.getAttribute('href');a.setAttribute('data-hl','en');a.textContent='View in English';var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','×');x.textContent='×';x.onclick=function(){bar.remove()};bar.appendChild(a);bar.appendChild(x);h.parentNode.insertBefore(bar,h.nextSibling);setTimeout(function(){bar.remove()},12000);return}
+var bar=document.createElement('div');bar.className='rsn-back';bar.lang='en';bar.dir='ltr';var a=document.createElement('a');a.href=e.getAttribute('href');a.setAttribute('data-hl','en');a.textContent='View in English';a.onclick=function(){try{L.setItem('rs_hl','en')}catch(e){}};var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','×');x.textContent='×';x.onclick=function(){bar.remove()};bar.appendChild(a);bar.appendChild(x);h.parentNode.insertBefore(bar,h.nextSibling);setTimeout(function(){bar.remove()},12000);return}
 if(cur!=='en'||navigator.webdriver||S.getItem('rs_auto')||L.getItem('rs_hl')||L.getItem('rs_lang_offer')||L.getItem('rs_hl_nooffer')||/(?:^|; )rs_hl=/.test(document.cookie)||/[?&]hl=/.test(location.search)||/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent))return;
 var first=String((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase().split('-')[0];if(first==='nn'||first==='no')first='nb';if(!first||first==='en')return;var to=find(first);if(!to)return;
 var u=new URL(to.getAttribute('href'),location.href);if(u.origin!==location.origin)return;

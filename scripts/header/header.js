@@ -43,7 +43,7 @@ const spotHtml = (lang) => R.spot(SHELL, CODE[lang] || "en");
 // the old bar, or an earlier stamp of this one (with the scripts after it)
 const OLD_RX = /[ \t]*<nav class="nav">[\s\S]*?<\/nav>/;
 // (\r?\n: a Windows checkout has CRLF line ends)
-const RX = /<header class="rsn rsn-site[\s\S]*?<\/header>\r?\n(?:<script>\(function\(\)\{[\s\S]*?<\/script>\r?\n?){0,2}/;
+const RX = /<header class="rsn rsn-site[\s\S]*?<\/header>\r?\n(?:<script>\(function\(\)\{[\s\S]*?<\/script>\r?\n?){0,2}(?:<script>\/\*rsn-\w+\*\/[\s\S]*?<\/script>\r?\n?)*/; // the shell's two scripts, then the ones it names (rsn-langbox, rsn-auto)
 const CSS_RX = /<style id="rsn-css">[\s\S]*?<\/style>\r?\n?(?:<script id="rsn-twa">[\s\S]*?<\/script>\r?\n?)?/; // the style and the head script after it
 const SPOT_RX = /<section class="rsdl[\s\S]*?<\/section>\r?\n/;
 

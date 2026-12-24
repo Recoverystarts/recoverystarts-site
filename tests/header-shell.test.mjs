@@ -67,3 +67,30 @@ test("every stamped page: the shell's bar once, its look and the app's mark in <
     assert.ok(!html.includes(".rsn-brand::before"), `${rel}: no logo tile`);
   }
 });
+
+test("the language box: a pop-up of cards that name themselves in the page's language; the phone's language opens from English pages only", () => {
+  assert.match(SHELL.templates.globe, /<dialog class="rsn-panel rsn-langs">/);
+  assert.match(SHELL.scripts, /Intl\.DisplayNames/);
+  const auto = /<script>\/\*rsn-auto\*\/([\s\S]*?)<\/script>/.exec(SHELL.scripts)[1];
+  // run it as a browser would: → the address it moves to, or null
+  const run = ({ page = "en", phone = ["es-MX"], kept = {}, search = "", ua = "Mozilla/5.0 Chrome/140", ref = "" } = {}) => {
+    let went = null;
+    const box = () => ({ getItem: (k) => kept[k] ?? null, setItem: (k, v) => { kept[k] = v; } }), st = box();
+    const links = ["en", "es", "fa"].filter((c) => c !== page).map((c) => ({ getAttribute: (k) => (k === "href" ? (c === "en" ? "/about/" : `/${c}/about/`) : c) }));
+    const el = () => ({ appendChild() {}, setAttribute() {}, remove() {} });
+    const doc = { documentElement: { lang: page }, cookie: "", referrer: ref, createElement: el, querySelector: (s) => (s === ".rsn-globe" ? { querySelectorAll: () => links } : s === "header.rsn" ? { parentNode: { insertBefore() {} } } : null) };
+    const location = { href: "https://recoverystarts.com/about/" + search, origin: "https://recoverystarts.com", search, hash: "", replace: (u) => { went = u; } };
+    new Function("document", "navigator", "location", "sessionStorage", "localStorage", "setTimeout", auto)(doc, { languages: phone, userAgent: ua }, location, st, st, () => {});
+    return went;
+  };
+  assert.equal(run(), "https://recoverystarts.com/es/about/");
+  assert.equal(run({ phone: ["en-CA", "es"] }), null, "an English phone stays");
+  assert.equal(run({ phone: ["ko-KR"] }), null, "a language the page doesn't have stays");
+  assert.equal(run({ page: "fa", phone: ["es"] }), null, "never off a page that isn't English: search engines read with an English browser");
+  assert.equal(run({ page: "fa", phone: ["en-US"] }), null);
+  assert.equal(run({ kept: { rs_hl: "en" } }), null, "a picked language is the reader's word");
+  assert.equal(run({ kept: { rs_lang_offer: "1" } }), null);
+  assert.equal(run({ search: "?hl=en" }), null);
+  assert.equal(run({ ua: "Mozilla/5.0 (compatible; Googlebot/2.1)" }), null);
+  assert.equal(run({ ref: "https://www.google.com/" }), "https://recoverystarts.com/es/about/?utm_source=google&utm_medium=organic", "a search visit stays a search visit in Analytics");
+});

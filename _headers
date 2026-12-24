@@ -63,3 +63,7 @@ https://:version.:project.pages.dev/*
 # OpenAI's domain check for the ChatGPT plugin reads this token as plain text.
 /.well-known/openai-apps-challenge
   Content-Type: text/plain; charset=utf-8
+
+# Review material for the ChatGPT plugin submission: reachable by link, kept out of search.
+/review/*
+  X-Robots-Tag: noindex

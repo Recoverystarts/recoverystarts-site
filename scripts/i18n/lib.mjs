@@ -36,6 +36,10 @@ export const LANGS = {
   ar: { name: "العربية", dir: "rtl", en: "Arabic" },
   tr: { name: "Türkçe", dir: "ltr", en: "Turkish" },
   he: { name: "עברית", dir: "rtl", en: "Hebrew" },
+  it: { name: "Italiano", dir: "ltr", en: "Italian" },
+  da: { name: "Dansk", dir: "ltr", en: "Danish" },
+  nb: { name: "Norsk", dir: "ltr", en: "Norwegian" },
+  fi: { name: "Suomi", dir: "ltr", en: "Finnish" },
 };
 
 const SKIP_TAGS = new Set(["script", "style", "noscript", "svg", "template", "code", "pre", "math", "iframe", "canvas", "video", "audio"]);

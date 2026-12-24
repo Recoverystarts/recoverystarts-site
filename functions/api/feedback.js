@@ -30,7 +30,7 @@ export const KINDS = { broken: "Something's broken", feature: "Feature idea", me
 export const THANKS = "Thanks, it's in our inbox. We read every one and will write back to the email you left.";
 const MAX = 4000;
 // the languages the panel comes in, as the mail names them
-export const PANEL_LANGS = { pt: "Portuguese", es: "Spanish", fr: "French", pl: "Polish", fa: "Persian", de: "German", sv: "Swedish", nl: "Dutch", hi: "Hindi", ja: "Japanese", ru: "Russian", ar: "Arabic", tr: "Turkish", he: "Hebrew" };
+export const PANEL_LANGS = { pt: "Portuguese", es: "Spanish", fr: "French", pl: "Polish", fa: "Persian", de: "German", sv: "Swedish", nl: "Dutch", hi: "Hindi", ja: "Japanese", ru: "Russian", ar: "Arabic", tr: "Turkish", he: "Hebrew", it: "Italian", da: "Danish", nb: "Norwegian", fi: "Finnish" };
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

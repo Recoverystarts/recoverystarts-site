@@ -94,3 +94,8 @@ test("the language box: a pop-up of cards that name themselves in the page's lan
   assert.equal(run({ ua: "Mozilla/5.0 (compatible; Googlebot/2.1)" }), null);
   assert.equal(run({ ref: "https://www.google.com/" }), "https://recoverystarts.com/es/about/?utm_source=google&utm_medium=organic", "a search visit stays a search visit in Analytics");
 });
+
+test("every script of the shell parses, and Back closes the phone's menu", () => {
+  for (const m of SHELL.scripts.matchAll(/<script>([\s\S]*?)<\/script>/g)) assert.doesNotThrow(() => new Function(m[1]), m[1].slice(0, 80));
+  assert.ok(/CloseWatcher\)document\.querySelectorAll\('\.rsn-phone'\)/.test(SHELL.scripts));
+});

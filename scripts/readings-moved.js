@@ -25,7 +25,7 @@ const ROOTS = [
   "12-concepts", "12-steps", "12-traditions", "aa-history", "aa-info", "aa-questions",
   "big-book", "daily-reflection", "daily-tradition", "start-here", "steps",
 ];
-const LANGS = ["ar", "de", "es", "fa", "fr", "he", "hi", "ja", "nl", "pl", "pt", "ru", "sv", "tr"];
+const LANGS = ["ar", "de", "es", "fa", "fr", "he", "hi", "ja", "nl", "pl", "pt", "ru", "sv", "tr", "it", "da", "nb", "fi"];
 
 const ALT = ROOTS.join("|");
 const LANG = `(?:(?:${LANGS.join("|")})/)?`;

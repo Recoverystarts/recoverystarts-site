@@ -206,3 +206,35 @@ can have the page in their own language.
 - The Meeting Finder app: https://recoverystarts.com/he/app/
 - Sitemap: https://recoverystarts.com/sitemap-he.xml
 
+### Italiano — Italian (it)
+- Home: https://recoverystarts.com/it/
+- About: https://recoverystarts.com/it/about/
+- Update a meeting: https://recoverystarts.com/it/add-meeting/
+- Privacy: https://recoverystarts.com/it/privacy/
+- The Meeting Finder app: https://recoverystarts.com/it/app/
+- Sitemap: https://recoverystarts.com/sitemap-it.xml
+
+### Dansk — Danish (da)
+- Home: https://recoverystarts.com/da/
+- About: https://recoverystarts.com/da/about/
+- Update a meeting: https://recoverystarts.com/da/add-meeting/
+- Privacy: https://recoverystarts.com/da/privacy/
+- The Meeting Finder app: https://recoverystarts.com/da/app/
+- Sitemap: https://recoverystarts.com/sitemap-da.xml
+
+### Norsk — Norwegian (nb)
+- Home: https://recoverystarts.com/nb/
+- About: https://recoverystarts.com/nb/about/
+- Update a meeting: https://recoverystarts.com/nb/add-meeting/
+- Privacy: https://recoverystarts.com/nb/privacy/
+- The Meeting Finder app: https://recoverystarts.com/nb/app/
+- Sitemap: https://recoverystarts.com/sitemap-nb.xml
+
+### Suomi — Finnish (fi)
+- Home: https://recoverystarts.com/fi/
+- About: https://recoverystarts.com/fi/about/
+- Update a meeting: https://recoverystarts.com/fi/add-meeting/
+- Privacy: https://recoverystarts.com/fi/privacy/
+- The Meeting Finder app: https://recoverystarts.com/fi/app/
+- Sitemap: https://recoverystarts.com/sitemap-fi.xml
+

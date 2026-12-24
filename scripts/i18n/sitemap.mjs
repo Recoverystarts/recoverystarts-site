@@ -14,7 +14,7 @@ import { ROOT, LANGS, tagOf } from "./lib.mjs";
 
 const SITE = "https://recoverystarts.com";
 // the day a language's pages went live: a language page's lastmod is never older than that
-const LIVE = { es: "2026-10-12", pt: "2026-10-12", fr: "2026-10-12", fa: "2026-10-13", pl: "2026-10-13", de: "2026-10-17", sv: "2026-10-17", nl: "2026-10-17", hi: "2026-10-18", ja: "2026-11-01", ru: "2026-11-01", ar: "2026-11-09", tr: "2026-11-09", he: "2026-11-30" };
+const LIVE = { es: "2026-10-12", pt: "2026-10-12", fr: "2026-10-12", fa: "2026-10-13", pl: "2026-10-13", de: "2026-10-17", sv: "2026-10-17", nl: "2026-10-17", hi: "2026-10-18", ja: "2026-11-01", ru: "2026-11-01", ar: "2026-11-09", tr: "2026-11-09", he: "2026-11-30", it: "2026-12-24", da: "2026-12-24", nb: "2026-12-24", fi: "2026-12-24" };
 const today = new Date().toISOString().slice(0, 10);
 const EN = path.join(ROOT, "sitemap-en.xml"), INDEX = path.join(ROOT, "sitemap.xml");
 

@@ -143,7 +143,7 @@
     whichOnline: 'Which online meeting?', roomPh: 'Type its name', alsoIn: 'also in {town}', onlineWord: 'online',
     noRoom: 'No online meeting by that name on our map.', more: 'And {n} more. Add a word to narrow it down.'
   };
-  var FILES = { pt: 1, es: 1, fr: 1, pl: 1, fa: 1, de: 1, sv: 1, nl: 1, hi: 1, ja: 1, ru: 1, ar: 1, tr: 1, he: 1 };
+  var FILES = { pt: 1, es: 1, fr: 1, pl: 1, fa: 1, de: 1, sv: 1, nl: 1, hi: 1, ja: 1, ru: 1, ar: 1, tr: 1, he: 1, it: 1, da: 1, nb: 1, fi: 1 };
   var RTL = { fa: 1, ar: 1, he: 1 };
   var HTML_LANG = d.documentElement.lang || 'en';
   var LANG = HTML_LANG.toLowerCase().split('-')[0];

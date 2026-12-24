@@ -20,6 +20,10 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://recoverystarts.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://recoverystarts.com/tr/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://recoverystarts.com/he/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://recoverystarts.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://recoverystarts.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://recoverystarts.com/nb/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://recoverystarts.com/fi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://recoverystarts.com/"/>
   </url>
   <url>
@@ -42,6 +46,10 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://recoverystarts.com/ar/about/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://recoverystarts.com/tr/about/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://recoverystarts.com/he/about/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://recoverystarts.com/it/about/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://recoverystarts.com/da/about/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://recoverystarts.com/nb/about/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://recoverystarts.com/fi/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://recoverystarts.com/about/"/>
   </url>
   <url>
@@ -64,6 +72,10 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://recoverystarts.com/ar/app/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://recoverystarts.com/tr/app/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://recoverystarts.com/he/app/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://recoverystarts.com/it/app/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://recoverystarts.com/da/app/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://recoverystarts.com/nb/app/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://recoverystarts.com/fi/app/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://recoverystarts.com/app/"/>
   </url>
 </urlset>

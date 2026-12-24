@@ -27,7 +27,7 @@ const only = (() => { const i = process.argv.indexOf("--only"); return i > 0 ? p
 // --drop: remove the pages of this language whose English page no longer exists (the only pages a run removes)
 const DROP = process.argv.includes("--drop");
 const SITE = "https://recoverystarts.com";
-const OG = { es: "es_LA", pt: "pt_BR", fr: "fr_CA", de: "de_DE", fa: "fa_IR", pl: "pl_PL", sv: "sv_SE", nl: "nl_NL", hi: "hi_IN", ja: "ja_JP", ru: "ru_RU", ar: "ar_AR", tr: "tr_TR", he: "he_IL", en: "en_US" };
+const OG = { es: "es_LA", pt: "pt_BR", fr: "fr_CA", de: "de_DE", fa: "fa_IR", pl: "pl_PL", sv: "sv_SE", nl: "nl_NL", hi: "hi_IN", ja: "ja_JP", ru: "ru_RU", ar: "ar_AR", tr: "tr_TR", he: "he_IL", it: "it_IT", da: "da_DK", nb: "nb_NO", fi: "fi_FI", en: "en_US" };
 
 // a language whose script needs its own type: a sheet loaded after /style.css on its pages
 const LANG_CSS = { hi: "style.hi.css", ja: "style.ja.css", ru: "style.ru.css", he: "style.he.css" };

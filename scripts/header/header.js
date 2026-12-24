@@ -14,7 +14,7 @@ const R = require("../../rs-shell/render.cjs");
 
 const ROOT = path.join(__dirname, "..", "..");
 // this site's language folders → the shell's (the map pages') language codes
-const CODE = { en: "en", es: "es", pt: "pt-BR", fr: "fr", fa: "fa", pl: "pl", de: "de", sv: "sv", nl: "nl", hi: "hi", ja: "ja", ru: "ru", ar: "ar", tr: "tr", he: "he" };
+const CODE = { en: "en", es: "es", pt: "pt-BR", fr: "fr", fa: "fa", pl: "pl", de: "de", sv: "sv", nl: "nl", hi: "hi", ja: "ja", ru: "ru", ar: "ar", tr: "tr", he: "he", it: "it", da: "da", nb: "nb", fi: "fi" };
 
 // this site's own rules on top of the shell's: the bar stays fixed at the top as the old one did (style.css leaves
 // var(--nav-height) for it), and the language offer line sits under it

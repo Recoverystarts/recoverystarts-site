@@ -20,7 +20,7 @@ const { isReadingPath } = require("../readings-moved.js");
 
 const ROOT = path.join(__dirname, "..", "..");
 const DIST = path.join(ROOT, "dist");
-const LANGS = ["de", "es", "fa", "fr", "hi", "ja", "nl", "pl", "pt", "ru", "sv", "ar", "tr", "he"];
+const LANGS = ["de", "es", "fa", "fr", "hi", "ja", "nl", "pl", "pt", "ru", "sv", "ar", "tr", "he", "it", "da", "nb", "fi"];
 const WARN_AT = 90000, FAIL_AT = 100000;
 // paths served by the meetings, family, substances and behaviors Workers at recoverystarts.com, not by Pages (the behaviors
 // Worker also serves /balance)

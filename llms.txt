@@ -32,8 +32,8 @@ https://recoverystarts.com/#online (online meetings).
   Anonymous), Pills A. (Pills Anonymous), DAA UK
   Finder: https://recoverystarts.com/substances/find/ · Online: https://recoverystarts.com/substances/online/ ·
   For AI: https://recoverystarts.com/substances/llms.txt
-- Behaviors: GA (Gamblers Anonymous), CoDA (Co-Dependents Anonymous), FA (Food Addicts in Recovery Anonymous),
-  FAA (Food Addicts Anonymous), GAA (Gaming Addicts Anonymous), SCA (Sexual Compulsives Anonymous)
+- Behaviors: GA (Gamblers Anonymous), CoDA (Co-Dependents Anonymous), FAA (Food Addicts Anonymous),
+  GAA (Gaming Addicts Anonymous), SCA (Sexual Compulsives Anonymous)
   Finder: https://recoverystarts.com/behaviors/find/ · Online: https://recoverystarts.com/behaviors/online/ ·
   For AI: https://recoverystarts.com/behaviors/llms.txt
 - Balance: DA (Debtors Anonymous), UA (Underearners Anonymous), SpA (Spenders Anonymous), WA (Workaholics

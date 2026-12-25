@@ -24,7 +24,7 @@ const LANGS = ["de", "es", "fa", "fr", "hi", "ja", "nl", "pl", "pt", "ru", "sv",
 const WARN_AT = 90000, FAIL_AT = 100000;
 // paths served by the meetings, family, substances and behaviors Workers at recoverystarts.com, not by Pages (the behaviors
 // Worker also serves /balance)
-const MAP_ROUTE = /^\/(meetings\/(aa|na|ca|cma|find|online|ai|try|about-this-data|tonight)(\/|$)|online(\/|$)|family(\/|$)|substances(\/|$)|behaviors(\/|$)|balance(\/|$))/;
+const MAP_ROUTE = /^\/(meetings\/(aa|na|ca|cma|find|online|ai|try|about-this-data|tonight|board)(\/|$)|online(\/|$)|family(\/|$)|substances(\/|$)|behaviors(\/|$)|balance(\/|$))/;
 const args = process.argv.slice(2);
 const base = args.includes("--base") ? args[args.indexOf("--base") + 1] : null;
 const only = args.includes("--only") ? args[args.indexOf("--only") + 1].split(",") : null;

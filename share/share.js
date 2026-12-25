@@ -46,11 +46,13 @@
     c.fillStyle = ink; c.font = font(600, 32); c.fillText('recoverystarts.com', X + S / 2, Y + S + 86); c.textAlign = 'left';
 
     if (one) {
-      var y = put(c, val('sh-name') || 'Your meeting’s name', L, 62, TW, 600, 72, 40, 3, 1.1), kind = val('sh-kind'), place = (val('sh-where') || 'The place, then the address').split(/,\s*/), first = place.shift();
+      /* the filler words only show while the card is empty, so they never print */
+      var blank = !val('sh-name') && !val('sh-when') && !val('sh-where'), kind = val('sh-kind'), when = val('sh-when') || (blank ? 'Day and time' : ''), place = (val('sh-where') || (blank ? 'The place, then the address' : '')).split(/,\s*/), first = place.shift();
+      var y = put(c, val('sh-name') || (blank ? 'Your meeting’s name' : 'Meeting'), L, 62, TW, 600, 72, 40, 3, 1.1);
       if (kind) { c.fillStyle = teal; y = put(c, /meeting/i.test(kind) ? kind : kind + ' meeting', L, y + 14, TW, 600, 34, 26, 1); }
-      c.fillStyle = ink; y = put(c, val('sh-when') || 'Day and time', L, y + 26, TW, 600, 44, 28, 2);
-      c.fillStyle = ink; y = put(c, first, L, y + 26, TW, 500, 34, 26, 2);
-      c.fillStyle = soft; put(c, place.join(', '), L, y + 6, TW, 400, 32, 25, 3, 1.22);
+      c.fillStyle = ink; if (when) y = put(c, when, L, y + 26, TW, 600, 44, 28, 2);
+      if (first) y = put(c, first, L, y + 26, TW, 500, 34, 26, 2);
+      c.fillStyle = soft; if (place.length) put(c, place.join(', '), L, y + 6, TW, 400, 32, 25, 3, 1.22);
     } else {
       if (ready) { c.save(); box(c, L, 60, 112, 112, 26); c.clip(); c.drawImage(icon, L, 60, 112, 112); c.restore(); }
       c.fillStyle = ink; c.font = font(600, 50); c.fillText('Meeting Finder', L + 136, 112); c.fillStyle = teal; c.font = font(500, 30); c.fillText('Free, no sign-up', L + 137, 156);
@@ -100,7 +102,7 @@
       if (!h1 || !(row.When || row.Where)) throw 0;
       var bd = d.querySelector('.sub .badge'); $('sh-kind').value = bd ? bd.textContent.trim().slice(0, 20) : '';
       $('sh-name').value = h1.textContent.trim().slice(0, 70);
-      $('sh-when').value = row.When ? days([].map.call(row.When.children, function (x) { return x.textContent.trim(); })).slice(0, 60) : '';
+      $('sh-when').value = row.When ? days(row.When.querySelector('div') ? [].map.call(row.When.children, function (x) { return x.textContent.trim(); }) : [row.When.textContent.trim()]).slice(0, 60) : '';
       $('sh-where').value = row.Where ? row.Where.innerHTML.replace(/<br\s*\/?>/gi, ', ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/, (Canada|USA|United States)$/, '').trim().slice(0, 120) : '';
       tell('Filled in from its page. Change anything you like.'); show();
     }).catch(function () { if (u === asked) { tell('We couldn’t read that page, so please type it in below. The code still opens it.', true); show(); } });

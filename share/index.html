@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9748639819382646" data-overlays="bottom" crossorigin="anonymous"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Free Meeting Cards to Print, With a QR Code</title>
-  <meta name="description" content="Print cards with a code that opens the free meeting map, or a card for one meeting with its time, place and page. Plus a banner for your group's website.">
-  <meta property="og:title" content="Free Meeting Cards to Print, With a QR Code">
-  <meta property="og:description" content="Print cards with a code that opens the free meeting map, or a card for one meeting with its time, place and page. Plus a banner for your group's website.">
+  <title>Meeting Cards, Signs &amp; Flyers to Print: AA, NA, Al-Anon</title>
+  <meta name="description" content="Free to print: cards, a full-page sign for the door, or a picture to post, with a QR code that opens the meeting map or your own meeting's page.">
+  <meta property="og:title" content="Meeting Cards, Signs &amp; Flyers to Print: AA, NA, Al-Anon">
+  <meta property="og:description" content="Free to print: cards, a full-page sign for the door, or a picture to post, with a QR code that opens the meeting map or your own meeting's page.">
   <meta property="og:url" content="https://recoverystarts.com/share/">
   <meta property="og:image" content="https://recoverystarts.com/assets/share/og-share-1200x630.jpg">
   <meta property="og:image:width" content="1200">
@@ -179,7 +179,7 @@ if(location.hash)u.hash=location.hash;S.setItem('rs_auto','1');location.replace(
     .sh-size { margin: .75rem 0 0; font-size: .88rem; color: var(--ink-dim); text-align: center; }
     .sh-form { display: grid; gap: 1.15rem; min-width: 0; }
     .sh-form [data-for] { display: grid; gap: 1rem; min-width: 0; }
-    .sh-form [hidden] { display: none; }
+    .sh-wrap [hidden] { display: none !important; }
     .sh-pick { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
     .sh-pick legend, .sh-field label { font-weight: 600; font-size: .95rem; margin-bottom: .4rem; padding: 0; display: block; }
     .sh-field label small { font-weight: 400; color: var(--ink-dim); font-size: .84rem; margin-left: .35rem; }
@@ -224,23 +224,31 @@ if(location.hash)u.hash=location.hash;S.setItem('rs_auto','1');location.replace(
   <main id="main">
     <section class="section">
       <div class="container sh-wrap">
-        <h1>Cards to print, links to share</h1>
-        <p class="sh-lead">Leave a few on the literature table, or hand one to somebody who&rsquo;s looking for a meeting. The code on the card opens the free map on their phone. No sign-up, and nothing to pay.</p>
+        <h1>Cards and signs to print</h1>
+        <p class="sh-lead">Leave cards on the literature table, put a sign on the door, or post a picture so people know where you meet. The code opens the free map, or your own meeting&rsquo;s page, on their phone. No sign-up, and nothing to pay.</p>
 
         <div class="sh-maker">
           <div class="sh-view">
             <canvas id="sh-card" width="2100" height="1200" role="img" aria-label="Your card"></canvas>
-            <p class="sh-size">3.5 &times; 2 inches, the usual business card</p>
+            <p class="sh-size" data-make="card">3.5 &times; 2 inches, the usual business card</p>
+            <p class="sh-size" data-make="sign" hidden>One full page, for a door or a notice board</p>
+            <p class="sh-size" data-make="post" hidden>Square, for Facebook, Instagram or a group chat</p>
           </div>
 
           <div class="sh-form">
+            <fieldset class="sh-pick"><legend>What to make</legend>
+              <label><input type="radio" name="sh-make" value="card" checked> <span>Cards</span></label>
+              <label><input type="radio" name="sh-make" value="sign"> <span>A sign</span></label>
+              <label><input type="radio" name="sh-make" value="post"> <span>A picture to post</span></label>
+            </fieldset>
+
             <fieldset class="sh-pick"><legend>What the code opens</legend>
               <label><input type="radio" name="sh-what" value="map" checked> <span>The whole map</span></label>
               <label><input type="radio" name="sh-what" value="one"> <span>One meeting</span></label>
             </fieldset>
 
             <div class="sh-field" data-for="map">
-              <label for="sh-from">Your group&rsquo;s name <small>if you want it on the card</small></label>
+              <label for="sh-from">Your group&rsquo;s name <small>if you want it on there</small></label>
               <input type="text" id="sh-from" maxlength="44" autocomplete="off">
             </div>
 
@@ -248,7 +256,7 @@ if(location.hash)u.hash=location.hash;S.setItem('rs_auto','1');location.replace(
               <div class="sh-field">
                 <label for="sh-link">The meeting&rsquo;s page on this site</label>
                 <input type="url" id="sh-link" inputmode="url" autocomplete="off" placeholder="https://recoverystarts.com/meetings/&hellip;">
-                <p class="sh-hint">Find it on <a href="/meetings/find/" target="_blank" rel="noopener">the map</a>, open its Info, and paste the page&rsquo;s link here. The card fills itself in.</p>
+                <p class="sh-hint">Find it on <a href="/meetings/find/" target="_blank" rel="noopener">the map</a>, open its Info, and paste the page&rsquo;s link here. It fills itself in.</p>
                 <p class="sh-say" id="sh-say" role="status" aria-live="polite"></p>
               </div>
               <div class="sh-field"><label for="sh-name">Name</label><input type="text" id="sh-name" maxlength="70" autocomplete="off"></div>
@@ -262,19 +270,20 @@ if(location.hash)u.hash=location.hash;S.setItem('rs_auto','1');location.replace(
               <label><input type="radio" name="sh-look" value="paper"> <span>White, easy on ink</span></label>
             </fieldset>
 
-            <fieldset class="sh-pick"><legend>Paper</legend>
+            <fieldset class="sh-pick" data-make="card sign"><legend>Paper</legend>
               <label><input type="radio" name="sh-paper" value="letter" checked> <span>Letter</span></label>
               <label><input type="radio" name="sh-paper" value="a4"> <span>A4</span></label>
             </fieldset>
 
             <div class="sh-go">
-              <button type="button" class="btn btn-glow" id="sh-print">Print 10 on a page</button>
-              <button type="button" class="sh-btn" id="sh-shop">Save for a print shop</button>
+              <button type="button" class="btn btn-glow" id="sh-print" data-make="card sign">Print 10 on a page</button>
+              <button type="button" class="sh-btn" id="sh-shop" data-make="card">Save for a print shop</button>
               <button type="button" class="sh-btn" id="sh-save">Save as a picture</button>
               <button type="button" class="sh-btn" id="sh-code">Save just the code</button>
             </div>
-            <p class="sh-hint">Print at actual size, with &ldquo;fit to page&rdquo; off. It lines up with standard 10-up card sheets (Avery 5371 and 8371), or use plain card and scissors. The print shop file has the extra edge they trim off.</p>
-            <p class="sh-hint">The card is drawn right on your own phone or computer.</p>
+            <p class="sh-hint" data-make="card">Print at actual size, with &ldquo;fit to page&rdquo; off. It lines up with standard 10-up card sheets (Avery 5371 and 8371), or use plain card and scissors. The print shop file has the extra edge they trim off.</p>
+            <p class="sh-hint" data-make="sign" hidden>If your printer leaves a white edge, that&rsquo;s fine: nothing sits near it.</p>
+            <p class="sh-hint">It&rsquo;s drawn right on your own phone or computer.</p>
           </div>
         </div>
 
@@ -291,7 +300,7 @@ if(location.hash)u.hash=location.hash;S.setItem('rs_auto','1');location.replace(
   </main>
 
   <script src="/share/qrcode.js?v=fbb6b69bce"></script>
-  <script src="/share/share.js?v=a7cd481e00"></script>
+  <script src="/share/share.js?v=efa5fe3b4d"></script>
 
 <section class="rsdl notranslate" translate="no" id="get-the-app" aria-label="Download the app">
 <h2 class="rsdl-h">Download the app</h2>
@@ -299,7 +308,7 @@ if(location.hash)u.hash=location.hash;S.setItem('rs_auto','1');location.replace(
 <p class="rsdl-tm" lang="en">Google Play and the Google Play logo are trademarks of Google LLC.</p>
 </section>
   <footer class="home-foot">
-    <nav aria-label="Footer"><a href="/about/">About</a><a href="/add-meeting/">Add a Meeting</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav>
+    <nav aria-label="Footer"><a href="/about/">About</a><a href="/add-meeting/">Add a Meeting</a><a href="/share/">Cards to Print</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav>
   </footer>
   <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="/app.js?v=d5abc5fd39"></script>
   <script src="/cosmos.js?v=316f600a1e"></script>

@@ -21,7 +21,6 @@ readings) are at https://12stepreflections.com, repo `Recoverystarts/12steprefle
 /
 ├── index.html              # Home
 ├── about/  add-meeting/  privacy/   # one folder per page, served at /<folder>/
-├── share/                  # cards to print and links for other sites; the code on the cards opens /card (functions/card.js)
 ├── <lang>/                 # translated pages (built by scripts/i18n/)
 ├── style.css  app.js       # shared styles and site script
 ├── rs-shell/               # THE header, 🌐 and "Download the app" spot of every page on recoverystarts.com

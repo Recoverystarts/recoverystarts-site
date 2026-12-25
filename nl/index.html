@@ -84,6 +84,15 @@
 .maps.on .mc-pills a{background:#042F2E;border-color:#042F2E;color:#F2F4FF}
 .maps.on .mc-pills a:hover{background:#0B3F3D;color:#fff}
 @media (prefers-reduced-motion:no-preference){.maps.fade .mapcard,.maps.fade .mc-top,.maps.fade .mc-dot,.maps.fade .mc-go,.maps.fade .mc-pills a{transition:background-color .4s ease,color .4s ease,border-color .4s ease,box-shadow .4s ease}}
+/* the meeting board: a card under the maps, for whoever runs the room */
+.home-board{padding:0 0 2.5rem}
+.boardcard{display:grid;grid-template-columns:1fr;gap:18px;align-items:center;background:#1A1528;border:1.5px solid #8B5CF6;border-radius:20px;padding:14px;box-shadow:0 0 26px -4px rgba(139,92,246,.42)}
+.boardcard img{display:block;width:100%;height:auto;border-radius:12px;background:#000}
+.boardcard h2{font:500 clamp(1.5rem,3.4vw,2.1rem)/1.15 var(--font-display);letter-spacing:-.01em;margin:0 0 .6rem;color:#F2F4FF}
+.boardcard p{color:var(--ink-soft);font-size:1.05rem;line-height:1.6;margin:0 0 1.1rem}
+.boardcard .btn{min-height:52px;justify-content:center;font-size:1.02rem;padding:13px 30px}
+@media (min-width:900px){.boardcard{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;padding:16px 28px 16px 16px}}
+@media (max-width:480px){.boardcard .btn{display:flex}}
 /* What is Recovery Starts? */
 .home-what{padding:1.5rem 0 3rem;max-width:46rem}
 .home-what h2{font-size:var(--step-3);margin-bottom:.9rem;text-shadow:0 2px 20px rgba(0,0,0,.6)}
@@ -333,6 +342,17 @@ if(location.hash)u.hash=location.hash;S.setItem('rs_auto','1');location.replace(
         <div class="mapcard" style="--c:#EC4899">
           <a class="mc-top" href="/balance/find/?hl=nl" data-in="/balance/find/?hl=nl" data-on="/balance/online/?hl=nl"><span class="mc-dot"></span><span class="mc-name">Balans</span><span class="mc-go" aria-hidden="true">→</span></a>
           <div class="mc-pills"><a href="/balance/find/?hl=nl#p=da" data-in="/balance/find/?hl=nl#p=da" data-on="/balance/online/da/?hl=nl" translate="no">DA</a><a href="/balance/find/?hl=nl#p=ua" data-in="/balance/find/?hl=nl#p=ua" data-on="/balance/online/ua/?hl=nl" translate="no">UA</a><a href="/balance/find/?hl=nl#p=spa" data-in="/balance/find/?hl=nl#p=spa" data-on="/balance/online/spa/?hl=nl" translate="no">SpA</a><a href="/balance/find/?hl=nl#p=wa" data-in="/balance/find/?hl=nl#p=wa" data-on="/balance/online/wa/?hl=nl" translate="no">WA</a><a href="/balance/find/?hl=nl#p=itaa" data-in="/balance/find/?hl=nl#p=itaa" data-on="/balance/online/itaa/?hl=nl" translate="no">ITAA</a><a href="/balance/find/?hl=nl#p=cla" data-in="/balance/find/?hl=nl#p=cla" data-on="/balance/online/cla/?hl=nl" translate="no">CLA</a><a href="/balance/find/?hl=nl#p=ea" data-in="/balance/find/?hl=nl#p=ea" data-on="/balance/online/ea/?hl=nl" translate="no">EA</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-board" id="board">
+      <div class="boardcard">
+        <img src="/assets/meeting-board.webp" width="1040" height="598" alt="" loading="lazy" decoding="async">
+        <div>
+          <h2>Zet de volgende meetings op je tv</h2>
+          <p>Een gratis live bord voor een clubhuis, een centrum of elke ruimte met een tv of beamer. Kies je plaats en het toont wat er straks in de buurt begint.</p>
+          <a class="btn btn-in" href="/meetings/board/?hl=nl">Bord instellen</a>
         </div>
       </div>
     </section>

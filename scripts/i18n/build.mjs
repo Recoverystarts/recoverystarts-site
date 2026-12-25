@@ -148,8 +148,8 @@ for (const rel of Object.keys(pageIds)) {
   // links to pages that exist in this language: the ones this build can write, and the kept ones (built earlier; their
   // English has moved ahead since, but the language's page is still there and live)
   // …and the meeting maps (the same origin, each with its own language switch: ?hl=<lang>): the main map under /meetings/
-  // and /online/, and the family, substance, behaviors and balance maps under /family/, /substances/, /behaviors/ and
-  // /balance/. The homepage's map cards keep both of each link's addresses in data-in / data-on (its In person / Online
+  // and /online/, and the family, substance, behaviors, balance and relations maps under /family/, /substances/, /behaviors/,
+  // /balance/ and /relations/. The homepage's map cards keep both of each link's addresses in data-in / data-on (its In person / Online
   // switch copies one into href), so those are rewritten the same way.
   // The main map's online "right now" pages (/online/now/, /online/aa/now/ …) are the exception: each has a listed copy
   // per language at an address of its own, /online/<lang>/[<fellowship>/]now/ (meeting-finder's server/maps.mjs
@@ -159,7 +159,7 @@ for (const rel of Object.keys(pageIds)) {
     if (r && (ready.has(r) || kept.has(r))) return `${a}/${lang}${url}"`;
     const now = /^\/online\/(?:([a-z][a-z-]*)\/)?now\/$/.exec(url);
     if (now) return `${a}/online/${lang}/${now[1] ? now[1] + "/" : ""}now/"`;
-    if (/^\/(meetings|online|family|substances|behaviors|balance)(\/|$)/.test(url) && !/[?&]hl=/.test(url)) { const [p, h = ""] = url.split("#"); return `${a}${p}${p.includes("?") ? "&amp;" : "?"}hl=${lang}${h ? "#" + h : ""}"`; }
+    if (/^\/(meetings|online|family|substances|behaviors|balance|relations)(\/|$)/.test(url) && !/[?&]hl=/.test(url)) { const [p, h = ""] = url.split("#"); return `${a}${p}${p.includes("?") ? "&amp;" : "?"}hl=${lang}${h ? "#" + h : ""}"`; }
     return m;
   });
   // "our translation" note, under the page's h1 (its link goes to the English page, so it's put in after the links above)

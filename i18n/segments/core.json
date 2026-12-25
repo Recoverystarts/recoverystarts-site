@@ -712,8 +712,8 @@
    "index.html"
   ]
  },
- "3d7a30872aa2": {
-  "t": "<0>GA</0><1>CoDA</1><2>FAA</2><3>GAA</3><4>SCA</4>",
+ "a78a214122da": {
+  "t": "<0>GA</0><1>CoDA</1><2>FAA</2><3>GAA</3>",
   "kind": "html",
   "pages": [
    "index.html"
@@ -728,6 +728,41 @@
  },
  "2e8d4a47c9c9": {
   "t": "<0>DA</0><1>UA</1><2>SpA</2><3>WA</3><4>ITAA</4><5>CLA</5><6>EA</6>",
+  "kind": "html",
+  "pages": [
+   "index.html"
+  ]
+ },
+ "edf7b514672c": {
+  "t": "<0></0><1>Relations</1><2>→</2>",
+  "kind": "html",
+  "pages": [
+   "index.html"
+  ]
+ },
+ "38efa04f36a9": {
+  "t": "<0>S.L.A.A.</0><1>SCA</1>",
+  "kind": "html",
+  "pages": [
+   "index.html"
+  ]
+ },
+ "e8b9160dbf7a": {
+  "t": "Put the next meetings on your TV",
+  "kind": "html",
+  "pages": [
+   "index.html"
+  ]
+ },
+ "449224f5b996": {
+  "t": "A free live board for a clubhouse, a centre or any room with a TV or projector. Pick your town and it shows what starts next nearby.",
+  "kind": "html",
+  "pages": [
+   "index.html"
+  ]
+ },
+ "6b71aa7cae31": {
+  "t": "Set up a board",
   "kind": "html",
   "pages": [
    "index.html"

@@ -202,7 +202,6 @@
 /:lang/steps/* /:lang/ 301
 /sitemap-reading.xml /sitemap.xml 301
 
-# /share/ and /card were up for part of 2026-12-24 and taken down the same evening
 /share/ / 301
 /share / 301
 /card / 301

@@ -5,7 +5,7 @@
  * or the meeting pages' .rsn-in), and on the home page a "Feedback · Report or suggest" button at the top, across from
  * "Pick your map", while the hero is on screen. Tapping either opens a panel with three choices: something's broken, a feature idea, or a meeting's
  * info is wrong; that one finds the meeting on our maps: the program first (the main map's, Family's, Substances',
- * Behaviors' or Balance's), then in person (town → meeting, searched as they type) or online (by the room's name), with
+ * Behaviors', Balance's or Relations'), then in person (town → meeting, searched as they type) or online (by the room's name), with
  * "I can't find it" for a plain text box at any step. The panel sits above anything pinned over the bottom of the screen (the sticky ad). Each asks for the visitor's email and posts to /api/feedback (recoverystarts-site
  * functions/api/feedback.js), which emails addict2influencer@gmail.com with the visitor as reply-to.
  * A meeting page's own "Report a problem with this meeting" link (/add-meeting/?page=…&name=…) opens the panel too, at
@@ -279,6 +279,7 @@
   //   <base>/api/cities?q=<typed>&p=<program>    towns where that program meets
   //   <base>/api/meetings?town=<slug>&p=<program> that town's meetings
   //   <base>/api/rooms?q=<typed>&p=<program>      online rooms by name
+  // (an answer may carry `statement`, words a program asked to have beside its meetings: they go under the list)
   // and laying its pages out the same way: <base>/<program>/<town>/<meeting>/. A program is on one map only.
   // A picked meeting has two lines: `line`, what the visitor sees, in the page's language; `text`, what our inbox gets,
   // in English.
@@ -286,8 +287,9 @@
     { base: '/meetings', progs: [['aa', 'AA', 'Alcoholics Anonymous'], ['na', 'NA', 'Narcotics Anonymous'], ['ca', 'CA', 'Cocaine Anonymous'], ['cma', 'CMA', 'Crystal Meth Anonymous']] },
     { base: '/family', progs: [['al-anon', 'Al-Anon', 'Al-Anon Family Groups'], ['nar-anon', 'Nar-Anon', 'Nar-Anon Family Groups'], ['gam-anon', 'Gam-Anon', 'Gam-Anon Family Groups'], ['families-anonymous', 'Families A.', ''], ['co-anon', 'Co-Anon', 'Co-Anon Family Groups'], ['aca', 'ACA', 'Adult Children of Alcoholics & Dysfunctional Families']] },
     { base: '/substances', progs: [['ma', 'MA', 'Marijuana Anonymous'], ['nica', 'NicA', 'Nicotine Anonymous'], ['daa', 'DAA', 'Drug Addicts Anonymous'], ['ha', 'HA', 'Heroin Anonymous'], ['pa', 'Pills A.', ''], ['daauk', 'DAA UK', 'Drug Addicts Anonymous UK']] },
-    { base: '/behaviors', progs: [['ga', 'GA', 'Gamblers Anonymous'], ['coda', 'CoDA', 'Co-Dependents Anonymous'], ['faa', 'FAA', 'Food Addicts Anonymous'], ['gaa', 'GAA', 'Gaming Addicts Anonymous'], ['sca', 'SCA', 'Sexual Compulsives Anonymous']] },
-    { base: '/balance', progs: [['da', 'DA', 'Debtors Anonymous'], ['ua', 'UA', 'Underearners Anonymous'], ['spa', 'SpA', 'Spenders Anonymous'], ['wa', 'WA', 'Workaholics Anonymous'], ['itaa', 'ITAA', 'Internet and Technology Addicts Anonymous'], ['cla', 'CLA', 'Clutterers Anonymous'], ['ea', 'EA', 'Emotions Anonymous']] }
+    { base: '/behaviors', progs: [['ga', 'GA', 'Gamblers Anonymous'], ['coda', 'CoDA', 'Co-Dependents Anonymous'], ['faa', 'FAA', 'Food Addicts Anonymous'], ['gaa', 'GAA', 'Gaming Addicts Anonymous']] },
+    { base: '/balance', progs: [['da', 'DA', 'Debtors Anonymous'], ['ua', 'UA', 'Underearners Anonymous'], ['spa', 'SpA', 'Spenders Anonymous'], ['wa', 'WA', 'Workaholics Anonymous'], ['itaa', 'ITAA', 'Internet and Technology Addicts Anonymous'], ['cla', 'CLA', 'Clutterers Anonymous'], ['ea', 'EA', 'Emotions Anonymous']] },
+    { base: '/relations', progs: [['slaa', 'S.L.A.A.', 'Sex and Love Addicts Anonymous'], ['sca', 'SCA', 'Sexual Compulsives Anonymous']] }
   ];
   var PROG = {};   // code → { code, label, full, map, words: what a visitor might start typing for it }
   MAPS.forEach(function (m) { m.progs = m.progs.map(function (p) { return (PROG[p[0]] = { code: p[0], label: p[1], full: p[2], map: m, words: fold(p[0] + ' ' + p[1] + ' ' + p[1].replace(/[^A-Za-z ]/g, '') + ' ' + p[2]).split(/[^a-z0-9]+/).filter(Boolean) }); }); });
@@ -346,6 +348,7 @@
       getJSON(api('meetings') + '?town=' + encodeURIComponent(slug) + '&p=' + st.prog).then(function (j) {
         if (my !== seq) return;
         if (fromPage && j.town) st.town = { city: j.town.city, slug: j.town.slug, region: j.town.region, country: j.town.country };
+        st.said = j.statement || '';
         st.list = (j.meetings || []).map(function (m) {
           return { m: m, hay: fold(join([m.name, m.group, m.venue, m.address, m.day_name, m.start_12h, TR && dayName(m.day, '')], ' ')) };
         });
@@ -354,6 +357,9 @@
       render();
     }
 
+    // the words a program asked to have beside its meetings, in its own English
+    function said(p, j) { p.textContent = (j && j.statement) || ''; }
+    function saidLine() { var p = el('p', 'rsfb-note'); p.lang = 'en'; p.dir = 'ltr'; return p; }
     function lab(text, forId) { var l = el('label'); if (forId) l.htmlFor = forId; l.textContent = text; return l; }
     function linkBtn(text, fn) { var b = el('button', 'rsfb-link'); b.type = 'button'; b.textContent = text; b.addEventListener('click', fn); return b; }
     // a name is the publisher's, in whatever script it was published: it stays on the panel's side (right on a
@@ -470,7 +476,7 @@
       var opts = el('div', 'rsfb-opts'), note = el('p', 'rsfb-note'); note.setAttribute('aria-live', 'polite');
       opts.setAttribute('role', 'group'); opts.setAttribute('aria-label', T('whichFellowship'));
       var show = function () {
-        var words = fold(i.value).split(/\s+/).filter(Boolean);
+        var words = fold(i.value).replace(/\./g, '').split(/\s+/).filter(Boolean);
         // every typed word starts one of the program's words: "al" finds Al-Anon, "gam" Gamblers and Gam-Anon, "da" DA and DAA
         var hits = all.filter(function (p) { return words.every(function (w) { return p.words.some(function (x) { return x.indexOf(w) === 0; }); }); });
         opts.innerHTML = '';
@@ -515,8 +521,9 @@
     function renderMeetings(val) {
       box.appendChild(lab(T('whichProg', { p: P().label }), 'rsfb-q'));
       var opts = el('div', 'rsfb-opts'), note = el('p', 'rsfb-note'); note.setAttribute('aria-live', 'polite');
-      var i = searchInput('rsfb-q', T('meetingSearchPh'), show);
-      box.appendChild(i); box.appendChild(opts); box.appendChild(note); box.appendChild(cantFind());
+      var i = searchInput('rsfb-q', T('meetingSearchPh'), show), asked = saidLine();
+      if (Array.isArray(st.list)) said(asked, { statement: st.said });
+      box.appendChild(i); box.appendChild(opts); box.appendChild(note); box.appendChild(asked); box.appendChild(cantFind());
       if (val) { i.value = val; flow(i); }
       show();
       function show() {
@@ -540,11 +547,11 @@
 
     function renderRooms(val) {
       box.appendChild(lab(T('whichOnline'), 'rsfb-q'));
-      var opts = el('div', 'rsfb-opts'), note = el('p', 'rsfb-note'); note.setAttribute('aria-live', 'polite');
+      var opts = el('div', 'rsfb-opts'), note = el('p', 'rsfb-note'), asked = saidLine(); note.setAttribute('aria-live', 'polite');
       var i = searchInput('rsfb-q', T('roomPh'), function () {
         clearTimeout(timer);
         var q = i.value.trim();
-        if (q.length < 2) { opts.innerHTML = ''; note.textContent = ''; return; }
+        if (q.length < 2) { opts.innerHTML = ''; note.textContent = ''; said(asked); return; }
         timer = setTimeout(function () {
           var my = ++seq; note.textContent = T('looking');
           getJSON(api('rooms') + '?q=' + encodeURIComponent(q) + '&p=' + st.prog).then(function (j) {
@@ -558,12 +565,13 @@
                 render(); focusIn('#rsfb-t');
               }));
             });
+            said(asked, (j.rooms || []).length ? j : null);
             note.textContent = !(j.rooms || []).length ? T('noRoom')
               : j.more ? T('more', { n: num(j.more) }) : '';
           }).catch(function () { if (my === seq) note.textContent = T('noLoad'); });
         }, 250);
       });
-      box.appendChild(i); box.appendChild(opts); box.appendChild(note); box.appendChild(cantFind());
+      box.appendChild(i); box.appendChild(opts); box.appendChild(note); box.appendChild(asked); box.appendChild(cantFind());
       if (val) { i.value = val; flow(i); i.dispatchEvent(new Event('input')); }
     }
 

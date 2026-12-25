@@ -7,9 +7,9 @@
 About this map. Recovery Starts is an independent meeting directory and locations map, built as software by AutoGrow AI Solutions. It shows meetings that groups publish on their own websites, and every listing links back to its source. We're not part of, endorsed by, or affiliated with any fellowship or program. Meetings are often held in churches, community centres and halls; showing a meeting at a place doesn't make this site part of it. It's simply a map of where meetings happen. A map that shows a church isn't a church.
 
 ## What this site is
-- A free map and directory of publicly listed meetings: five maps, each with its own programs, its own finder and
-  its own API. The main map holds AA, NA, CMA and CA; the Family, Substances, Behaviors and Balance maps hold the
-  rest (the list is under "The meeting maps" below)
+- A free map and directory of publicly listed meetings: six maps, each with its own programs, its own finder and
+  its own API. The main map holds AA, NA, CMA and CA; the Family, Substances, Behaviors, Balance and Relations
+  maps hold the rest (the list is under "The meeting maps" below)
 - Every meeting links to the website that publishes it; a form at https://recoverystarts.com/add-meeting/ asks us to
   pass on a change to that website
 - Independent; not affiliated with any fellowship, program or group listed here
@@ -18,7 +18,7 @@ About this map. Recovery Starts is an independent meeting directory and location
   Registry as com.recoverystarts/meetings. More at https://recoverystarts.com/meetings/ai/
 
 ## The meeting maps
-Five maps. Each map holds its own programs, and each has its own finder, its own online meetings and its own API,
+Six maps. Each map holds its own programs, and each has its own finder, its own online meetings and its own API,
 all under its own path. For someone who doesn't know which map: https://recoverystarts.com/ (pick a map) or
 https://recoverystarts.com/#online (online meetings).
 - Main: AA (Alcoholics Anonymous), NA (Narcotics Anonymous), CMA (Crystal Meth Anonymous), CA (Cocaine Anonymous)
@@ -33,17 +33,20 @@ https://recoverystarts.com/#online (online meetings).
   Finder: https://recoverystarts.com/substances/find/ · Online: https://recoverystarts.com/substances/online/ ·
   For AI: https://recoverystarts.com/substances/llms.txt
 - Behaviors: GA (Gamblers Anonymous), CoDA (Co-Dependents Anonymous), FAA (Food Addicts Anonymous),
-  GAA (Gaming Addicts Anonymous), SCA (Sexual Compulsives Anonymous)
+  GAA (Gaming Addicts Anonymous)
   Finder: https://recoverystarts.com/behaviors/find/ · Online: https://recoverystarts.com/behaviors/online/ ·
   For AI: https://recoverystarts.com/behaviors/llms.txt
 - Balance: DA (Debtors Anonymous), UA (Underearners Anonymous), SpA (Spenders Anonymous), WA (Workaholics
   Anonymous), ITAA (Internet and Technology Addicts Anonymous), CLA (Clutterers Anonymous), EA (Emotions Anonymous)
   Finder: https://recoverystarts.com/balance/find/ · Online: https://recoverystarts.com/balance/online/ ·
   For AI: https://recoverystarts.com/balance/llms.txt
+- Relations: S.L.A.A. (Sex and Love Addicts Anonymous), SCA (Sexual Compulsives Anonymous)
+  Finder: https://recoverystarts.com/relations/find/ · Online: https://recoverystarts.com/relations/online/ ·
+  For AI: https://recoverystarts.com/relations/llms.txt
 Each map's own llms.txt is the full description of that map: its programs' codes (the p in its addresses), its URL
-grammar and its API; the links on that map follow it. The pages and API of the Family, Substances, Behaviors and
-Balance maps sit under the map's own path (/family/…, /substances/…, /behaviors/…, /balance/…), not under
-/meetings/.
+grammar and its API; the links on that map follow it. The pages and API of the Family, Substances, Behaviors,
+Balance and Relations maps sit under the map's own path (/family/…, /substances/…, /behaviors/…, /balance/…,
+/relations/…), not under /meetings/.
 
 ## Finding a meeting (for AI assistants)
 The steps here are the main map's (AA, NA, CA, CMA). A program on another map has its steps in that map's own

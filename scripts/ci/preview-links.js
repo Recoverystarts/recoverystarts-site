@@ -18,8 +18,8 @@ const LIVE = "https://recoverystarts.com";
 const DIST = path.join(__dirname, "..", "..", "dist");
 const LANGS = ["de", "es", "fa", "fr", "hi", "ja", "nl", "pl", "pt", "ru", "sv", "ar", "tr", "he", "it", "da", "nb", "fi"];
 // paths served by the meetings, family, substances and behaviors Workers, not by Pages (the behaviors Worker also
-// serves /balance)
-const MAP_ROUTE = /^\/(meetings\/(aa|na|ca|cma|find|online|ai|try|about-this-data|tonight|board)(\/|$)|online(\/|$)|family(\/|$)|substances(\/|$)|behaviors(\/|$)|balance(\/|$))/;
+// serves /balance and /relations)
+const MAP_ROUTE = /^\/(meetings\/(aa|na|ca|cma|find|online|ai|try|about-this-data|tonight|board)(\/|$)|online(\/|$)|family(\/|$)|substances(\/|$)|behaviors(\/|$)|balance(\/|$)|relations(\/|$))/;
 const SEEDS = ["/", "/start-here/", "/12-steps/", "/12-traditions/", "/12-concepts/", "/big-book/", "/daily-reflection/", "/daily-tradition/", "/aa-history/", "/aa-info/", "/meetings/", "/about/"];
 const UA = { "user-agent": "recoverystarts-site CI link check (github actions)" };
 const langOf = (p) => { const s = p.split("/")[1]; return LANGS.includes(s) ? s : "en"; };

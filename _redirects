@@ -36,6 +36,10 @@
 /maps/online/ /#online 301
 /maps/online /#online 301
 
+# The short link inside the boards' code: the front page, with the code's own scan tag.
+/tv /?utm_source=tv-board&utm_medium=qr 302
+/tv/ /?utm_source=tv-board&utm_medium=qr 302
+
 # The meeting boards (meeting-finder: DOORS in server/board-looks.mjs): /board is the page of cards, the rest start one
 /board /meetings/board/all/ 301
 /board/ /meetings/board/all/ 301

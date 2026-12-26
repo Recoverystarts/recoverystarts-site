@@ -36,6 +36,22 @@
 /maps/online/ /#online 301
 /maps/online /#online 301
 
+# The meeting boards (meeting-finder: DOORS in server/board-looks.mjs): /board is the page of cards, the rest start one
+/board /meetings/board/all/ 301
+/board/ /meetings/board/all/ 301
+/board-list /meetings/board/list/ 301
+/board-list/ /meetings/board/list/ 301
+/board-liquid /meetings/board/liquid/ 301
+/board-liquid/ /meetings/board/liquid/ 301
+/board-chairs /meetings/board/chairs/ 301
+/board-chairs/ /meetings/board/chairs/ 301
+/board-hall /meetings/board/hall/ 301
+/board-hall/ /meetings/board/hall/ 301
+/board-circle /meetings/board/circle/ 301
+/board-circle/ /meetings/board/circle/ 301
+/board-billing /meetings/board/billing/ 301
+/board-billing/ /meetings/board/billing/ 301
+
 # /download/ goes to /app/, the Meeting Finder app's page (Derick, 2026-12-17; it was Recovery Einstein's page before)
 # chooser (/maps/, which is the homepage), in their own language.
 /download/ /app/ 301
